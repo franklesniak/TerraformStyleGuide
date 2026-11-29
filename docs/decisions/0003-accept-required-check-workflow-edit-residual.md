@@ -44,9 +44,13 @@ Pull-request review made workflow changes visible.
 
 ### Negative
 
-These costs applied when TerraformStyleGuide accepted the decision.
+GitHub counts a skipped job as successful for required checks. A pull request can change
+the in-repository workflow definitions that determine whether a job runs. A passing
+`policy`, `markdownlint`, or `verify` result alone does not prove that its validation ran.
+[GitHub job conditions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions).
 
-- GitHub counted a skipped required job as successful. A required check could therefore pass even when its validation was skipped.
+TerraformStyleGuide also accepted these conditions when it made this decision.
+
 - An emergency direct update required a ruleset change because the bypass list was empty.
 - The ruleset protected the default branch. Moving the default branch would move its protection away from `main`.
 - The planned direct writer required a separate authority decision and successful test before introduction or activation.
