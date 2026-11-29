@@ -404,7 +404,12 @@ async function main() {
   try {
     await checkGuideAdmission(fixtureRoot, originalSelf).catch(error => {
       if (error instanceof GuideAdmissionError) {
-        assert.fail(`Guide admission self-test received an unexpected refusal (${error.code}).`);
+        const failure = new assert.AssertionError({
+          message: `Guide admission self-test received an unexpected refusal (${error.code}).`,
+          operator: 'fail',
+        });
+        failure.cause = error;
+        throw failure;
       }
       throw error;
     });
