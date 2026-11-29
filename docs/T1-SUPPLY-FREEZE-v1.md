@@ -5,9 +5,11 @@
 
 - **Status:** Active
 - **Owner:** TerraformStyleGuide Repository Maintainers
-- **Last Updated:** 2026-09-30
+- **Last Updated:** 2026-11-29
 - **Scope:** Retains the historical T1 supply-input assertions and links the separate current-profile observation and Git provenance method for issue 52.
-- **Related:** [Issue 52](https://github.com/franklesniak/TerraformStyleGuide/issues/52), [archived profile](../.github/workflows/historical-supply-profile.json), [recorder](../.github/workflows/Get-SupplyFreezeDigest.mjs), [focused tests](../.github/workflows/Get-SupplyFreezeDigest.test.mjs), [Decision records](decisions/)
+- **Related:** [Issue 52](https://github.com/franklesniak/TerraformStyleGuide/issues/52), [archived profile](https://github.com/franklesniak/TerraformStyleGuide/blob/main/.github/workflows/historical-supply-profile.json), [recorder](https://github.com/franklesniak/TerraformStyleGuide/blob/main/.github/workflows/Get-SupplyFreezeDigest.mjs), [focused tests](https://github.com/franklesniak/TerraformStyleGuide/blob/main/.github/workflows/Get-SupplyFreezeDigest.test.mjs), [Decision records](https://github.com/franklesniak/TerraformStyleGuide/tree/main/docs/decisions)
+
+This document retains the Terraform historical supply-freeze assertions and the original procedure. The separate current procedure applies in the originating Terraform repository. The source copy was last updated on 2026-09-30. [Immutable source](https://github.com/franklesniak/TerraformStyleGuide/blob/3ff0f147ba613200c089a6ef1f54f5dcf457ee93/docs/T1-SUPPLY-FREEZE-v1.md) [Originating repository](https://github.com/franklesniak/TerraformStyleGuide/tree/main)
 
 ## Reading this record
 
