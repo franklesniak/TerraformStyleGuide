@@ -84,16 +84,55 @@ The following constraints apply:
 
 ## Finalize governed document metadata
 
-Set the metadata date and applicable version for your last author-controlled update, commit the final candidate, and validate that exact candidate at finalization. Once the accepted base contains `-FinalizeMetadataNow`, use its checker in an accepted-base worktree. Run this example from the candidate repository after refreshing the destination by the normal fetch procedure:
+Set the metadata date and applicable version for your last author-controlled update, commit the final candidate, and validate that exact candidate at finalization. Once the accepted base contains `-FinalizeMetadataNow`, use its checker in an accepted-base worktree. On Linux and macOS, check the original native spelling before entering the checkout. Use a checkout path without literal backslashes. Run this example from a directory in the candidate Git worktree after refreshing the destination by the normal fetch procedure.
 
 ```powershell
+$objCheckoutLocation = Get-Location
+if ($objCheckoutLocation.Provider.Name -cne 'FileSystem') {
+    throw 'Select a FileSystem directory in the candidate checkout.'
+}
+$strCheckoutLocationPath = $objCheckoutLocation.ProviderPath
+$boolPosixFileSystem = [System.IO.Path]::DirectorySeparatorChar -eq '/'
+if ($boolPosixFileSystem) {
+    $strNativeLaunchPath = [System.IO.Directory]::GetCurrentDirectory()
+    if ($strNativeLaunchPath.Contains('\')) {
+        throw "The native launch directory '$strNativeLaunchPath' contains a literal backslash."
+    }
+    if ($strCheckoutLocationPath.Contains('\')) {
+        throw "The selected directory '$strCheckoutLocationPath' contains a literal backslash."
+    }
+}
 $strFinalHead = [string](git rev-parse --verify 'HEAD^{commit}')
 if ($LASTEXITCODE -ne 0) { throw 'Candidate head is unavailable.' }
 $strFinalHead = $strFinalHead.Trim()
 $strPolicyBase = [string](git rev-parse --verify 'origin/main^{commit}')
 if ($LASTEXITCODE -ne 0) { throw 'Accepted base is unavailable.' }
 $strPolicyBase = $strPolicyBase.Trim()
-$strCheckoutPath = (Get-Location).Path
+# Decode Git's worktree path as UTF-8 within its child process.
+$objGitCommand = Get-Command -Name git -CommandType Application -ErrorAction Stop | Select-Object -First 1
+$objGitRootStartInfo = [System.Diagnostics.ProcessStartInfo]::new($objGitCommand.Path, 'rev-parse --show-toplevel')
+$objGitRootStartInfo.WorkingDirectory = $strCheckoutLocationPath
+$objGitRootStartInfo.UseShellExecute = $false
+$objGitRootStartInfo.RedirectStandardOutput = $true
+$objGitRootStartInfo.StandardOutputEncoding = [System.Text.UTF8Encoding]::new($false, $true)
+$objGitRootProcess = [System.Diagnostics.Process]::Start($objGitRootStartInfo)
+try {
+    $strCheckoutPath = $objGitRootProcess.StandardOutput.ReadToEnd()
+    $objGitRootProcess.WaitForExit()
+    if ($objGitRootProcess.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($strCheckoutPath) -or
+        -not $strCheckoutPath.EndsWith("`n", [System.StringComparison]::Ordinal)) {
+        throw 'Candidate checkout root is unavailable.'
+    }
+    $strCheckoutPath = $strCheckoutPath.Substring(0, $strCheckoutPath.Length - 1)
+    if ($boolPosixFileSystem -and $strCheckoutPath.Contains('\')) {
+        throw "The Git checkout root '$strCheckoutPath' contains a literal backslash."
+    }
+    if (-not $boolPosixFileSystem) {
+        $strCheckoutPath = $strCheckoutPath.TrimEnd([char]13)
+    }
+} finally {
+    $objGitRootProcess.Dispose()
+}
 $strParentPath = Split-Path -Path $strCheckoutPath -Parent
 $strCheckoutDirectoryName = Split-Path -Path $strCheckoutPath -Leaf
 $strPolicyPath = Join-Path -Path $strParentPath -ChildPath "${strCheckoutDirectoryName}-finalization-policy"
