@@ -14,7 +14,7 @@ The complete style guide is available in [STYLE_GUIDE.md](STYLE_GUIDE.md). Exten
 
 For convenience, this repository provides four generated versions of the style guide:
 
-- **[copilot-instructions.md](copilot-instructions.md)** — Repository-wide instructions for GitHub Copilot. Use this file if the guide’s conventions apply to all code in your project. Copy it to `.github/copilot-instructions.md` in your project.
+- **[copilot-instructions.md](copilot-instructions.md)** — Repository-wide instructions for GitHub Copilot. Use this file if the guide's conventions apply to all code in your project. Copy it to `.github/copilot-instructions.md` in your project.
 
 - **[terraform.instructions.md](terraform.instructions.md)** — File-specific instructions for GitHub Copilot in a mixed-language project. Copy it to `.github/instructions/terraform.instructions.md` in your project. Its YAML front matter sets `applyTo: "**/*.tf,**/*.tfvars,**/*.tftest.hcl,**/*.tf.json,**/*.tftpl,**/*.tfbackend"` to match files at any directory depth.
 
