@@ -402,7 +402,12 @@ async function main() {
     assert.ok(!exists(result.output), 'pre-publication failure must not create final output');
   }
   try {
-    await checkGuideAdmission(fixtureRoot, originalSelf);
+    await checkGuideAdmission(fixtureRoot, originalSelf).catch(error => {
+      if (error instanceof GuideAdmissionError) {
+        assert.fail(`Guide admission self-test received an unexpected refusal (${error.code}).`);
+      }
+      throw error;
+    });
     for (const id of identifiers) {
       const result = run(id); success(result);
       assert.ok(result.calls.length > 0, `${id}: actual provider wiring`);
