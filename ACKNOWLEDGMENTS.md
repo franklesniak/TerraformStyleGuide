@@ -13,6 +13,6 @@ The following resources are recommended references for Terraform best practices:
 - [Terraform Documentation](https://developer.hashicorp.com/terraform/docs) — Official HashiCorp Terraform documentation
 - [Terraform Best Practices](https://www.terraform-best-practices.com/) — Community-maintained best practices guide
 
-## License and notices
+## License and Notices
 
 *For more information about this project's license, see [LICENSE](LICENSE).*
