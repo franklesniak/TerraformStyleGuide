@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 // Provider substitutes and the test runner share this file; the executable
 // examples are always extracted from the published normative source below.
@@ -13,6 +13,203 @@ const state = JSON.stringify({ version: 4, serial: 7, lineage: 'fixture-lineage'
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
 const write = (file, value) => fs.writeFileSync(file, value, { mode: 0o600 });
 const exists = file => { try { fs.lstatSync(file); return true; } catch (error) { if (['ENOENT', 'ENOTDIR'].includes(error.code)) return false; throw error; } };
+
+const guideLimit = 524288;
+const guideOpenFlags = fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK;
+const admissionMessages = Object.freeze({
+  missing: 'STYLE_GUIDE.md is missing.',
+  unreadable: 'STYLE_GUIDE.md could not be read.',
+  kind: 'STYLE_GUIDE.md must be a regular file with one link.',
+  size: 'STYLE_GUIDE.md exceeds the 524288-byte read limit.',
+  bom: 'STYLE_GUIDE.md has a byte-order mark.',
+  encoding: 'STYLE_GUIDE.md contains malformed UTF-8.',
+  flags: 'Required file open flags are unavailable.',
+  decoder: 'Strict UTF-8 decoding is unavailable.',
+});
+
+class GuideAdmissionError extends Error {
+  constructor(code) {
+    super(`state-recovery source: ${admissionMessages[code]}`);
+    this.code = code;
+  }
+}
+
+function readBoundedBytes(read) {
+  const bytes = Buffer.alloc(guideLimit + 1);
+  let length = 0;
+  while (length <= guideLimit) {
+    const count = read(bytes, length, Math.min(65536, bytes.length - length));
+    if (count === 0) return bytes.subarray(0, length);
+    length += count;
+  }
+  throw new GuideAdmissionError('size');
+}
+
+function requireSingleFile(stat) {
+  if (!stat.isFile() || stat.nlink !== 1) throw new GuideAdmissionError('kind');
+}
+
+function readGuideBytes(file) {
+  const { O_RDONLY, O_NOFOLLOW, O_NONBLOCK } = fs.constants;
+  if (!Number.isInteger(O_RDONLY) || !Number.isInteger(O_NOFOLLOW) || O_NOFOLLOW === 0 ||
+      !Number.isInteger(O_NONBLOCK) || O_NONBLOCK === 0) throw new GuideAdmissionError('flags');
+  try {
+    const fd = fs.openSync(file, guideOpenFlags);
+    try {
+      requireSingleFile(fs.fstatSync(fd));
+      return readBoundedBytes((buffer, offset, length) => fs.readSync(fd, buffer, offset, length, null));
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch (error) {
+    if (error instanceof GuideAdmissionError) throw error;
+    if (['ENOENT', 'ENOTDIR'].includes(error.code)) throw new GuideAdmissionError('missing');
+    if (['ELOOP', 'EISDIR', 'ENXIO', 'ENODEV'].includes(error.code)) throw new GuideAdmissionError('kind');
+    throw new GuideAdmissionError('unreadable');
+  }
+}
+
+function decodeGuide(bytes) {
+  for (const mark of ['efbbbf', 'fffe0000', '0000feff', 'fffe', 'feff']) {
+    const prefix = Buffer.from(mark, 'hex');
+    if (bytes.subarray(0, prefix.length).equals(prefix)) throw new GuideAdmissionError('bom');
+  }
+  let decoder;
+  try {
+    decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+  } catch {
+    throw new GuideAdmissionError('decoder');
+  }
+  if (!decoder.fatal || !decoder.ignoreBOM) throw new GuideAdmissionError('decoder');
+  try {
+    return decoder.decode(bytes);
+  } catch {
+    throw new GuideAdmissionError('encoding');
+  }
+}
+
+// Capture each pipe independently. Only the close event confirms that the child
+// and its pipes have finished. A failed kill or drain must not hold Node open.
+function runAdmissionChild(script, cwd, home) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script], {
+      cwd, env: { HOME: home, LANG: 'C', LC_ALL: 'C' }, stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let failure, cleanupTimer;
+    const deadline = setTimeout(() => stop('timed out'), 15000);
+    function stop(reason) {
+      if (failure) return;
+      failure = new Error(`Guide admission child ${reason}.`);
+      clearTimeout(deadline);
+      cleanupTimer = setTimeout(() => {
+        child.stdout.destroy();
+        child.stderr.destroy();
+        child.unref();
+        reject(new Error('Guide admission child cleanup was not confirmed.'));
+      }, 2000);
+      child.kill('SIGKILL');
+    }
+    function capture(stream) {
+      const bytes = Buffer.alloc(65536);
+      let length = 0;
+      stream.on('data', chunk => {
+        if (failure) return;
+        if (chunk.length > bytes.length - length) return stop('exceeded its output limit');
+        length += chunk.copy(bytes, length);
+      });
+      stream.on('error', () => stop('stream failed'));
+      return () => bytes.subarray(0, length);
+    }
+    const stdout = capture(child.stdout), stderr = capture(child.stderr);
+    child.on('error', () => stop('failed'));
+    child.once('close', (status, signal) => {
+      clearTimeout(deadline);
+      clearTimeout(cleanupTimer);
+      if (failure) reject(failure);
+      else resolve({ status, signal, stdout: stdout(), stderr: stderr() });
+    });
+  });
+}
+
+function requireAbsentHome(parent, home) {
+  const failure = 'Guide admission child HOME absence could not be verified.';
+  let parentStat;
+  try { parentStat = fs.lstatSync(parent); } catch { throw new Error(failure); }
+  if (!parentStat.isDirectory() || parentStat.isSymbolicLink()) throw new Error(failure);
+  try { fs.lstatSync(home); } catch (error) {
+    if (error.code === 'ENOENT') return;
+  }
+  throw new Error(failure);
+}
+
+async function checkGuideAdmission(fixtureRoot, originalSelf) {
+  const refused = code => error => error instanceof GuideAdmissionError && error.code === code;
+  const { O_RDONLY, O_NOFOLLOW, O_NONBLOCK, O_WRONLY, O_RDWR, O_CREAT, O_TRUNC } = fs.constants;
+  const expected = O_RDONLY | O_NOFOLLOW | O_NONBLOCK;
+  const maskMatches = value => value === expected;
+  assert.ok(maskMatches(guideOpenFlags));
+  for (const value of [expected & ~O_NOFOLLOW, expected & ~O_NONBLOCK,
+    expected | O_WRONLY, expected | O_RDWR, expected | O_CREAT, expected | O_TRUNC]) {
+    assert.equal(maskMatches(value), false);
+  }
+  for (const hex of ['efbbbf', 'fffe', 'feff', 'fffe0000', '0000feff']) {
+    assert.throws(() => decodeGuide(Buffer.from(hex, 'hex')), refused('bom'));
+  }
+  assert.throws(() => decodeGuide(Buffer.from([0xc3, 0x28])), refused('encoding'));
+  assert.equal(decodeGuide(Buffer.alloc(0)), '');
+  const sample = Buffer.from('guidé');
+  assert.equal(decodeGuide(sample), 'guidé');
+  for (const offered of [guideLimit, guideLimit + 1, guideLimit + 100]) {
+    let consumed = 0;
+    let visible = offered > guideLimit + 1 ? guideLimit : offered;
+    function shortRead(bytes, offset, length) {
+      if (consumed === guideLimit) visible = offered;
+      const available = Math.min(visible - consumed, 997, length);
+      bytes.fill(0x61, offset, offset + available);
+      consumed += available;
+      return available;
+    }
+    if (offered === guideLimit) assert.deepEqual(readBoundedBytes(shortRead), Buffer.alloc(guideLimit, 0x61));
+    else assert.throws(() => readBoundedBytes(shortRead), refused('size'));
+    assert.equal(consumed, Math.min(guideLimit + 1, offered));
+  }
+  requireSingleFile({ isFile: () => true, nlink: 1 });
+  assert.throws(() => requireSingleFile({ isFile: () => false, nlink: 1 }), refused('kind'));
+  assert.throws(() => requireSingleFile({ isFile: () => true, nlink: 2 }), refused('kind'));
+
+  const directory = path.join(fixtureRoot, 'admission');
+  fs.mkdirSync(directory, { mode: 0o700 });
+  const regular = path.join(directory, 'ordinary'), symbolic = path.join(directory, 'symbolic');
+  const multiple = path.join(directory, 'multiple'), missing = path.join(directory, 'missing');
+  const nonFile = path.join(directory, 'directory');
+  write(regular, sample);
+  assert.deepEqual(readGuideBytes(regular), sample);
+  fs.mkdirSync(nonFile, { mode: 0o700 });
+  fs.symlinkSync(regular, symbolic);
+  write(multiple, sample);
+  fs.linkSync(multiple, path.join(directory, 'second-name'));
+  assert.throws(() => readGuideBytes(missing), refused('missing'));
+  assert.throws(() => readGuideBytes(nonFile), refused('kind'));
+  assert.throws(() => readGuideBytes(symbolic), refused('kind'));
+  assert.throws(() => readGuideBytes(multiple), refused('kind'));
+
+  const workflow = path.join(directory, '.github', 'workflows');
+  fs.mkdirSync(workflow, { recursive: true, mode: 0o700 });
+  const script = path.join(workflow, path.basename(self));
+  write(script, originalSelf);
+  write(path.join(directory, 'STYLE_GUIDE.md'), Buffer.from('\ufeffinert guide\n'));
+  const cwd = path.join(directory, 'cwd'), homeParent = path.join(directory, 'home-parent');
+  fs.mkdirSync(cwd, { mode: 0o700 });
+  fs.mkdirSync(homeParent, { mode: 0o700 });
+  const home = path.join(homeParent, 'absent');
+  const result = await runAdmissionChild(script, cwd, home);
+  assert.equal(result.signal, null);
+  assert.ok(Number.isInteger(result.status) && result.status !== 0);
+  assert.equal(result.stdout.length, 0);
+  requireAbsentHome(homeParent, home);
+  const diagnostic = Buffer.from('state-recovery source: STYLE_GUIDE.md has a byte-order mark.\n', 'ascii');
+  assert.deepEqual(result.stderr, diagnostic, 'Guide admission child must emit the exact BOM diagnostic.');
+}
 
 async function stub() {
   const command = path.basename(process.argv[3]);
@@ -122,14 +319,13 @@ async function stub() {
   }
 }
 
-if (process.argv[2] === '--stub') {
-  await stub();
-} else {
+async function main() {
   assert.equal(process.platform, 'linux', 'Recovery examples require Linux; a skip is not a passing result.');
   assert.ok(Number(process.versions.node.split('.')[0]) >= 22, 'Node 22 or newer is required.');
   const root = path.resolve(path.dirname(self), '../..');
   const guidePath = path.join(root, 'STYLE_GUIDE.md');
-  const guide = fs.readFileSync(guidePath, 'utf8');
+  const originalGuide = readGuideBytes(guidePath);
+  const guide = decodeGuide(originalGuide);
   const identifiers = ['SR-AWS-DISCOVERY', 'SR-AWS-RECOVERY', 'SR-AZURE-DISCOVERY', 'SR-AZURE-RECOVERY',
     'SR-GCS-DISCOVERY', 'SR-GCS-RECOVERY', 'SR-HCP-DISCOVERY'];
   function extract(identifier) {
@@ -142,7 +338,7 @@ if (process.argv[2] === '--stub') {
   const setup = extract('SR-SETUP'), snippets = new Map(identifiers.map(id => [id, extract(id)]));
   const backup = 'MANUAL-STATE-BACKUP';
   snippets.set(backup, extract(backup));
-  const originalGuide = fs.readFileSync(guidePath), originalSelf = fs.readFileSync(self);
+  const originalSelf = fs.readFileSync(self);
   const home = os.homedir();
   const fixtureRoot = fs.mkdtempSync(path.join(home, '.state-recovery-test-'));
   fs.chmodSync(fixtureRoot, 0o700);
@@ -206,6 +402,7 @@ if (process.argv[2] === '--stub') {
     assert.ok(!exists(result.output), 'pre-publication failure must not create final output');
   }
   try {
+    await checkGuideAdmission(fixtureRoot, originalSelf);
     for (const id of identifiers) {
       const result = run(id); success(result);
       assert.ok(result.calls.length > 0, `${id}: actual provider wiring`);
@@ -358,11 +555,23 @@ if (process.argv[2] === '--stub') {
     success(ignoredLineage);
     assert.throws(() => run(backup, '', {}, source => source + '\ncat "$SR_DEST/backup.tfstate"\n'),
       /secret in console output/u, 'synthetic disclosure must trip the console assertion');
-    assert.deepEqual(fs.readFileSync(guidePath), originalGuide, 'source remains unchanged');
+    assert.ok(readGuideBytes(guidePath).equals(originalGuide), 'source remains unchanged');
     assert.deepEqual(fs.readFileSync(self), originalSelf, 'harness remains unchanged');
     console.log(`state-recovery: ${count} network-free cases passed; all seven provider actions and manual backup executed`);
   } finally {
     // The harness owns this exclusive fixture tree; product cleanup never uses recursive removal.
     fs.rmSync(fixtureRoot, { recursive: true, force: true });
+  }
+}
+
+if (process.argv[2] === '--stub') {
+  await stub();
+} else {
+  try {
+    await main();
+  } catch (error) {
+    if (!(error instanceof GuideAdmissionError)) throw error;
+    process.stderr.write(`${error.message}\n`);
+    process.exitCode = 1;
   }
 }
