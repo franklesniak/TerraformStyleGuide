@@ -40,10 +40,16 @@ source-change PRs. [Merged implementation of issue #22](https://github.com/frank
 ### Positive
 
 At acceptance, the required contexts protected against failed jobs and absent required check names.
+Pull-request review made workflow changes visible.
 
 ### Negative
 
-The acceptance relied in part on visibility into workflow changes during pull-request review.
+These costs applied when TerraformStyleGuide accepted the decision.
+
+- GitHub counted a skipped required job as successful. A required check could therefore pass even when its validation was skipped.
+- An emergency direct update required a ruleset change because the bypass list was empty.
+- The ruleset protected the default branch. Moving the default branch would move its protection away from `main`.
+- The planned direct writer required a separate authority decision and successful test before introduction or activation.
 
 ## Alternatives Considered
 
