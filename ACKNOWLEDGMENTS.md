@@ -1,12 +1,12 @@
 # Acknowledgments
 
-This Terraform Style Guide was developed based on the repository maintainer's own Terraform experience and established community best practices. No third-party sources requiring specific attribution were used in its creation.
-
 ## Creators
 
 Created by Frank Lesniak, Blake Cherry, and Danny Stutz
 
 ## Sources and resources
+
+This Terraform Style Guide was developed based on the repository maintainer's own Terraform experience and established community best practices. No third-party sources requiring specific attribution were used in its creation.
 
 The following resources are recommended references for Terraform best practices:
 
