@@ -1,0 +1,62 @@
+<!-- markdownlint-disable MD013 -->
+# Decision 0001: Accept the in-repository trust root for pull-request policy checks
+
+## Metadata
+
+- **Status:** Accepted
+- **Owner:** PSStyleGuide Repository Maintainers
+- **Date:** 2026-08-01
+- **Last Updated:** 2026-11-29
+- **Scope:** PSStyleGuide’s dated acceptance of repository-owned policy checks and its compensating controls.
+- **Related:** [Original decision](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/docs/decisions/0001-accept-in-repository-trust-root.md)
+
+This record applies to PSStyleGuide. The original decision linked above retains the
+complete analysis, review triggers, and evidence.
+
+## Context
+
+The original integrity checks lived in the repository’s own CI workflow. The maintainer
+accepted the limits of that trust boundary on 2026-08-01. This record retains the decision as
+made at the time. See the original decision for the complete analysis.
+
+## Decision
+
+Frank Lesniak accepted the residual and required approval for workflow runs from all
+outside contributors. The original acceptance relied on the owner's review of each
+pull-request diff, workflows with read access and without write authority, secrets or
+deployment credentials, and the branch ruleset proposed in issue #152.
+
+## Consequences
+
+### Positive
+
+The owner could keep the existing integrity checks and review workflow changes in context.
+
+### Negative
+
+Passing checks still depended on the integrity of the reviewed workflow definition.
+
+## Alternatives Considered
+
+The original analysis compared acceptance with moving the trust root outside the repository,
+adding workflow approval, and adding an owner approval through a GitHub Environment. It was
+the combined acceptance and outside-run approval option that Frank selected.
+
+## When this decision must be revisited
+
+The original decision names a transfer to an organization, a move to private visibility,
+additional contributors, new workflow write authority, secrets or deployment credentials,
+and automated merging without human diff review. It names issue #147 as a specific
+trigger for a new write-enabled publication job. [Original reconsideration triggers](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/docs/decisions/0001-accept-in-repository-trust-root.md#8-when-this-decision-must-be-revisited).
+
+## Canonical guides
+
+- [Style guide](../../STYLE_GUIDE.md)
+- [Style guide rationale](../../STYLE_GUIDE_RATIONALE.md)
+
+## References
+
+- [PSStyleGuide issue #145](https://github.com/franklesniak/PSStyleGuide/issues/145)
+- [PSStyleGuide issue #152](https://github.com/franklesniak/PSStyleGuide/issues/152)
+- [Originating style guide](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/STYLE_GUIDE.md)
+- [Originating style guide rationale](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/STYLE_GUIDE_RATIONALE.md)

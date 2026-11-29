@@ -1,0 +1,68 @@
+<!-- markdownlint-disable MD013 -->
+# Decision 0002: Keep historical baseline verification outside the offline validator
+
+## Metadata
+
+- **Status:** Accepted
+- **Owner:** PSStyleGuide Repository Maintainers
+- **Date:** 2026-08-01
+- **Last Updated:** 2026-11-29
+- **Scope:** PSStyleGuide’s separation of historical baseline verification from the current offline validator.
+- **Related:** [Original decision](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/docs/decisions/0002-accept-unverifiable-baseline-provenance.md)
+
+This record applies to PSStyleGuide. The original decision linked above retains the
+complete analysis, review triggers, and evidence.
+
+## Context
+
+The original supply-freeze manifest recorded a Git commit, blob identities, byte lengths, and
+digests. The offline validator lacked the Git objects needed to prove consistency. Issue #158
+added separate historical Git verification. The September 30 cleanup moved the historical
+assertions to a dedicated profile and removed historical equality from active workflow and
+ordinary dependency-update requirements.
+
+## Decision
+
+Frank Lesniak accepted the original separation. Keep the offline validator Git-free. Use the separate manual P1 procedure to verify historical
+commit and path membership and compare raw Git bytes when that evidence is needed. It refuses
+missing or mismatched evidence. The current installer relies on its reviewed lockfiles and
+authenticated runtime and parser.
+
+## Consequences
+
+### Positive
+
+The offline validator and ordinary dependency updates can use the current reviewed inputs.
+
+### Negative
+
+Historical provenance requires separate Git evidence. A recorder observation alone does not establish it.
+
+## Alternatives Considered
+
+The decision considered making the automatic validator Git-aware, removing the historical
+claims, and retaining them with separate verification. The last option keeps the original
+evidence available without adding Git object access to the offline validator.
+
+## When this decision must be revisited
+
+- A workflow or automatic gate starts relying on `supplyFreeze.baseline`. The new manual method does not authorize that integration.
+- The baseline is regenerated for a new supply freeze, at which point the values should be
+  produced from `git cat-file` output rather than from a working tree, so the platform
+  line-ending difference cannot recur.
+- A new Git-aware verification capability changes the tradeoff between a separate manual step and automatic enforcement.
+
+[Original reconsideration triggers](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/docs/decisions/0002-accept-unverifiable-baseline-provenance.md#when-this-decision-must-be-revisited).
+
+## Canonical guides
+
+- [Style guide](../../STYLE_GUIDE.md)
+- [Style guide rationale](../../STYLE_GUIDE_RATIONALE.md)
+
+## References
+
+- [P1 historical verification](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/docs/P1-SUPPLY-FREEZE-v1.md#verify-historical-git-provenance-separately)
+- [Original historical profile](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/.github/workflows/historical-supply-profile.json)
+- [PSStyleGuide issue #158](https://github.com/franklesniak/PSStyleGuide/issues/158)
+- [Originating style guide](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/STYLE_GUIDE.md)
+- [Originating style guide rationale](https://github.com/franklesniak/PSStyleGuide/blob/948445f0425c9c689549c30a2797e3019170871e/STYLE_GUIDE_RATIONALE.md)
