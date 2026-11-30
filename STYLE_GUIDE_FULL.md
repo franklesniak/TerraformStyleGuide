@@ -2,22 +2,26 @@
 
 # Terraform Writing Style
 
-**Version:** 2.8.20261122.0
+**Version:** 2.9.20261130.0
 
 ## Metadata
 
 - **Status:** Active
 - **Owner:** Repository Maintainers
-- **Last Updated:** 2026-11-22
+- **Last Updated:** 2026-11-30
 - **Scope:** Terraform coding standards for all `.tf`, `.tfvars`, `.tftest.hcl`, `.tf.json`, `.tftpl`, and `.tfbackend` files in this repository — style, formatting, naming, file organization, variable and output design, resource configuration, module design, state management, cross-stack data sharing, provider management, security, testing, and documentation.
-
-## Keywords
-
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **MAY**, and **OPTIONAL** are defined in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119). Requirements apply when their scope is present (e.g., module rules apply only when modules exist).
 
 ## Applicability and Precedence
 
-This guide is self-contained and applies within its stated Terraform scope whether or not an adopting repository defines broader repository-wide requirements. When broader repository-wide requirements are defined and applicable, they remain in force; nothing in this guide, including a recorded deviation, authorizes an exception to them.
+- This guide is self-contained and intended for standalone use or vendoring into another repository. This guide applies within its stated Terraform scope whether or not an adopting repository defines broader repository-wide requirements.
+- Use each item's scope tag and any explicit conditions to determine when it applies. A rule limited to a module, root configuration, or test file does not apply when that construct is absent.
+- Requirements tied to an optional toolchain, file type, or repository feature apply when the adopting project uses or intentionally adopts that surface.
+- Applicable repository-wide requirements remain in force. This guide grants no exception to those requirements.
+- A deviation recorded under this guide applies only to requirements defined by this guide and cannot waive or weaken an applicable repository-wide requirement.
+
+## Keywords
+
+Use the meanings in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119). **MUST**, **SHALL**, and **REQUIRED** express an absolute requirement. **MUST NOT** and **SHALL NOT** express an absolute prohibition. **SHOULD** and **RECOMMENDED** express a strong recommendation. **SHOULD NOT** and **NOT RECOMMENDED** express strong discouragement. **MAY** and **OPTIONAL** leave the choice open.
 
 ## Quick Reference Checklist
 
@@ -28,7 +32,7 @@ This checklist provides a quick reference for both human developers and LLMs (li
 - **[Root]** — Applies to root configurations (deployments)
 - **[Test]** — Applies to test files (`.tftest.hcl`)
 
-> **Scope reminder:** Items tagged **[Module]**, **[Root]**, or **[Test]** are mandatory **when those constructs are present**. If the construct does not exist in your repo, the requirement is not yet applicable.
+> **Scope reminder:** An item tagged **[Module]**, **[Root]**, or **[Test]** does not apply when that construct is absent. When the item's scope and its other stated conditions are met, its keywords indicate what it requires, prohibits, recommends, discourages, or permits.
 
 ### Formatting and Style (Quick Reference)
 
@@ -6088,6 +6092,7 @@ This section tracks significant changes to the Terraform instruction file.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 2.9.20261130.0 | 2026-11-30 | Aligned the guide's scope and keyword guidance and corrected the Quick Reference reminder so scoped recommendations and options retain their stated force. |
 | 2.8.20261122.0 | 2026-11-22 | Replaced manual backup and restore commands with private capture, recovery-point verification and operator-confirmed provider-native recovery. |
 | 2.6.20260726.0 | 2026-07-26 | Clarified that the guide is self-contained in every adoption context, limited guide-level deviations to requirements defined by this guide, required confirmation that repository-wide requirements remain intact, and documented the repository-wide-requirements check |
 | 2.5.20260623.0 | 2026-06-23 | Made Terraform CI guidance host-neutral: relabeled the Terraform test CI example as a GitHub Actions example with other-host command/script equivalents noted, changed the local workflow push step to the configured Git remote, and reworded the CI Workflow Integration section so GitHub Actions is one illustrative host rather than the assumed CI surface |
