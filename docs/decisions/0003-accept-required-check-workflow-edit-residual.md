@@ -1,213 +1,133 @@
 <!-- markdownlint-disable MD013 -->
-# Decision 0003: Accept that workflow edits can satisfy required checks by skipping them
+# TerraformStyleGuide Decision 0003: Accept that workflow edits can satisfy required checks by skipping them
 
 ## Metadata
 
 - **Status:** Accepted
 - **Owner:** Frank Lesniak, TerraformStyleGuide Repository Owner
 - **Date:** 2026-08-10
-- **Last Updated:** 2026-10-05
-- **Scope:** Records the accepted ruleset limitation for pull requests that edit required-check workflows and the related implementation constraint.
-- **Related:** [T1 supply-freeze record](../T1-SUPPLY-FREEZE-v1.md); [Style Guide](../../STYLE_GUIDE.md); [Style Guide Rationale](../../STYLE_GUIDE_RATIONALE.md)
+- **Last Updated:** 2026-11-30
+- **Scope:** TerraformStyleGuide’s dated acceptance of the required-check trust limitation and its branch-ruleset constraints.
+- **Related:** [Original decision](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md)
 
-## 1. Context
+<!-- markdownlint-disable-next-line MD033 -->
+<a name="decision-0003-accept-that-workflow-edits-can-satisfy-required-checks-by-skipping-them"></a>
 
-Accepted on 2026-08-10 by Frank Lesniak, TerraformStyleGuide repository owner.
+This record applies to TerraformStyleGuide. The original decision linked above retains the
+complete analysis, review triggers, and evidence.
 
-This record accepts one limitation in the repository's main-branch ruleset and records a
-second, related implementation constraint. It does not claim either limitation is closed.
-Issue #28 contains the options analysis, scoring, administrator procedure, and retained
-execution evidence for this decision.
+## Context
 
-The ruleset requires the GitHub Actions check contexts `policy`, `markdownlint`, and
-`verify`. Those checks provide useful prevention when a job fails or when a required job
-is deleted or renamed:
+TerraformStyleGuide required checks named `policy`, `markdownlint`, and `verify`. The repository
+owner evaluated the degree of protection those names provide when the workflow definition
+itself is under review. The original record retains the observed rule and check evidence.
 
-- a failed required job reports failure and blocks the update; and
-- a deleted or renamed required job does not report the required context, so the update
-  remains blocked.
+## Decision
 
-They do not prevent a pull request from editing the workflow files so that every required
-job is skipped. GitHub treats a job skipped by a job-level conditional as successful for
-required-check purposes. Because both workflow files are stored in this repository, one
-pull request can change both and make all three required jobs skip.
+On 2026-08-10, Frank Lesniak accepted the workflow-edit residual with an empty interim bypass
+list. The effective interim ruleset completed [TerraformStyleGuide issue #28](https://github.com/franklesniak/TerraformStyleGuide/issues/28).
+[Owner's issue #28 disposition](https://github.com/franklesniak/TerraformStyleGuide/issues/28#issuecomment-5236374675).
 
-The concern is therefore real. Required status checks protect against validator failure
-and removal, but not against every modification of the mechanism that produces them.
+Under the original 2026-08-10 decision,
+[TerraformStyleGuide issue #22](https://github.com/franklesniak/TerraformStyleGuide/issues/22) could introduce or activate its planned write-enabled
+direct-push job only after a separate decision selected and tested one of three designs.
 
-## 2. Controls that are in force
+1. A supported, installed automation identity with a bounded credential and explicitly authorized bypass.
+2. A write-enabled deploy key with an explicitly accepted credential lifecycle.
+3. Promotion through a pull request without a direct-push exception.
 
-Repository ruleset `20623677`, named `terraform-style-guide-main-protection`, is active.
-Its target condition is exactly `~DEFAULT_BRANCH`, with no exclusion. The repository's
-default branch was `main` when the rule was created.
+The owner excluded a human bypass as a substitute for automation proof.
+[TerraformStyleGuide issue #22](https://github.com/franklesniak/TerraformStyleGuide/issues/22) had to report the `Build Style Guide Artifacts / approve` check successfully and
+complete the temporary-ref test before it added that exact context to the required checks.
+The context had to be required before [TerraformStyleGuide issue #22](https://github.com/franklesniak/TerraformStyleGuide/issues/22) merged or activated its production writer.
+[Original conditions and approval check](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#5-decision).
 
-Selecting the default branch rather than a literal `main` pattern is a deliberate owner
-choice. Protection follows a future default-branch change. The corresponding cost is that
-`main` would leave this ruleset if another branch became the default. Any default-branch
-change is therefore a governance change that requires this decision and the live ruleset
-to be revalidated.
+## Consequences
 
-The effective rules require:
+### Positive
 
-- deletion restriction;
-- non-fast-forward update restriction;
-- a pull request with zero required approvals;
-- resolution of every pull-request conversation;
-- the `policy`, `markdownlint`, and `verify` check contexts, each sourced from GitHub
-  Actions integration `15368`; and
-- required checks against a branch current with the target branch.
+At acceptance, the required pull request made the workflow diff visible. The rules required
+all review conversations to be resolved and the branch to be up to date with the three
+required checks. Failed jobs and missing required check names blocked merging.
+The configured required approving-review count was zero. The owner confirmed an empty
+bypass list in GitHub's settings UI at acceptance. The August 10 ruleset rejected ordinary direct
+updates, deletions, and non-fast-forward updates.
+[Controls at acceptance](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#2-controls-that-are-in-force) · [Original positive consequences](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#7-consequences).
 
-The ruleset intentionally has no bypass actor. The repository owner confirmed the empty
-bypass list in the GitHub settings UI. The unauthenticated public ruleset response omits
-the bypass property, and GitHub's downloadable ruleset JSON also excludes bypass actors,
-so neither is substituted for that UI observation.
+### Negative
 
-The visible workflow diff, required pull request, required conversation resolution, and
-three current required checks are compensating controls. They reduce the chance of an
-unnoticed workflow bypass; they do not make the bypass impossible.
+GitHub counts a skipped job as successful for required checks. A pull request can change
+the in-repository workflow definitions that determine whether a job runs. A passing
+`policy`, `markdownlint`, or `verify` result alone does not prove that its validation ran.
+[GitHub job conditions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions).
 
-## 3. Why the bypass list is empty
+Under the 2026-08-10 ruleset, an emergency direct fix had no administrator bypass. The owner
+would have had to edit or disable the ruleset to make such a fix. The ruleset followed the default
+branch, so changing the default branch would move its protection away from `main`.
+The original issue #22 direct-writer design was blocked unless its authority design was replaced
+or separately authorized and proven.
+[Original accepted consequences](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#7-consequences).
 
-Issue #20 section 13 and the original text of issue #28 assumed that the built-in GitHub
-Actions app, public integration ID `15368`, could be selected as the sole ruleset bypass
-actor. Live implementation disproved the necessary premise: the repository owner opened
-the ruleset bypass picker, and GitHub Actions was not offered.
+## Later TerraformStyleGuide context
 
-Resolving `GET /apps/github-actions` establishes that the public app is owned by `github`,
-has slug `github-actions`, and has ID `15368`. It does not establish that the app is an
-eligible bypass suggestion for this repository.
+On 2026-10-01, PR #63 retired the unused writer framework and issue #22 closed. The owner recorded
+that the retirement superseded the former automatic-writer requirements without implementing them.
+Contributors commit generated artifacts with their source changes.
+[Merged implementation of issue #22](https://github.com/franklesniak/TerraformStyleGuide/pull/63) · [Owner disposition](https://github.com/franklesniak/TerraformStyleGuide/issues/22#issuecomment-5936953697).
 
-No substitute was added:
+An authenticated ruleset-detail read on 2026-11-29 at 11:10 UTC returned an explicit empty
+bypass list for ruleset `20623677`.
+[Earlier authenticated observation](https://github.com/franklesniak/TerraformStyleGuide/pull/98#issuecomment-7254924931).
 
-- adding the owner or Repository administrators would permit the human direct push this
-  ruleset is intended to reject;
-- a custom GitHub App would introduce a private key, installation-token lifecycle,
-  permissions, rotation, and compromise-scope decision;
-- a write-enabled deploy key would introduce a durable SSH credential and a new bypass
-  surface; and
-- an undocumented or API-only attempt to force the built-in app ID would violate the
-  web-UI execution constraint and would still require a real bypass drill.
+The authenticated detail read at 12:11 UTC on 2026-11-29 showed an active ruleset that followed
+the default branch, `main`. It required a pull request, review-thread resolution, and an up-to-date
+branch that passed `policy`, `markdownlint`, and `verify` from GitHub Actions integration `15368`.
+It required zero general approving reviews. It also required extra approval for unattributed changes.
+It restricted branch deletion and non-fast-forward updates, and the bypass list was empty.
+[Dated authenticated configuration](https://github.com/franklesniak/TerraformStyleGuide/pull/98#issuecomment-7255648371) · [GitHub ruleset-detail API](https://docs.github.com/en/rest/repos/rules#get-a-repository-ruleset).
+[TerraformStyleGuide ruleset](https://github.com/franklesniak/TerraformStyleGuide/rules/20623677).
 
-The current workflows do not push to `main`, so the empty bypass list does not break the
-current workflow graph.
+## Alternatives Considered
 
-## 4. Alternatives Considered
+The owner protected the branch immediately with an empty interim bypass list. An owner
+or administrator exception would also apply to ordinary human activity. On 2026-08-10,
+the owner found that the GitHub settings picker for this repository omitted the built-in
+Actions identity. The owner declined the API-only option because effective eligibility
+was unproven and the approved procedure used the web UI.
+[Original UI observation](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#3-why-the-bypass-list-is-empty) ·
+[Owner's amendment](https://github.com/franklesniak/TerraformStyleGuide/issues/28#issuecomment-5236192578).
 
-| Option | Decision |
-| --- | --- |
-| Protect the default branch now with an empty bypass; redesign the #22 writer later | Selected. It closes the current unprotected window without adding a credential or weakening the rule for humans. |
-| Add the owner or Repository administrators | Rejected. It permits ordinary human bypass and does not cause `GITHUB_TOKEN` to authenticate as that actor. |
-| Create a custom GitHub App now | Rejected for #28. Its credentials and permissions require a separate decision and drill. |
-| Add a write-enabled deploy key now | Rejected for #28. Its durable credential and SSH transport require a separate decision and drill. |
-| Delay all protection until #22 | Rejected. It leaves the current branch unprotected. |
-| Force integration ID `15368` through an API-only path | Rejected. Eligibility and effective bypass are unproven, and the owner selected a web-UI-only settings procedure. |
+The owner declined a custom app and a deploy key for issue #28. Either required a separate
+credential decision and test. Waiting for
+[TerraformStyleGuide issue #22](https://github.com/franklesniak/TerraformStyleGuide/issues/22)
+would have left the branch unprotected.
+[Original alternatives](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#4-alternatives-considered).
 
-## 5. Decision
+## When this decision must be revisited
 
-Accept the workflow-edit residual and keep the interim bypass list empty.
+Revisit this decision when any of these conditions occurs.
 
-The active, effective interim ruleset completes issue #28 and clears that issue as the
-prerequisite that blocks issue #22. Merging this decision record is the final repository
-record step for #28; the issue must not remain open waiting for a check that only #22 can
-create.
+- The repository's default branch changes or a change is proposed.
+- The original decision also called for review if issue #22 began authentication or write-enabled implementation work. The issue closed on 2026-10-01 without implementing the writer.
+- GitHub makes the built-in Actions app selectable as a bypass actor for this repository.
+- Someone proposes a custom GitHub App, deploy key, user, administrator, or repository role as a bypass actor.
+- The repository moves to an organization or gains an independent required-workflow mechanism.
+- Another maintainer joins the repository, making Code Owner review operationally viable.
+- GitHub changes how skipped jobs satisfy required checks.
+- A required check is renamed, moved, conditionally skipped, or removed.
 
-Issue #22 must not introduce or activate its planned write-enabled direct-push job until a
-separate decision selects and drills one of these shapes:
+An actual default-branch change requires revalidation of this decision and the live ruleset.
+[Original reconsideration triggers](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/decisions/0003-accept-required-check-workflow-edit-residual.md#8-when-this-decision-must-be-revisited).
 
-1. a supported, installed automation actor with a bounded credential and explicit bypass;
-2. a write-enabled deploy key with an explicitly accepted credential lifecycle; or
-3. a pull-request-based promotion design that needs no direct-push bypass.
+## Canonical guides
 
-The old assumption that the repository's `GITHUB_TOKEN` can bypass as public integration
-ID `15368` is retired unless a future recorded capability test proves actor selection and
-effective bypass on this repository. A user or administrator bypass must not be added just
-to preserve the old writer design.
-
-After issue #22 creates and successfully reports
-`Build Style Guide Artifacts / approve`, that exact context must be added to the required
-list following #22's temporary-ref drill and before #22 merges or activates its production
-writer. That extension is a #22 implementation responsibility, not a #28 closure
-criterion. The live effective rules and retained digest must then be updated.
-
-## 6. Retained effective-rule evidence
-
-Source:
-`https://api.github.com/repos/franklesniak/TerraformStyleGuide/rules/branches/main`
-
-The response was canonicalized with RFC 8785 JSON Canonicalization Scheme. The effective
-response contains only I-JSON values; object keys were sorted by UTF-16 code units, array
-order was preserved, and the canonical text was encoded as UTF-8 without a byte-order
-mark.
-
-SHA-256:
-
-```text
-d15bfb681d2cb7ba0ea6408225edc3be413547037246f5976d7d34817e26f826
-```
-
-Canonical effective-rule JSON:
-
-```json
-[{"ruleset_id":20623677,"ruleset_source":"franklesniak/TerraformStyleGuide","ruleset_source_type":"Repository","type":"deletion"},{"ruleset_id":20623677,"ruleset_source":"franklesniak/TerraformStyleGuide","ruleset_source_type":"Repository","type":"non_fast_forward"},{"parameters":{"allowed_merge_methods":["merge","squash","rebase"],"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":true,"required_reviewers":[]},"ruleset_id":20623677,"ruleset_source":"franklesniak/TerraformStyleGuide","ruleset_source_type":"Repository","type":"pull_request"},{"parameters":{"do_not_enforce_on_create":false,"required_status_checks":[{"context":"markdownlint","integration_id":15368},{"context":"policy","integration_id":15368},{"context":"verify","integration_id":15368}],"strict_required_status_checks_policy":true},"ruleset_id":20623677,"ruleset_source":"franklesniak/TerraformStyleGuide","ruleset_source_type":"Repository","type":"required_status_checks"}]
-```
-
-The ruleset-detail response separately recorded:
-
-- ruleset ID `20623677`;
-- name `terraform-style-guide-main-protection`;
-- target `branch`;
-- enforcement `active`;
-- inclusion `~DEFAULT_BRANCH`;
-- no exclusion; and
-- `main` reporting `protected: true` at commit
-  `aae05282b57f093cec8b63e59138db72c982f10e`.
-
-Issue #28 retains the pre-change empty-ruleset baseline and the direct-push rejection
-evidence. The latter is operational evidence rather than part of the effective-rule JSON.
-
-## 7. Consequences
-
-Positive consequences:
-
-- ordinary direct updates, deletions, and force pushes to the current default branch are
-  rejected;
-- three independent current checks must report before a pull request can merge;
-- missing or renamed required jobs block rather than silently weakening the rule; and
-- no human, role, deploy key, or unreviewed automation credential can bypass the rule.
-
-Accepted negative consequences:
-
-- a workflow-editing pull request can make required jobs skip successfully;
-- an emergency direct fix cannot use an administrator bypass; the owner must edit or
-  disable the ruleset;
-- changing the default branch moves the protection away from `main`; and
-- issue #22's old direct-writer design is blocked until its authentication and bypass
-  design is replaced or separately authorized and proven.
-
-## 8. When this decision must be revisited
-
-Revisit this decision when any of the following occurs:
-
-- the repository's default branch changes or is proposed to change;
-- issue #22 begins authentication or write-enabled implementation work;
-- GitHub makes the built-in Actions app selectable as a bypass actor for this repository;
-- a custom GitHub App, deploy key, user, administrator, or repository role is proposed for
-  bypass;
-- the repository moves to an organization or gains an independent required-workflow
-  mechanism;
-- the repository gains another maintainer, making Code Owner review operationally viable;
-- GitHub changes how skipped jobs satisfy required checks; or
-- any required check is renamed, moved, conditionally skipped, or removed.
+- [Host repository style guide](../../STYLE_GUIDE.md)
+- [Host repository style guide rationale](../../STYLE_GUIDE_RATIONALE.md)
 
 ## References
 
-1. [Issue #28](https://github.com/franklesniak/TerraformStyleGuide/issues/28) — options,
-   administrator procedure, amendments, and execution evidence.
-2. [Creating rulesets for a repository](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
-   — target selection and bypass-actor UI.
-3. [Troubleshooting required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
-   — skipped-job and missing-check behavior.
-4. [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token) — the
-   repository-scoped GitHub App installation token used by Actions workflows.
-5. [REST API endpoints for rules](https://docs.github.com/en/rest/repos/rules) — ruleset
-   details and effective rules for a branch.
+- [Terraform T1 supply-freeze record](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/docs/T1-SUPPLY-FREEZE-v1.md)
+- [TerraformStyleGuide issue #28](https://github.com/franklesniak/TerraformStyleGuide/issues/28)
+- [TerraformStyleGuide issue #22](https://github.com/franklesniak/TerraformStyleGuide/issues/22)
+- [Originating style guide](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/STYLE_GUIDE.md)
+- [Originating style guide rationale](https://github.com/franklesniak/TerraformStyleGuide/blob/fcbed1dfe7a035c03955f63ec9614eef7a673e69/STYLE_GUIDE_RATIONALE.md)
