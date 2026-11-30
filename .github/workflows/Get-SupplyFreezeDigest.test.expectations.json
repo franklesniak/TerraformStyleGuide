@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "name": "T1",
+  "schema": "TerraformStyleGuide.FrozenSupplyProfile.v1",
+  "tupleDigest": "ba5d7bf8891c6342dae3a0022fd4291926732fc10c3e690206a6a05e74b4e0b9",
+  "manifestPins": {
+    "REVIEWED_PACKAGE_SHA256": "c6db6befda88e58aa5568f52f44ca934af5751e545dba0644297b9fb15577e0d",
+    "REVIEWED_LOCK_SHA256": "84cbe61e33e4c66b653efd2bfbe3f80b0061368a64ad80ef0de4898da28d887d",
+    "REVIEWED_PACKAGE_BLOB": "103075d0d14f61b49d29cf2ed8dc8a7804fe092e",
+    "REVIEWED_LOCK_BLOB": "92a2f83a2d2d6904521800108ad0e1b1436909e2"
+  },
+  "methodDocument": "T1-SUPPLY-FREEZE-CURRENT-PROVENANCE-v1.md",
+  "remote": "https://github.com/franklesniak/TerraformStyleGuide.git",
+  "history": [
+    {
+      "commit": "e5064a672c10f4fad90f36e82af33ff8fc230b5f",
+      "blobs": ["103075d0d14f61b49d29cf2ed8dc8a7804fe092e", "92a2f83a2d2d6904521800108ad0e1b1436909e2"]
+    },
+    {
+      "commit": "143f54e52075a1ae1e999a6e242073e3d8d4a46b",
+      "blobs": ["2b88a0ac85d3a8b7286040e6b1f6c4ddb4d3bce1", "5c376ce2364e06c3ac4bc3ab8e3570e86b35f6ca"]
+    },
+    {
+      "commit": "aae05282b57f093cec8b63e59138db72c982f10e",
+      "blobs": ["05778c0eda0273a9217f7dc953795c2240473a14"]
+    }
+  ],
+  "omissions": [
+    { "group": 0, "label": "missing-current" },
+    { "group": 1, "label": "missing-historical" },
+    { "group": 2, "label": "missing-recorder" }
+  ],
+  "verifierControls": [
+    { "kind": "commit", "group": 0, "value": "e5064a672c10f4fad90f36e82af33ff8fc230b5f" },
+    { "kind": "commit", "group": 1, "value": "143f54e52075a1ae1e999a6e242073e3d8d4a46b" },
+    { "kind": "commit", "group": 2, "value": "aae05282b57f093cec8b63e59138db72c982f10e" },
+    { "kind": "blob", "group": 0, "value": "103075d0d14f61b49d29cf2ed8dc8a7804fe092e" },
+    { "kind": "blob", "group": 1, "value": "5c376ce2364e06c3ac4bc3ab8e3570e86b35f6ca" },
+    {
+      "kind": "sha256",
+      "group": 1,
+      "blob": "5c376ce2364e06c3ac4bc3ab8e3570e86b35f6ca",
+      "value": "277f7168ab3a4f1f7a2565de13191d64b1572e7cb92b67b0972b3242bd4de062"
+    },
+    { "kind": "blob", "group": 2, "value": "05778c0eda0273a9217f7dc953795c2240473a14" },
+    {
+      "kind": "sha256",
+      "group": 2,
+      "blob": "05778c0eda0273a9217f7dc953795c2240473a14",
+      "value": "30384451d56d0c77f6bdb7c7bae4792a2434388e67de70c5501774b0feeecd25"
+    },
+    {
+      "kind": "length",
+      "group": 2,
+      "blob": "05778c0eda0273a9217f7dc953795c2240473a14",
+      "value": 345232
+    }
+  ],
+  "success": "Current-profile inputs, historical T1 packages, and original recorder verification completed.\n",
+  "acquisitionCalls": 15,
+  "offlineCalls": 13,
+  "nativeFailureCalls": [13, 9],
+  "wrongPathBlobCall": 12,
+  "finalReadCall": 13,
+  "expectedProjection": {
+    "producer": { "profilePurpose": "reviewed-runtime-requirement-not-historical-lock-production" },
+    "provenance": { "historicalRecordIsCurrentGraphMeasurement": false, "advisoryDispositionGranted": false }
+  }
+}
