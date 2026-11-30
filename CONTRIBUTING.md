@@ -46,7 +46,7 @@ The build workflow checks deterministic generation without repository write cred
 
 ### Full guide assembly
 
-Run the generator with both source documents from the same checkout. The rationale source declares where the summary goes and where the appendix section starts. In `STYLE_GUIDE_RATIONALE.md`, put the summary declaration immediately after the selected `##` heading. Use the exact title of a single `##` heading in `STYLE_GUIDE.md` as the boundary.
+Run the generator with both source documents from the same checkout. The rationale source declares where the summary goes and where the appendix section starts. In `STYLE_GUIDE_RATIONALE.md`, put the summary declaration immediately after the selected `##` heading. Use the full title of a single `##` heading in `STYLE_GUIDE.md` as the boundary. The heading and any matching navigation row are compared without regard to case.
 
 ```markdown
 ## Executive Summary
@@ -55,7 +55,9 @@ Run the generator with both source documents from the same checkout. The rationa
 Summary text.
 ```
 
-Put `<!-- full-guide-v1 appendices-start -->` before the first appendix `##` heading, or at the end of the rationale when there are no appendices. The generator publishes each appendix in source order. Give each appendix a distinct title that does not repeat an existing Full guide heading. Existing explicit rationale placements take precedence over inferred insertion.
+Put `<!-- full-guide-v1 appendices-start -->` before the first appendix `##` heading, or at the end of the rationale when there are no appendices. The generator publishes each appendix in source order. Give each appendix a distinct `##` title. The generator rejects a matching `##` title in the assembled guide or an earlier appendix, without regard to case.
+
+A guide `##` or `###` heading can receive the nonempty body of a matching rationale `###` heading. When several ordinary rationale headings map to the same key, the last heading supplies the body. The summary key must be unique. An explicit placement for a key suppresses inferred placements for that key. A rationale heading inside an appendix can supply an inferred body and still appear in its appendix.
 
 Write composition headings at the start of a line with one space after `##` or `###`. Close a code fence with its opening indentation and quote prefix. For example, if a quoted fence opens with a greater-than sign, one space, and three tildes, close it with the same prefix and tildes.
 

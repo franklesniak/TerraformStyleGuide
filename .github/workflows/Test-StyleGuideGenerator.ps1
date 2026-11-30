@@ -182,9 +182,6 @@ function Assert-GeneratorByteSequence {
     # .PARAMETER Root
     # Absolute fixture repository directory.
     #
-    # .PARAMETER ExplainCompositionFailure
-    # Enable the fixture generator composition diagnostic.
-    #
     # .PARAMETER Golden
     # Independently captured path-to-byte map.
     #
@@ -221,17 +218,42 @@ function Test-FullGuideRoleFixture {
     # .SYNOPSIS
     # Checks a static classification vector or precise source refusal.
     #
+    # .DESCRIPTION
+    # Passes the supplied rows to the source classifier and compares their roles
+    # or the refusal ID with the expected result.
+    #
     # .PARAMETER Fixture
     # Rows and independently specified roles or refusal data.
     #
     # .EXAMPLE
+    # $hashtableVector = @{ Name = 'heading'; Rows = @('## Topic'); Context = 'Guide'; Roles = 'H2' }
     # Test-FullGuideRoleFixture -Fixture $hashtableVector
+    #
+    # # Passes silently when the source line has the H2 role.
+    #
+    # .EXAMPLE
+    # $hashtableVector = @{
+    #     Name = 'closing hashes'
+    #     Rows = @('## Topic ##')
+    #     Context = 'Guide'
+    #     Fault = 'heading-format'
+    # }
+    # Test-FullGuideRoleFixture -Fixture $hashtableVector
+    #
+    # # Passes silently when the classifier refuses the closing hashes with heading-format.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # None. A difference terminates the suite.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 1.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 1.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([void])]
     param ([hashtable]$Fixture)
@@ -259,6 +281,10 @@ function Assert-FullGuideRefusal {
     # .SYNOPSIS
     # Requires a specific composition refusal before publication.
     #
+    # .DESCRIPTION
+    # Calls the in-memory Full guide composer and checks the diagnostic ID.
+    # Successful composition or a different ID fails the assertion.
+    #
     # .PARAMETER Guide
     # Synthetic normative source.
     #
@@ -269,13 +295,29 @@ function Assert-FullGuideRefusal {
     # Required diagnostic ID.
     #
     # .EXAMPLE
-    # Assert-FullGuideRefusal -Guide $strGuide -Rationale $strRationale -Id 'missing-boundary'
+    # $hashtableInput = @{ Guide = '## Topic'; Rationale = '## Summary'; Id = 'missing-declaration' }
+    # Assert-FullGuideRefusal @hashtableInput
+    #
+    # # Passes silently when the rationale is missing both declarations and triggers missing-declaration.
+    #
+    # .EXAMPLE
+    # $hashtableInput = @{ Guide = '## Topic'; Rationale = '## Summary'; Id = 'missing-boundary' }
+    # Assert-FullGuideRefusal @hashtableInput
+    #
+    # # Fails the assertion because the composer reports missing-declaration.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # None. An unrelated failure does not satisfy the expectation.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 1.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 1.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([void])]
     param ([string]$Guide, [string]$Rationale, [string]$Id)
@@ -430,6 +472,10 @@ try {
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale.Replace($strDeclaration, '')) -Id 'missing-declaration'
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale.Replace($strDeclaration, $strDeclaration.ToUpperInvariant())) -Id 'malformed-declaration'
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale.Replace($strDeclaration, ("`n" + $strDeclaration))) -Id 'summary-declaration'
+    $strDuplicateSummary = $strRationale.Replace($strZone, "## Second Summary`n$strDeclaration`nsecond summary body`n$strZone")
+    Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale $strDuplicateSummary -Id 'summary-declaration'
+    $strPostZoneSummary = @($strZone, $strSummaryHeading, $strDeclaration, 'summary body') -join "`n"
+    Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale $strPostZoneSummary -Id 'summary-declaration'
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale + "`n" + $strZone) -Id 'duplicate-zone'
     $intInsideCommand = $strZone.IndexOf('appendices-start', [StringComparison]::Ordinal) + 1
     $strInvisibleCharacter = [string][char]0x200D
@@ -440,6 +486,7 @@ try {
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale.Replace('### IDENTITY', '### ' + $strSummaryTitle)) -Id 'ambiguous-summary-key'
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale.Replace('### IDENTITY', '### ' + $strUnicodeTitle)) -Id 'empty-leaf-key'
     Assert-FullGuideRefusal -Guide ($strGuideBoundary + "`n<!-- RATIONALE: absent -->") -Rationale $strRationale -Id 'missing-rationale-anchor'
+    Assert-FullGuideRefusal -Guide ($strGuideBoundary + "`n<!-- rationale: -->") -Rationale $strRationale -Id 'malformed-marker'
     Assert-FullGuideRefusal -Guide ($strGuideBoundary + "`n<!-- rationale-toc: ~~~ -->") -Rationale $strRationale -Id 'unclosed-fence'
     Assert-FullGuideRefusal -Guide ($strGuideBoundary + "`n## APPENDIX") -Rationale $strRationale -Id 'appendix-collision'
     Assert-FullGuideRefusal -Guide $strGuideBoundary -Rationale ($strRationale + "`n## recovery`nsecond body") -Id 'appendix-collision'
@@ -452,6 +499,11 @@ try {
         $strFull.Contains("### IDENTITY`n`nleaf body")) -Label 'fenced commands are literal and cursor recovers'
 
     $arrRoleFixtures = @(
+        @{ Name = 'backtick in fence info'; Rows = @('```lang`'); Context = 'Guide'; Fault = 'fence-info' },
+        @{ Name = 'unclosed comment'; Rows = @('<!-- ordinary'); Context = 'Guide'; Fault = 'unclosed-comment' },
+        @{ Name = 'single-line comment tail'; Rows = @('<!-- ordinary --> trailing'); Context = 'Guide'; Fault = 'comment-tail' },
+        @{ Name = 'multiline comment tail'; Rows = @('<!-- ordinary', '--> trailing'); Context = 'Guide'; Fault = 'comment-tail' },
+        @{ Name = 'active declaration in guide'; Rows = @($strZone); Context = 'Guide'; Fault = 'reserved-guide' },
         @{ Name = 'quoted heading'; Rows = @('> ## Title'); Context = 'Guide'; Fault = 'container-heading' },
         @{ Name = 'list marker'; Rows = @('  ' + $strLegacy); Context = 'Guide'; Fault = 'container-comment' },
         @{ Name = 'opaque multiline comment'; Rows = @('<!--', '', '### Example', '-->', '## Real'); Context = 'Guide'; Roles = 'Comment Comment Comment Comment H2' },

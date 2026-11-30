@@ -1173,6 +1173,10 @@ function Stop-FullGuideComposition {
     # .SYNOPSIS
     # Refuses a composition input and retains safe source locations.
     #
+    # .DESCRIPTION
+    # Throws an invalid-data exception with a fixed refusal ID and the source
+    # locations needed for an optional diagnostic.
+    #
     # .PARAMETER Id
     # Fixed identifier for the refused condition.
     #
@@ -1185,11 +1189,25 @@ function Stop-FullGuideComposition {
     # .EXAMPLE
     # Stop-FullGuideComposition -Id 'heading-format' -At $hashtableRow
     #
+    # # Throws with the heading's source location.
+    #
+    # .EXAMPLE
+    # Stop-FullGuideComposition -Id 'fence-close-prefix' -At $hashtableCloser -Related $hashtableOpener
+    #
+    # # Throws with the locations of both the candidate closer and its opener.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
+    #
     # .OUTPUTS
     # None. Always throws before publication.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseShouldProcessForStateChangingFunctions',
         '',
@@ -1227,13 +1245,29 @@ function Get-FullGuideLineRole {
     # Guide, rationale or standalone fragment interpretation.
     #
     # .EXAMPLE
+    # $arrRows = @(Get-FullGuideSourceRow -Content '## Topic' -Path 'STYLE_GUIDE.md')
     # $arrRoles = @(Get-FullGuideLineRole -Rows $arrRows -Context Guide)
+    #
+    # # $arrRoles contains one H2 role.
+    #
+    # .EXAMPLE
+    # $arrRows = @(Get-FullGuideSourceRow -Content '## Topic ##' -Path 'STYLE_GUIDE.md')
+    # Get-FullGuideLineRole -Rows $arrRows -Context Guide
+    #
+    # # Throws heading-format because the heading has closing hashes.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # System.String. One role for each input row, in order.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([string])]
     param (
@@ -1389,17 +1423,35 @@ function Get-FullGuideAnchor {
     # .SYNOPSIS
     # Computes the native, culture-invariant rationale key for a title.
     #
+    # .DESCRIPTION
+    # Converts the title to invariant lowercase, removes characters outside ASCII
+    # letters, digits, spaces and hyphens, and normalizes hyphens.
+    #
     # .PARAMETER Title
     # Literal heading title.
     #
     # .EXAMPLE
     # Get-FullGuideAnchor -Title 'Version Requirements'
     #
+    # # Returns 'version-requirements'.
+    #
+    # .EXAMPLE
+    # Get-FullGuideAnchor -Title '!!!'
+    #
+    # # Returns an empty string because the title has no key characters.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
+    #
     # .OUTPUTS
     # System.String. The normalized key, which can be empty.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([string])]
     param ([string]$Title)
@@ -1413,17 +1465,37 @@ function ConvertTo-RationaleBody {
     # .SYNOPSIS
     # Cleans rationale body rows while preserving their original locations.
     #
+    # .DESCRIPTION
+    # Removes source-only cross-references and surrounding blank lines or trailing
+    # separators. Rewrites guide links for the combined output and keeps row origins.
+    #
     # .PARAMETER Rows
     # Body rows, including nested headings.
     #
     # .EXAMPLE
-    # $arrBody = @(ConvertTo-RationaleBody -Rows $arrSectionRows)
+    # $hashtableRow = @{ Text = '[Topic](STYLE_GUIDE.md#topic)'; Path = 'STYLE_GUIDE_RATIONALE.md'; Line = 4 }
+    # $arrBody = @(ConvertTo-RationaleBody -Rows $hashtableRow)
+    #
+    # # The row text is '[Topic](#topic)' and the source line remains 4.
+    #
+    # .EXAMPLE
+    # $hashtableRow = @{ Text = '---'; Path = 'STYLE_GUIDE_RATIONALE.md'; Line = 4 }
+    # $arrBody = @(ConvertTo-RationaleBody -Rows $hashtableRow)
+    #
+    # # The trailing separator is removed and $arrBody is empty.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # System.Collections.Hashtable. Emits one row per retained line.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([hashtable])]
     param ([AllowEmptyCollection()][hashtable[]]$Rows)
@@ -1453,6 +1525,10 @@ function Get-FullGuideSourceRow {
     # .SYNOPSIS
     # Splits one source into physical lines with one-based locations.
     #
+    # .DESCRIPTION
+    # Splits decoded text at LF, CRLF or CR line endings. Associates each line
+    # with the supplied path and counts empty lines in its numbering.
+    #
     # .PARAMETER Content
     # Decoded Markdown source.
     #
@@ -1460,13 +1536,27 @@ function Get-FullGuideSourceRow {
     # Fixed repository-relative source path.
     #
     # .EXAMPLE
-    # $arrRows = @(Get-FullGuideSourceRow -Content $strGuide -Path 'STYLE_GUIDE.md')
+    # $arrRows = @(Get-FullGuideSourceRow -Content '## Topic' -Path 'STYLE_GUIDE.md')
+    #
+    # # The single row contains the heading and line number 1.
+    #
+    # .EXAMPLE
+    # $arrRows = @(Get-FullGuideSourceRow -Content "Title`r`n`r`nBody" -Path 'STYLE_GUIDE_RATIONALE.md')
+    #
+    # # The second row is empty and the Body row has line number 3.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # System.Collections.Hashtable. Streams rows in source order.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([hashtable])]
     param ([string]$Content, [string]$Path)
@@ -1483,6 +1573,10 @@ function Get-FullGuideRationale {
     # .SYNOPSIS
     # Reads both declarations and indexes the sections used in the Full guide.
     #
+    # .DESCRIPTION
+    # Validates the summary and appendix declarations. Returns the boundary,
+    # summary, section lookup and appendix occurrences for the composer.
+    #
     # .PARAMETER Rows
     # Complete rationale source rows.
     #
@@ -1490,13 +1584,28 @@ function Get-FullGuideRationale {
     # Classification of every source row, in the same order.
     #
     # .EXAMPLE
+    # $arrRoles = @(Get-FullGuideLineRole -Rows $arrRationale -Context Rationale)
     # $hashtableRationale = Get-FullGuideRationale -Rows $arrRationale -Roles $arrRoles
+    #
+    # # Valid source returns the boundary, summary, sections and appendices.
+    #
+    # .EXAMPLE
+    # Get-FullGuideRationale -Rows @() -Roles @()
+    #
+    # # Throws missing-declaration because no controls are present.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # System.Collections.Hashtable. Contains the boundary, summary and indexes.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([hashtable])]
     param ([hashtable[]]$Rows, [string[]]$Roles)
@@ -1596,6 +1705,10 @@ function Add-FullGuideSection {
     # .SYNOPSIS
     # Validates a rationale fragment and appends it with its provenance.
     #
+    # .DESCRIPTION
+    # Checks the cleaned body as a standalone fragment before changing the list.
+    # The requested mode controls whether the function adds a heading or blank lines.
+    #
     # .PARAMETER Output
     # Mutable list of emitted guide rows.
     #
@@ -1608,11 +1721,25 @@ function Add-FullGuideSection {
     # .EXAMPLE
     # Add-FullGuideSection -Output $listOutput -Section $hashtableSection -Mode Heading
     #
+    # # The list receives the heading and cleaned body with blank lines.
+    #
+    # .EXAMPLE
+    # Add-FullGuideSection -Output $listOutput -Section $hashtableSection -Mode Body
+    #
+    # # The list receives only the cleaned body rows with their original locations.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
+    #
     # .OUTPUTS
     # None. Adds safe, provenance-bearing rows to Output.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseShouldProcessForStateChangingFunctions',
         '',
@@ -1647,8 +1774,8 @@ function New-FullPayload {
     #
     # .DESCRIPTION
     # Honors explicit placements, inserts matching rationale leaves and the
-    # declared summary, and then appends the declared top-level appendix zone.
-    # Validates source, fragments and emitted roles before returning any bytes.
+    # declared summary, and appends the declared top-level appendix zone.
+    # Validates source, fragments and emitted roles before returning Markdown.
     #
     # .PARAMETER GuideContent
     # Complete decoded normative style guide.
@@ -1659,11 +1786,25 @@ function New-FullPayload {
     # .EXAMPLE
     # $strFull = New-FullPayload -GuideContent $strGuideContent -RationaleContent $strRationaleContent
     #
+    # # Valid sources return the combined Markdown with one final LF.
+    #
+    # .EXAMPLE
+    # New-FullPayload -GuideContent '## Topic' -RationaleContent '## Summary'
+    #
+    # # Throws missing-declaration because the rationale lacks both controls.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
+    #
     # .OUTPUTS
     # System.String. Combined LF-only Markdown with one final LF.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseShouldProcessForStateChangingFunctions',
         '',
@@ -1851,17 +1992,35 @@ function Write-FullGuideDiagnosis {
     # .SYNOPSIS
     # Writes a fixed composition remedy and its source locations to stderr.
     #
+    # .DESCRIPTION
+    # Writes one line for a recognized refusal ID. Uses a fixed message and
+    # known source locations from exception data.
+    #
     # .PARAMETER Exception
     # A composition refusal with fixed identifier and row origins.
     #
     # .EXAMPLE
-    # Write-FullGuideDiagnosis -Exception $objException
+    # Write-FullGuideDiagnosis -Exception $objCompositionException
+    #
+    # # A recognized refusal writes its ID, source locations and remedy to stderr.
+    #
+    # .EXAMPLE
+    # Write-FullGuideDiagnosis -Exception ([System.Exception]::new())
+    #
+    # # Writes nothing when the exception has no recognized composition ID.
+    #
+    # .INPUTS
+    # None. Pipeline input is not supported.
     #
     # .OUTPUTS
     # None. The diagnostic is written to the native stderr stream.
     #
     # .NOTES
-    # PRIVATE/INTERNAL HELPER. Version: 2.1.20261130.0
+    # PRIVATE/INTERNAL HELPER - This function is not part of the public API
+    # surface. Parameters, return shape, and positional contract may change
+    # without notice. All parameters are named.
+    #
+    # Version: 2.1.20261130.0
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([void])]
     param ([System.Exception]$Exception)
