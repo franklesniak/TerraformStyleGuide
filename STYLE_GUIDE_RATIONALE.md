@@ -3,7 +3,7 @@
 
 - **Status:** Active
 - **Owner:** TerraformStyleGuide Repository Maintainers
-- **Last Updated:** 2026-11-30
+- **Last Updated:** 2026-12-01
 - **Scope:** Explains the rationale, design philosophy, trade-offs, and historical context behind the normative Terraform rules in `STYLE_GUIDE.md`.
 - **Related:** [Terraform style guide](STYLE_GUIDE.md)
 
@@ -31,6 +31,7 @@ This companion document preserves the extended rationale, design philosophy, and
 ---
 
 ## Executive Summary: Terraform Philosophy
+<!-- full-guide-v1 summary-before=Terraform Version Requirements -->
 
 > For the actionable rules derived from this philosophy, see the [Quick Reference Checklist](STYLE_GUIDE.md#quick-reference-checklist) in the main guide.
 
@@ -206,6 +207,8 @@ Repo-local wrappers avoid this ambiguity when native Windows support matters. A 
 This guidance is about hook execution mechanics and actionable error messages. It does not change the guide's Terraform toolchain expectations, and it does not require or prohibit OpenTofu support.
 
 ---
+
+<!-- full-guide-v1 appendices-start -->
 
 ## Upgrading Terraform Versions
 
