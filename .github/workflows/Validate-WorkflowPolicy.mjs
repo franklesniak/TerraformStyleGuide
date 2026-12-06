@@ -300,6 +300,8 @@ function parseStrictJson(bytes, limits, category) {
 // maintenance authorization, live-base authentication, or merge approval.
 const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
 const POLICY_ROOT = path.resolve(SCRIPT_DIRECTORY, '../..');
+const canonicalArtifactVerifier = 'verify_generated_artifacts';
+const incumbentArtifactVerifier = 'verify';
 const VALIDATOR_VERSION = '3.0.0'; // Diagnostic only; consumers check schema/success.
 const RESULT_SCHEMA = 'StyleGuide.WorkflowPolicyResult.v1';
 const PREFLIGHT_SCHEMA = 'StyleGuide.WorkflowPreflightResult.v1';
@@ -362,7 +364,7 @@ function readContract() {
   expectExactKeys(contract, ['schema', 'roles', 'parser', 'actions', 'nativeDownloads'], 'contract-shape');
   if (contract.schema !== 'StyleGuide.WorkflowPolicyContract.v3') fail('contract-schema');
   expectExactKeys(contract.roles, ['artifactVerifier'], 'contract-roles');
-  if (!['verify_generated_artifacts', 'verify'].includes(contract.roles.artifactVerifier)) fail('contract-roles');
+  if (contract.roles.artifactVerifier !== canonicalArtifactVerifier) fail('contract-roles');
   expectExactKeys(contract.parser, ['version', 'resolved', 'integrity', 'treeSha256'], 'contract-parser');
   if (!/^[0-9a-f]{64}$/u.test(contract.parser.treeSha256)) fail('contract-parser');
   validateRegistryPackage(contract.parser, 'contract-parser');
@@ -554,88 +556,94 @@ function validateWorkflowObject(fileName, workflow, contract) {
   }
   expectDeepEqual(workflow.on, events, 'workflow-events');
   expectDeepEqual(workflow.permissions, {}, 'workflow-permissions');
-  const codeJobs = build ? [contract.roles.artifactVerifier, ...generatorPlatforms] : ['policy', 'markdownlint'];
+  if (build && contract.roles.artifactVerifier !== canonicalArtifactVerifier) fail('contract-roles');
+  const codeJobs = build ? [incumbentArtifactVerifier, canonicalArtifactVerifier, ...generatorPlatforms] : ['policy', 'markdownlint'];
   expectExactKeys(workflow.jobs, build ? [...codeJobs, 'publish_committed_artifacts'] : codeJobs, 'isolation-jobs');
-  for (const id of codeJobs) {
-    const job = workflow.jobs[id];
-    const platform = generatorPlatforms.indexOf(id);
-    const aggregate = build && platform < 0;
-    const keys = ['if', 'runs-on', 'timeout-minutes', 'permissions', 'steps'];
-    if (aggregate) keys.push('needs');
-    if (platform >= 0) keys.push('outputs');
-    expectExactKeys(job, keys, 'code-job-shape');
-    const live = "github.event_name != 'push' || github.event.deleted != true";
-    if (job.if !== (aggregate ? 'always() && (' + live + ')' : live)) fail('code-job-event');
-    expectDeepEqual(job.permissions, {}, 'code-job-permissions');
-    const runner = platform === 0 || platform === 1 ? 'windows-2025' : 'ubuntu-24.04';
-    if (job['runs-on'] !== runner || job['timeout-minutes'] !== 30) fail('code-job-execution');
-    if (aggregate) expectDeepEqual(job.needs, generatorPlatforms, 'generator-dependencies');
-    if (platform >= 0) {
-      expectDeepEqual(job.outputs, { revision: '${{ steps.proof.outputs.revision }}' }, 'generator-outputs');
-      const shell = platform === 0 ? 'powershell' : 'pwsh';
-      const expectedCount = platform === 2 ? 3 : 2;
-      if (!Array.isArray(job.steps) || job.steps.length !== expectedCount) fail('code-step-cardinality');
-      const acquire = job.steps[0];
-      expectExactKeys(acquire, ['id', 'shell', 'run', ...(Object.hasOwn(acquire, 'name') ? ['name'] : [])], 'code-step-shape');
-      if (acquire.id !== 'acquire' || acquire.shell !== shell || visibleLines(acquire.run).length === 0) fail('code-step-interface');
-      if (platform === 2) validateRunStep(job.steps[1], 'verify-checkout-credentials', ['./.github/workflows/Test-CheckoutCredentials.ps1']);
-      const proof = job.steps.at(-1);
-      expectExactKeys(proof, ['id', 'shell', 'run', ...(Object.hasOwn(proof, 'name') ? ['name'] : [])], 'code-step-shape');
-      if (proof.id !== 'proof' || proof.shell !== shell) fail('code-step-interface');
-      const host = ['WindowsPowerShell51', 'WindowsPowerShell7', 'LinuxPowerShell7'][platform];
-      const lines = visibleLines(proof.run);
-      if (lines.length !== 23) fail('generator-proof');
-      const expected = [
-        "$env:GIT_CONFIG_NOSYSTEM = '1'",
-        "$env:GIT_CONFIG_GLOBAL = '" + (platform === 2 ? '/dev/null' : 'NUL') + "'",
-        "$env:GIT_TERMINAL_PROMPT = '0'",
-        "$env:GIT_NO_REPLACE_OBJECTS = '1'",
-        '$strPowerShellPath = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName',
-        'if ([string]::IsNullOrEmpty($strPowerShellPath) -or -not [IO.File]::Exists($strPowerShellPath)) {',
-        "throw 'The current PowerShell executable is unavailable.'",
-        '}',
-      ];
-      for (const pass of [1, 2]) expected.push(
-        "& $strPowerShellPath -NoLogo -NoProfile -NonInteractive -File './.github/workflows/Test-StyleGuideGenerator.ps1' -ExpectedHost " + host,
-        '$intGeneratorExit = $LASTEXITCODE',
-        'if ($intGeneratorExit -isnot [int] -or $intGeneratorExit -ne 0) {',
-        "throw 'Generator pass " + pass + " failed.'",
-        '}',
-      );
-      expectDeepEqual(lines.slice(0, 18), expected, 'generator-proof');
-      const git = platform === 2 ? "'/usr/bin/git'" : "'C:\\Program Files\\Git\\bin\\git.exe'";
-      const tail = [
-        "$arrHead = @(& " + git + " rev-parse --verify 'HEAD^{commit}')",
-        "if ($LASTEXITCODE -ne 0 -or $arrHead.Count -ne 1 -or $arrHead[0] -cne $env:GITHUB_SHA) {",
-        "throw 'Generator proof revision mismatch.';",
-        '}',
-        '[IO.File]::AppendAllText($env:GITHUB_OUTPUT, (\'revision=\' + $arrHead[0] + "`n"), (New-Object Text.UTF8Encoding($false)))',
-      ];
-      expectDeepEqual(lines.slice(18).map(line => line.replace(/;$/u, '')), tail.map(line => line.replace(/;$/u, '')), 'generator-proof');
-      continue;
-    }
-    const roles = [
-      ...(aggregate ? [['admit-generator-platforms', null]] : []),
-      ['acquire', null],
-      ['verify-checkout-credentials', ['./.github/workflows/Test-CheckoutCredentials.ps1']],
-      ...(build ? [] : [['initialize-toolchain', ['./.github/workflows/Initialize-CiToolchain.ps1', '-WorkflowDependencies']]]),
-      build ? ['generate_style_guide_artifacts', ['./.github/workflows/Test-StyleGuideArtifacts.ps1']]
-        : id === 'policy' ? ['validate', null] : ['lint', ['./.github/workflows/Invoke-MarkdownLint.ps1']],
-      ...(id === 'markdownlint' ? [['audit', null]] : []),
-    ];
-    if (!Array.isArray(job.steps) || job.steps.length !== roles.length) fail('code-step-cardinality');
-    roles.forEach(([role, call], index) => {
-      const step = job.steps[index];
-      if (role === 'admit-generator-platforms') {
-        expectExactKeys(step, ['id', 'shell', 'run', 'env', ...(Object.hasOwn(step, 'name') ? ['name'] : [])], 'generator-admission');
-        if (step.id !== role || step.shell !== 'pwsh') fail('generator-admission');
-        expectDeepEqual(step.env, { GENERATOR_RESULTS: '${{ toJSON(needs) }}' }, 'generator-admission');
-        expectDeepEqual(visibleLines(step.run), visibleLines(generatorAdmission), 'generator-admission');
-      } else validateRunStep(step, role, call);
-    });
-  }
+  for (const id of codeJobs) validateCodeJob(id, workflow.jobs[id], build);
   if (!build) return;
-  const publisher = workflow.jobs.publish_committed_artifacts;
+  expectDeepEqual(workflow.jobs[canonicalArtifactVerifier], workflow.jobs[incumbentArtifactVerifier], 'verifier-parity');
+  validatePublisher(workflow.jobs.publish_committed_artifacts, contract);
+}
+
+function validateCodeJob(id, job, build) {
+  const platform = generatorPlatforms.indexOf(id);
+  const aggregate = build && platform < 0;
+  const keys = ['if', 'runs-on', 'timeout-minutes', 'permissions', 'steps'];
+  if (aggregate) keys.push('needs');
+  if (platform >= 0) keys.push('outputs');
+  expectExactKeys(job, keys, 'code-job-shape');
+  const live = "github.event_name != 'push' || github.event.deleted != true";
+  if (job.if !== (aggregate ? 'always() && (' + live + ')' : live)) fail('code-job-event');
+  expectDeepEqual(job.permissions, {}, 'code-job-permissions');
+  const runner = platform === 0 || platform === 1 ? 'windows-2025' : 'ubuntu-24.04';
+  if (job['runs-on'] !== runner || job['timeout-minutes'] !== 30) fail('code-job-execution');
+  if (aggregate) expectDeepEqual(job.needs, generatorPlatforms, 'generator-dependencies');
+  if (platform >= 0) {
+    expectDeepEqual(job.outputs, { revision: '${{ steps.proof.outputs.revision }}' }, 'generator-outputs');
+    const shell = platform === 0 ? 'powershell' : 'pwsh';
+    const expectedCount = platform === 2 ? 3 : 2;
+    if (!Array.isArray(job.steps) || job.steps.length !== expectedCount) fail('code-step-cardinality');
+    const acquire = job.steps[0];
+    expectExactKeys(acquire, ['id', 'shell', 'run', ...(Object.hasOwn(acquire, 'name') ? ['name'] : [])], 'code-step-shape');
+    if (acquire.id !== 'acquire' || acquire.shell !== shell || visibleLines(acquire.run).length === 0) fail('code-step-interface');
+    if (platform === 2) validateRunStep(job.steps[1], 'verify-checkout-credentials', ['./.github/workflows/Test-CheckoutCredentials.ps1']);
+    const proof = job.steps.at(-1);
+    expectExactKeys(proof, ['id', 'shell', 'run', ...(Object.hasOwn(proof, 'name') ? ['name'] : [])], 'code-step-shape');
+    if (proof.id !== 'proof' || proof.shell !== shell) fail('code-step-interface');
+    const host = ['WindowsPowerShell51', 'WindowsPowerShell7', 'LinuxPowerShell7'][platform];
+    const lines = visibleLines(proof.run);
+    if (lines.length !== 23) fail('generator-proof');
+    const expected = [
+      "$env:GIT_CONFIG_NOSYSTEM = '1'",
+      "$env:GIT_CONFIG_GLOBAL = '" + (platform === 2 ? '/dev/null' : 'NUL') + "'",
+      "$env:GIT_TERMINAL_PROMPT = '0'",
+      "$env:GIT_NO_REPLACE_OBJECTS = '1'",
+      '$strPowerShellPath = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName',
+      'if ([string]::IsNullOrEmpty($strPowerShellPath) -or -not [IO.File]::Exists($strPowerShellPath)) {',
+      "throw 'The current PowerShell executable is unavailable.'",
+      '}',
+    ];
+    for (const pass of [1, 2]) expected.push(
+      "& $strPowerShellPath -NoLogo -NoProfile -NonInteractive -File './.github/workflows/Test-StyleGuideGenerator.ps1' -ExpectedHost " + host,
+      '$intGeneratorExit = $LASTEXITCODE',
+      'if ($intGeneratorExit -isnot [int] -or $intGeneratorExit -ne 0) {',
+      "throw 'Generator pass " + pass + " failed.'",
+      '}',
+    );
+    expectDeepEqual(lines.slice(0, 18), expected, 'generator-proof');
+    const git = platform === 2 ? "'/usr/bin/git'" : "'C:\\Program Files\\Git\\bin\\git.exe'";
+    const tail = [
+      "$arrHead = @(& " + git + " rev-parse --verify 'HEAD^{commit}')",
+      "if ($LASTEXITCODE -ne 0 -or $arrHead.Count -ne 1 -or $arrHead[0] -cne $env:GITHUB_SHA) {",
+      "throw 'Generator proof revision mismatch.';",
+      '}',
+      '[IO.File]::AppendAllText($env:GITHUB_OUTPUT, (\'revision=\' + $arrHead[0] + "`n"), (New-Object Text.UTF8Encoding($false)))',
+    ];
+    expectDeepEqual(lines.slice(18).map(line => line.replace(/;$/u, '')), tail.map(line => line.replace(/;$/u, '')), 'generator-proof');
+    return;
+  }
+  const roles = [
+    ...(aggregate ? [['admit-generator-platforms', null]] : []),
+    ['acquire', null],
+    ['verify-checkout-credentials', ['./.github/workflows/Test-CheckoutCredentials.ps1']],
+    ...(build ? [] : [['initialize-toolchain', ['./.github/workflows/Initialize-CiToolchain.ps1', '-WorkflowDependencies']]]),
+    build ? ['generate_style_guide_artifacts', ['./.github/workflows/Test-StyleGuideArtifacts.ps1']]
+      : id === 'policy' ? ['validate', null] : ['lint', ['./.github/workflows/Invoke-MarkdownLint.ps1']],
+    ...(id === 'markdownlint' ? [['audit', null]] : []),
+  ];
+  if (!Array.isArray(job.steps) || job.steps.length !== roles.length) fail('code-step-cardinality');
+  roles.forEach(([role, call], index) => {
+    const step = job.steps[index];
+    if (role === 'admit-generator-platforms') {
+      expectExactKeys(step, ['id', 'shell', 'run', 'env', ...(Object.hasOwn(step, 'name') ? ['name'] : [])], 'generator-admission');
+      if (step.id !== role || step.shell !== 'pwsh') fail('generator-admission');
+      expectDeepEqual(step.env, { GENERATOR_RESULTS: '${{ toJSON(needs) }}' }, 'generator-admission');
+      expectDeepEqual(visibleLines(step.run), visibleLines(generatorAdmission), 'generator-admission');
+    } else validateRunStep(step, role, call);
+  });
+}
+
+function validatePublisher(publisher, contract) {
   expectExactKeys(publisher, ['runs-on', 'timeout-minutes', 'permissions', 'needs', 'steps'], 'publisher-shape');
   expectDeepEqual(publisher.permissions, { contents: 'read' }, 'publisher-permissions');
   if (publisher.needs !== contract.roles.artifactVerifier || publisher['runs-on'] !== 'ubuntu-24.04' || publisher['timeout-minutes'] !== 10) fail('publisher-execution');
@@ -686,7 +694,7 @@ async function main(args = process.argv.slice(2)) {
   return { schema: RESULT_SCHEMA, ...common, casesPassed: 0, workflowSha256 };
 }
 
-export { PolicyError, LIMITS, readContract, readJsonBytes, validatePackagePair, validateParserLock, foldParserTree, assertReviewedParserTree, loadYamlBindings, parseStrictYaml, validateWorkflowObject, readInput, main };
+export { PolicyError, LIMITS, readContract, readJsonBytes, validatePackagePair, validateParserLock, foldParserTree, assertReviewedParserTree, loadYamlBindings, parseStrictYaml, validateWorkflowObject, validateCodeJob, validatePublisher, readInput, main };
 
 // Prefer loader identity; retain direct-call detection on runtimes without this property.
 const isMain = typeof import.meta.main === 'boolean' ? import.meta.main : (() => {
