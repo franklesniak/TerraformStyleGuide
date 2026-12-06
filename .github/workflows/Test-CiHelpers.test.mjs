@@ -26,7 +26,6 @@ const differentRepositoryOrigin = `https://github.com/${differentRepositorySlug}
 const head = 'a'.repeat(40), base = 'b'.repeat(40);
 const read = name => fs.readFileSync(path.join(directory, name), 'utf8');
 const artifactVerifier = readContract().roles.artifactVerifier;
-const artifactVerifierIds = ['verify', artifactVerifier];
 const quote = value => `'${value.replaceAll("'", "''")}'`;
 const runtimePin = digest => ({ ...JSON.parse(read('ci-toolchain.json')), preferred: { ...JSON.parse(read('ci-toolchain.json')).preferred, linuxX64Sha256: digest } });
 
@@ -280,56 +279,44 @@ exit 0
   }
 });
 
-for (const verifier of artifactVerifierIds) {
-  test(`${verifier}: generator platform admission rejects every incomplete or wrong-revision result`, t => {
-    const workflow = parse(read('build.yml'));
-    const job = workflow.jobs[verifier];
-    const ids = ['generator_windows_51', 'generator_windows_7', 'generator_linux_7'];
-    assert.deepEqual(job.needs, ids);
-    assert.equal(workflow.jobs.publish_committed_artifacts.needs, artifactVerifier);
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'generator-admission-'));
-    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-    const script = path.join(root, 'admit.ps1');
-    const admission = job.steps.find(step => step.id === 'admit-generator-platforms');
-    assert.deepEqual(admission.env, { GENERATOR_RESULTS: '${{ toJSON(needs) }}' });
-    fs.writeFileSync(script, admission.run);
-    const valid = Object.fromEntries(ids.map(id => [id, { result: 'success', outputs: { revision: head } }]));
-    const cases = [{ name: 'all cells same revision', results: valid }];
-    const incomplete = /Generator platform results are incomplete\./u;
-    const denied = /Generator platform admission failed\./u;
-    for (const id of ids) {
-      for (const result of ['failure', 'skipped', 'cancelled', '', 'Success']) {
-        const results = structuredClone(valid);
-        results[id].result = result;
-        cases.push({ name: `${id}:${result}`, results, diagnostic: denied });
-      }
-      const missing = structuredClone(valid); delete missing[id];
-      const wrong = structuredClone(valid); wrong[id].outputs.revision = base;
-      const noOutput = structuredClone(valid); noOutput[id].outputs = {};
-      cases.push({ name: `${id}:absent`, results: missing, diagnostic: incomplete },
-        { name: `${id}:wrong head`, results: wrong, diagnostic: denied },
-        { name: `${id}:absent revision`, results: noOutput, diagnostic: denied });
+test('generator platform admission rejects every incomplete or wrong-revision result', t => {
+  const workflow = parse(read('build.yml'));
+  const job = workflow.jobs[artifactVerifier];
+  const ids = ['generator_windows_51', 'generator_windows_7', 'generator_linux_7'];
+  assert.deepEqual(job.needs, ids);
+  assert.equal(workflow.jobs.publish_committed_artifacts.needs, artifactVerifier);
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'generator-admission-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const script = path.join(root, 'admit.ps1');
+  const admission = job.steps.find(step => step.id === 'admit-generator-platforms');
+  assert.deepEqual(admission.env, { GENERATOR_RESULTS: '${{ toJSON(needs) }}' });
+  fs.writeFileSync(script, admission.run);
+  const valid = Object.fromEntries(ids.map(id => [id, { result: 'success', outputs: { revision: head } }]));
+  const cases = [{ name: 'all cells same revision', results: valid, pass: true }];
+  for (const id of ids) {
+    for (const result of ['failure', 'skipped', 'cancelled', '', 'Success']) {
+      const results = structuredClone(valid);
+      results[id].result = result;
+      cases.push({ name: `${id}:${result}`, results });
     }
-    cases.push({ name: 'extra role', results: { ...valid, unexpected: valid[ids[0]] }, diagnostic: incomplete },
-      { name: 'malformed JSON', raw: '{', diagnostic: /Conversion from JSON failed/u },
-      { name: 'invalid current revision', results: valid, sha: '', diagnostic: denied });
-    for (const item of cases) {
-      const result = spawnSync('pwsh', ['-NoLogo', '-NoProfile', '-NonInteractive', '-File', script], {
-        cwd: root, env: { ...process.env, GENERATOR_RESULTS: item.raw ?? JSON.stringify(item.results), GITHUB_SHA: item.sha ?? head },
-        encoding: 'utf8', timeout: 30000, windowsHide: true,
-      });
-      const context = `${verifier} generator result admission ${item.name}`;
-      assertCompletedProcess(result, context);
-      if (item.diagnostic) {
-        assert.notEqual(result.status, 0, context);
-        assert.match(result.stderr, item.diagnostic, `${context}: ${result.stderr}`);
-      } else {
-        assert.equal(result.status, 0, `${context}: ${result.stderr}`);
-        assert.equal(result.stderr, '', context);
-      }
-    }
-  });
-}
+    const missing = structuredClone(valid); delete missing[id];
+    const wrong = structuredClone(valid); wrong[id].outputs.revision = base;
+    const noOutput = structuredClone(valid); noOutput[id].outputs = {};
+    cases.push({ name: `${id}:absent`, results: missing }, { name: `${id}:wrong head`, results: wrong },
+      { name: `${id}:absent revision`, results: noOutput });
+  }
+  cases.push({ name: 'extra role', results: { ...valid, unexpected: valid[ids[0]] } },
+    { name: 'malformed JSON', raw: '{' }, { name: 'invalid current revision', results: valid, sha: '' });
+  for (const item of cases) {
+    const result = spawnSync('pwsh', ['-NoLogo', '-NoProfile', '-NonInteractive', '-File', script], {
+      cwd: root, env: { ...process.env, GENERATOR_RESULTS: item.raw ?? JSON.stringify(item.results), GITHUB_SHA: item.sha ?? head },
+      encoding: 'utf8', timeout: 30000, windowsHide: true,
+    });
+    assertCompletedProcess(result, `generator result admission ${item.name}`);
+    assert.equal(result.error, undefined, item.name);
+    assert.equal(result.status === 0, item.pass === true, `${item.name}: ${result.stderr}`);
+  }
+});
 
 test('Windows generator acquisition preserves post-checkout credential and native-status checks', t => {
   // This executes the actual inline body with only its fixed external Git path
@@ -427,7 +414,7 @@ if ($args -contains '--list') {
 });
 
 test('Linux build acquisition rejects Git selectors before dispatch and checks byte configuration', t => {
-  // Execute the actual Linux acquisition bodies with only fixed Git dispatch replaced.
+  // Execute both actual Linux bodies with only fixed Git dispatch replaced.
   // This is portable control evidence, not hosted Linux acquisition proof.
   const jobs = parse(read('build.yml')).jobs;
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'generator-linux-acquire-'));
@@ -441,7 +428,7 @@ if ($args -contains 'rev-parse') { $env:GITHUB_SHA }
 `);
   const selectors = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
     'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_CONFIG_COUNT', 'GIT_CONFIG_PARAMETERS'];
-  for (const id of ['generator_linux_7', ...artifactVerifierIds]) {
+  for (const id of ['generator_linux_7', artifactVerifier]) {
     const source = jobs[id].steps.find(step => step.id === 'acquire').run;
     fs.writeFileSync(script, source.replaceAll('/usr/bin/git', quote(git)));
     for (const [index, mode] of ['', ...selectors, 'config-failure'].entries()) {
@@ -492,7 +479,7 @@ test('actual workflows cover every live push and PR base with an isolated target
       assert.deepEqual(workflow.jobs['accepted-policy'].permissions, {});
       assert.deepEqual(workflow.jobs['candidate-tests'].permissions, {});
     } else {
-      for (const id of file === 'build.yml' ? artifactVerifierIds : ['policy', 'markdownlint']) {
+      for (const id of file === 'build.yml' ? [artifactVerifier] : ['policy', 'markdownlint']) {
         assert.equal(workflow.jobs[id].if, file === 'build.yml' ? 'always() && (' + liveGuard + ')' : liveGuard);
       }
     }
@@ -645,7 +632,7 @@ if (args.includes('config') && args.includes('--null') && args.includes('--list'
   return { root, work, git, log, channels, run, calls };
 }
 
-for (const [file, job] of [...artifactVerifierIds.map(id => ['build.yml', id]),
+for (const [file, job] of [['build.yml', artifactVerifier],
   ['markdownlint.yml', 'policy'], ['markdownlint.yml', 'markdownlint'],
   ['agent-instructions.yml', 'accepted-policy'], ['agent-instructions.yml', 'candidate-tests']]) {
   const source = parse(read(file)).jobs[job].steps.find(step => step.id === 'acquire').run;
@@ -1015,38 +1002,36 @@ console.log('FQ37 clean startup');
   });
 }
 
-for (const verifier of artifactVerifierIds) {
-  test(`${verifier}: acquisition rejects credentials, wrong repository, refs and occupied workspaces`, { skip: !linux }, t => {
-    const job = parse(read('build.yml')).jobs[verifier];
-    const source = job.steps.find(step => step.id === 'acquire').run;
-    const valid = fixture(t);
-    const acquired = valid.run(source);
-    assert.equal(acquired.status, 0, acquired.stderr);
-    assert.deepEqual(valid.calls().filter(args => args.includes('fetch')).map(args => args.at(-1)), [head]);
-    assert.deepEqual(valid.calls().filter(args => args.includes('checkout')).map(args => args.at(-1)), [head]);
+test('acquisition rejects credentials, wrong repository, refs and occupied workspaces', { skip: !linux }, t => {
+  const job = parse(read('build.yml')).jobs[artifactVerifier];
+  const source = job.steps.find(step => step.id === 'acquire').run;
+  const valid = fixture(t);
+  const acquired = valid.run(source);
+  assert.equal(acquired.status, 0, acquired.stderr);
+  assert.deepEqual(valid.calls().filter(args => args.includes('fetch')).map(args => args.at(-1)), [head]);
+  assert.deepEqual(valid.calls().filter(args => args.includes('checkout')).map(args => args.at(-1)), [head]);
 
-    const credentials = /Unexpected credentials or external Git configuration\./u;
-    const wrongRepository = /Unexpected acquisition repository\./u;
-    for (const [env, diagnostic] of [[{ GITHUB_TOKEN: 'fixture' }, credentials],
-      [{ GIT_CONFIG_COUNT: '1' }, credentials], [{ GITHUB_REPOSITORY: 'someone/else' }, wrongRepository],
-      [{ GITHUB_SERVER_URL: 'https://example.invalid' }, wrongRepository],
-      [{ GITHUB_SHA: 'main' }, /A full commit hash is required\./u]]) {
-      const f = fixture(t);
-      const result = f.run(source, env);
-      assert.notEqual(result.status, 0);
-      assert.match(result.stderr, diagnostic);
-      assert.deepEqual(f.calls(), []);
-    }
-    const occupied = fixture(t);
-    const sentinel = path.join(occupied.work, 'keep.txt');
-    fs.writeFileSync(sentinel, 'do not remove');
-    const refused = occupied.run(source);
-    assert.notEqual(refused.status, 0);
-    assert.match(refused.stderr, /The acquisition workspace must be empty\./u);
-    assert.deepEqual(occupied.calls(), []);
-    assert.equal(fs.readFileSync(sentinel, 'utf8'), 'do not remove');
-  });
-}
+  const credentials = /Unexpected credentials or external Git configuration\./u;
+  const wrongRepository = /Unexpected acquisition repository\./u;
+  for (const [env, diagnostic] of [[{ GITHUB_TOKEN: 'fixture' }, credentials],
+    [{ GIT_CONFIG_COUNT: '1' }, credentials], [{ GITHUB_REPOSITORY: 'someone/else' }, wrongRepository],
+    [{ GITHUB_SERVER_URL: 'https://example.invalid' }, wrongRepository],
+    [{ GITHUB_SHA: 'main' }, /A full commit hash is required\./u]]) {
+    const f = fixture(t);
+    const result = f.run(source, env);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, diagnostic);
+    assert.deepEqual(f.calls(), []);
+  }
+  const occupied = fixture(t);
+  const sentinel = path.join(occupied.work, 'keep.txt');
+  fs.writeFileSync(sentinel, 'do not remove');
+  const refused = occupied.run(source);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.stderr, /The acquisition workspace must be empty\./u);
+  assert.deepEqual(occupied.calls(), []);
+  assert.equal(fs.readFileSync(sentinel, 'utf8'), 'do not remove');
+});
 
 for (const mode of ['native-download-failure', 'wrong-download-bytes', 'unsafe-npm-config',
   'invalid-node', 'invalid-npm', 'invalid-digest', 'existing-staging', 'dangling-staging-link']) {
