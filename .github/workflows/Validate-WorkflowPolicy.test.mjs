@@ -7,13 +7,12 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import test from 'node:test';
 import {
   LIMITS, readContract, validatePackagePair, foldParserTree, assertReviewedParserTree,
-  loadYamlBindings, parseStrictYaml, validateWorkflowObject, validateCodeJob, validatePublisher, readJsonBytes, main,
+  loadYamlBindings, parseStrictYaml, validateWorkflowObject, readJsonBytes, main,
 } from './Validate-WorkflowPolicy.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
 const contract = readContract();
-const artifactVerifierIds = ['verify', 'verify_generated_artifacts'];
 await loadYamlBindings(contract);
 const clone = value => structuredClone(value);
 const step = (id, run) => ({ id, shell: 'pwsh', run });
@@ -133,10 +132,7 @@ ConvertTo-Json -InputObject $results -Compress
 
 test('valid small workflow interfaces; build requires no Node installation', () => {
   for (const [file, value] of Object.entries(fixtures)) validateWorkflowObject(file, value, contract);
-  assert.equal(contract.roles.artifactVerifier, 'verify_generated_artifacts');
-  const jobs = fixtures['build.yml'].jobs;
-  for (const id of artifactVerifierIds) assert.equal(jobs[id].steps.length, 4);
-  assert.deepEqual(jobs.verify_generated_artifacts, jobs.verify);
+  assert.equal(fixtures['build.yml'].jobs[contract.roles.artifactVerifier].steps.length, 4);
 });
 
 test('FQ37 direct Node steps require exact sanitation and retain fixed command checks', () => {
@@ -155,19 +151,17 @@ test('FQ37 direct Node steps require exact sanitation and retain fixed command c
 });
 
 test('platform role mutations cannot supply their own policy expectations', () => {
-  for (const id of artifactVerifierIds) {
-    for (const [mode, category] of [['admission', 'generator-admission'],
-      ['dependency', 'generator-dependencies'], ['job', 'isolation-jobs']]) {
-      const value = clone(fixtures['build.yml']);
-      const verifier = value.jobs[id];
-      if (mode === 'admission') verifier.steps[0].run = verifier.steps[0].run.replace("'generator_linux_7'", "'generator_linux_other'");
-      if (mode === 'dependency') verifier.needs[2] = 'generator_linux_other';
-      if (mode === 'job') {
-        value.jobs.generator_linux_other = value.jobs.generator_linux_7;
-        delete value.jobs.generator_linux_7;
-      }
-      assert.throws(() => validateWorkflowObject('build.yml', value, contract), error => error.category === category);
+  for (const [mode, category] of [['admission', 'generator-admission'],
+    ['dependency', 'generator-dependencies'], ['job', 'isolation-jobs']]) {
+    const value = clone(fixtures['build.yml']);
+    const verifier = value.jobs[contract.roles.artifactVerifier];
+    if (mode === 'admission') verifier.steps[0].run = verifier.steps[0].run.replace("'generator_linux_7'", "'generator_linux_other'");
+    if (mode === 'dependency') verifier.needs[2] = 'generator_linux_other';
+    if (mode === 'job') {
+      value.jobs.generator_linux_other = value.jobs.generator_linux_7;
+      delete value.jobs.generator_linux_7;
     }
+    assert.throws(() => validateWorkflowObject('build.yml', value, contract), error => error.category === category);
   }
 });
 
@@ -189,60 +183,27 @@ test('weekly audit can move to another valid time without a policy edit', () => 
   }
 });
 
-test('build requires exactly the two complete artifact verifiers', () => {
-  for (const id of artifactVerifierIds) {
-    const missing = clone(fixtures['build.yml']);
-    delete missing.jobs[id];
-    assert.throws(() => validateWorkflowObject('build.yml', missing, contract), error => error.category === 'isolation-jobs');
-
-    const drift = clone(fixtures['build.yml']);
-    drift.jobs[id].steps.find(step => step.id === 'acquire').run += "\nWrite-Output 'fixture drift'\n";
-    assert.throws(() => validateWorkflowObject('build.yml', drift, contract), error => error.category === 'verifier-parity');
-  }
-  const extra = clone(fixtures['build.yml']);
-  extra.jobs.extra_verifier = clone(extra.jobs.verify);
-  assert.throws(() => validateWorkflowObject('build.yml', extra, contract), error => error.category === 'isolation-jobs');
-});
-
-test('publisher eligibility depends only on canonical verification success', () => {
-  const workflow = fixtures['build.yml'];
-  validateWorkflowObject('build.yml', workflow, contract);
-  const publisher = workflow.jobs.publish_committed_artifacts;
-  assert.equal(publisher.needs, 'verify_generated_artifacts');
-  // With no explicit if condition, Actions requires every direct dependency to succeed.
-  assert.equal(Object.hasOwn(publisher, 'if'), false);
-  const outcomes = ['success', 'failure', 'cancelled', 'skipped'];
-  for (const incumbent of outcomes) {
-    for (const canonical of outcomes) {
-      const results = { verify: incumbent, verify_generated_artifacts: canonical };
-      const eligible = results[publisher.needs] === 'success';
-      assert.equal(eligible, canonical === 'success', `${incumbent}/${canonical}`);
-    }
-  }
-  for (const needs of ['verify', ['verify_generated_artifacts'], ['verify', 'verify_generated_artifacts']]) {
-    const wrong = clone(workflow);
-    wrong.jobs.publish_committed_artifacts.needs = needs;
-    assert.throws(() => validateWorkflowObject('build.yml', wrong, contract), error => error.category === 'publisher-execution');
-  }
-});
-
 const cases = JSON.parse(fs.readFileSync(path.join(directory, 'workflow-policy-cases.json'), 'utf8'));
 assert.equal(cases.schema, 'StyleGuide.WorkflowPolicyCases.v3');
 assert.ok(Array.isArray(cases.cases) && cases.cases.length > 0, 'Workflow mutation catalog must contain cases.');
-for (const verifier of artifactVerifierIds) {
-  test(`historical single verifier ${verifier} satisfies the job and publisher checks`, () => {
+for (const verifier of ['verify_generated_artifacts', 'verify']) {
+  const selectedContract = { ...contract, roles: { artifactVerifier: verifier } };
+  test(`valid common workflow with native check ${verifier}`, () => {
     const value = clone(fixtures['build.yml']);
-    const other = artifactVerifierIds.find(id => id !== verifier);
-    delete value.jobs[other];
-    const { publish_committed_artifacts: publisher, ...jobs } = value.jobs;
-    publisher.needs = verifier;
-    assert.deepEqual(Object.keys(jobs).sort(), ['generator_linux_7', 'generator_windows_51', 'generator_windows_7', verifier]);
-    for (const [id, job] of Object.entries(jobs)) validateCodeJob(id, job, true);
-    validatePublisher(publisher, { ...contract, roles: { artifactVerifier: verifier } });
-    assert.throws(() => validateWorkflowObject('build.yml', value, contract), error => error.category === 'isolation-jobs');
+    const job = value.jobs[contract.roles.artifactVerifier];
+    delete value.jobs[contract.roles.artifactVerifier];
+    value.jobs[verifier] = job;
+    value.jobs.publish_committed_artifacts.needs = verifier;
+    validateWorkflowObject('build.yml', value, selectedContract);
   });
   for (const item of cases.cases) test(`${verifier}: ${item.name}`, () => {
     const value = clone(fixtures[item.workflow]);
+    if (item.workflow === 'build.yml') {
+      const job = value.jobs[contract.roles.artifactVerifier];
+      delete value.jobs[contract.roles.artifactVerifier];
+      value.jobs[verifier] = job;
+      value.jobs.publish_committed_artifacts.needs = verifier;
+    }
     const keys = item.path.map(key => key === '$artifactVerifier' ? verifier : key);
     let target = value;
     for (const key of keys.slice(0, -1)) target = target[key];
@@ -250,7 +211,7 @@ for (const verifier of artifactVerifierIds) {
     if (item.operation === 'delete') delete target[leaf];
     else if (item.operation === 'set') target[leaf] = clone(item.value);
     else assert.fail('Unknown test operation');
-    assert.throws(() => validateWorkflowObject(item.workflow, value, contract), error => error.category === item.category);
+    assert.throws(() => validateWorkflowObject(item.workflow, value, selectedContract), error => error.category === item.category);
   });
 }
 
@@ -353,7 +314,6 @@ for (const [name, roles, category] of [
   ['missing verifier', {}, 'contract-roles'],
   ['extra role', { artifactVerifier: 'verify', publisher: 'other' }, 'contract-roles'],
   ['unknown check', { artifactVerifier: 'other' }, 'contract-roles'],
-  ['incumbent as canonical role', { artifactVerifier: 'verify' }, 'contract-roles'],
   ['expression', { artifactVerifier: '${{ github.job }}' }, 'contract-roles'],
   ['array', ['verify'], 'contract-roles'],
   ['null', null, 'contract-roles'],
