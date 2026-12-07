@@ -350,7 +350,7 @@ jobs:
               throw 'Generator proof revision mismatch.'
           }
           [IO.File]::AppendAllText($env:GITHUB_OUTPUT, ('revision=' + $arrHead[0] + "`n"), (New-Object Text.UTF8Encoding($false)))
-  verify:
+  verify_generated_artifacts:
     if: always() && (github.event_name != 'push' || github.event.deleted != true)
     needs:
       - generator_windows_51
@@ -441,7 +441,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-    needs: verify
+    needs: verify_generated_artifacts
     steps:
       - name: Checkout repository
         id: checkout_repository

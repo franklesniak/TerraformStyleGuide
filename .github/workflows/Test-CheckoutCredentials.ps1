@@ -28,7 +28,7 @@
 # .NOTES
 # No positional parameters are supported. Use declared parameter names, if any.
 # The workflow must initialize the required host, checkout, and runner environment.
-# Version: 2.0.20261202.0
+# Version: 2.0.20261206.0
 [CmdletBinding(PositionalBinding = $false)]
 [OutputType([void])]
 param(

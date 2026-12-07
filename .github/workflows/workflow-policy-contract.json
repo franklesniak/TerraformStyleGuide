@@ -1,7 +1,7 @@
 {
   "schema": "StyleGuide.WorkflowPolicyContract.v3",
   "roles": {
-    "artifactVerifier": "verify"
+    "artifactVerifier": "verify_generated_artifacts"
   },
   "parser": {
     "version": "2.9.0",
