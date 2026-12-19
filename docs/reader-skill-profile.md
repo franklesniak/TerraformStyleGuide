@@ -37,7 +37,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Produce minimal, reproducible, documented code and provider-agnostic examples when the provider is unknown.
 - **Evidence gaps:** Produce minimal, reproducible, documented code and provider-agnostic examples when the provider is unknown.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Check proposed providers, modules, and required values against confirmed project requirements. | Level 2 | Guide-based: `STYLE_GUIDE.md` 184–195. | Identify missing or unconfirmed facts. Ask for or verify them before use. |
 | Restrict backend alterations and lock-file alterations to explicitly required changes. | Level 2 | Guide-based: `STYLE_GUIDE.md` 184–195. | Identify which files or settings are affected, then check the request and any rule that requires a change. |
@@ -51,7 +51,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Verify that used Terraform features are available on the target version.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Verify that used Terraform features are available on the target version. | Level 2 | Guide-based: `STYLE_GUIDE.md` 199–218. | Identify the constructs and retrieve their minimum versions from the guide's table. |
 
@@ -63,7 +63,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Update and commit `.terraform.lock.hcl` after a Terraform CLI version change.
 - **Evidence gaps:** Update and commit `.terraform.lock.hcl` after a Terraform version change.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Test the Terraform version upgrade in a non-production environment first. | Level 2 | Guide-based: `STYLE_GUIDE.md` 222–229. | Identify the non-production environment and perform the required upgrade test there before production. |
 | Update and commit `.terraform.lock.hcl` after a Terraform version change. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 222–229 and 3111–3133. | The upgrade rule requires the update, while the lock-file rule permits regeneration only for provider or execution-platform changes; the guide gives no method for a CLI-only change. |
@@ -76,7 +76,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Back up state before a non-major Terraform version upgrade.
 - **Evidence gaps:** Back up state before a non-major Terraform version upgrade.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Back up state before a non-major Terraform version upgrade. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Version Upgrade Requirements**, lines 222–229, and **Manual State Backup**, lines 2710–2754. | The general requirement includes non-major upgrades, but the only detailed backup procedure is expressly scoped to major upgrades, refactors, and exceptional state operations. |
 
@@ -88,7 +88,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Review the official upgrade guide for the major version change.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Review the official upgrade guide for the major version change. | Level 2 | Guide-based: `STYLE_GUIDE.md` 222–229. | Identify the major upgrade and retrieve the applicable official guide. |
 
@@ -100,7 +100,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Format covered code and run the recursive format verification.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Format covered code and run the recursive format verification. | Level 1 | Guide-based: `STYLE_GUIDE.md` 235–249 and 4407–4409. | Use the supplied formatter and check commands. The method fixes formatting where its settings govern the result. |
 
@@ -112,7 +112,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use consistent two-space indentation for nested code.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use consistent two-space indentation for nested code. | Level 2 | Guide-based: `STYLE_GUIDE.md` 260–279. | Identify nesting and apply the stated count and tab rule. |
 
@@ -124,7 +124,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Save the Terraform file as UTF-8 without BOM.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Save the Terraform file as UTF-8 without BOM. | Level 1 | Guide-based: `STYLE_GUIDE.md` 281–283. | Apply the one prescribed encoding. |
 
@@ -136,7 +136,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** End each file with a single newline and no trailing blank line.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | End each file with a single newline and no trailing blank line. | Level 1 | Guide-based: `STYLE_GUIDE.md` 285–287. | Apply a mechanically determined final line-terminator form. |
 
@@ -148,7 +148,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Wrap lines under the 120-character guidance and retain applicable exceptions.
 - **Evidence gaps:** Wrap lines under the 120-character guidance and retain applicable exceptions.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Wrap lines under the 120-character guidance and retain applicable exceptions. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 289–295. | The count and URL exception are fixed. Splittability and loss of readability are materially unsettled for the other exceptions. |
 
@@ -160,7 +160,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use blank lines to divide resource blocks, logical sections, and related arguments.
 - **Evidence gaps:** Use blank lines to divide resource blocks, logical sections, and related arguments.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Remove spaces and tabs from blank lines. | Level 1 | Guide-based: `STYLE_GUIDE.md` 297–305. | Find whitespace-only lines and make them empty. |
 | Use blank lines to divide resource blocks, logical sections, and related arguments. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 297–305. | Resource boundaries are identifiable. The logical-section and related-argument criteria can change the acceptable grouping. |
@@ -173,7 +173,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use a block comment sparingly when a single-line comment is insufficient.
 - **Evidence gaps:** Use a block comment sparingly when a single-line comment is insufficient.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Apply the appropriate comment syntax and put single-line comments above the associated code. | Level 2 | Guide-based: `STYLE_GUIDE.md` 307–336. | Identify the comment form and associated code. Use the stated placement and syntax. |
 | Use a block comment sparingly when a single-line comment is insufficient. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 307–336. | The guide gives forms but does not settle the sufficiency threshold. |
@@ -186,7 +186,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Compose descriptive resource names following snake_case and purpose or parent patterns.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Compose descriptive resource names following snake_case and purpose or parent patterns. | Level 3 | Guide-based: `STYLE_GUIDE.md` 340–357. | Choose words from the resource's supplied purpose and relationship, then construct the name. |
 
@@ -198,7 +198,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Compose descriptive variable names in snake_case.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Compose descriptive variable names in snake_case. | Level 3 | Guide-based: `STYLE_GUIDE.md` 359–390. | Use the variable's role and the guide's patterns to produce the name. |
 
@@ -210,7 +210,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use snake_case and follow the exposed attribute's prescribed naming pattern.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use snake_case and follow the exposed attribute's prescribed naming pattern. | Level 2 | Guide-based: `STYLE_GUIDE.md` 391–401. | Locate the exposed attribute and apply the naming form. |
 
@@ -222,7 +222,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Compose module-directory names using lowercase hyphen-separated words.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Compose module-directory names using lowercase hyphen-separated words. | Level 3 | Guide-based: `STYLE_GUIDE.md` 403–424. | Construct a name for the module role using the required form. |
 
@@ -234,7 +234,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Add a purpose-based prefix when more than one data source of the same type is present.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Add a purpose-based prefix when more than one data source of the same type is present. | Level 3 | Guide-based: `STYLE_GUIDE.md` 426–448. | Identify recurring source types and compose useful role prefixes within the supplied pattern. |
 
@@ -246,7 +246,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose a descriptive name for each value.
 - **Evidence gaps:** Choose a descriptive name for each local value.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use `snake_case` for local value names. | Level 2 | Guide-based: `STYLE_GUIDE.md` 450–464. | Identify local-value declarations and apply the stated naming form. |
 | Choose a descriptive name for each local value. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 450–464. | The guide provides examples but does not define the required degree of description or delegate that criterion to the author. |
@@ -259,7 +259,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use the prescribed prefix for flags, state checks, or presence checks.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use the prescribed prefix for flags, state checks, or presence checks. | Level 2 | Guide-based: `STYLE_GUIDE.md` 466–474. | Classify the Boolean contract and select the matching prefix. The descriptive name belongs to its separate naming task. |
 
@@ -271,7 +271,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct a name using a stable random suffix or organizational prefix.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct a name using a stable random suffix or organizational prefix. | Level 3 | Guide-based: `STYLE_GUIDE.md` 56 and 476–507. | Identify the provider's applicable resource constraint and compose the name and pattern for the intended resource. |
 
@@ -283,7 +283,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Provide provider settings in providers.tf.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Provide provider settings in providers.tf. | Level 3 | Guide-based: `STYLE_GUIDE.md` 508–530. | Place the settings in the named file and construct provider-specific configuration using confirmed project values. |
 
@@ -295,7 +295,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Configure a remote backend for root modules or use the guide-permitted managed state approach.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Configure remote state for every root module, using a guide-permitted managed approach when the project uses one. | Level 3 | Guide-based: `STYLE_GUIDE.md` 127, 532–554, and 1995–2050. | Identify the root module and confirmed project/platform requirements, then construct the matching backend configuration or apply the documented managed-state form. |
 
@@ -307,7 +307,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select full inline or partial backend configuration for the team's workflow.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select full inline or partial backend configuration for the team's workflow. | Level 4 | Guide-based: `STYLE_GUIDE.md` 532–598. | The guide explicitly assigns the author the decision about which form best fits the team workflow. The choice criterion comes from the author when no project decision settles it. |
 | Supply confirmed backend values through the selected form. | Level 2 | Guide-based: `STYLE_GUIDE.md` 532–598. | Retrieve the project values and apply the prescribed inline or partial configuration, without copying illustrative values. |
@@ -320,7 +320,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select the name form for default, environment-specific, or automatically loaded values.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select the name form for default, environment-specific, or automatically loaded values. | Level 2 | Guide-based: `STYLE_GUIDE.md` 604–610. | Classify the file by loading behavior and map it to the naming pattern. |
 
@@ -332,7 +332,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep secret material outside tfvars files and apply the prescribed precedence rules.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep secret material outside tfvars files and apply the prescribed precedence rules. | Level 2 | Guide-based: `STYLE_GUIDE.md` 612–635. | Classify values and sources, then determine the winning assignment under the applicable local order. |
 
@@ -344,7 +344,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Exclude sensitive variable files and use the example extension for replacement templates.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Exclude sensitive variable files and use the example extension for replacement templates. | Level 2 | Guide-based: `STYLE_GUIDE.md` 637–649. | Identify sensitive files and apply the stated commit or template treatment. |
 
@@ -356,7 +356,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Apply the cloud assignment order and retrieve the actual variable-management approach for documentation.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Apply the cloud assignment order to values from the supported sources. | Level 2 | Guide-based: `STYLE_GUIDE.md` 667–679. | Identify each value's source and apply the specified precedence. |
 | Document which variable-management approach the organization uses in the Scope Exceptions section. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 681. | Retrieve the organization's selected approach and record it in the specified section. |
@@ -369,7 +369,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep `versions.tf` in every Terraform directory and place input variables and outputs in their named files.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep a `versions.tf` file in every Terraform directory. | Level 2 | Guide-based. `STYLE_GUIDE.md`, **File Organization (Quick Reference)**, line 60. | Identify each Terraform directory and place its version requirements in the named file. |
 | Place input variables in `variables.tf` and outputs in `outputs.tf`. | Level 2 | Guide-based. `STYLE_GUIDE.md`, **File Organization (Quick Reference)**, lines 61–62. | Distinguish input variables from outputs and place each in its required file. |
@@ -382,7 +382,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Place the module's main configuration, README, and examples in their module-specific locations.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Place the module's main configuration, README, and examples in their module-specific locations. | Level 2 | Guide-based: `STYLE_GUIDE.md` 683–704. | Identify module-specific artifact kinds and apply the supplied directory layout. Authoring each separately required artifact remains its own task. |
 
@@ -394,7 +394,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose examples covering common uses.
 - **Evidence gaps:** Choose examples covering common uses.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Provide a complete runnable module example with its own usage explanation when included. | Level 3 | Guide-based: `STYLE_GUIDE.md` 706–712. | Construct a working configuration with the supplied use case and describe how to run it. |
 | Choose examples covering common uses. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 706–712. | The guide assigns coverage of common uses without establishing the acceptance set for an unspecified audience. |
@@ -402,12 +402,12 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 ### Skill: Module Tests
 
 - **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The valid/invalid input coverage recommendation in `STYLE_GUIDE.md`, lines 716–719. Module test-file location is recorded under **Test File Location**; the test extension is recorded under **Test File Naming**; critical-output coverage is recorded once under **Done Definition: Testing**, which also cites this unit.
+- **Grouping basis:** The valid/invalid input coverage recommendation in `STYLE_GUIDE.md`, lines 716–719. Module test-file location is recorded under **Test File Location**; the test extension is recorded under **Test File Naming**; critical-output coverage is recorded once under **Done Definition: Critical Output Testing**, which also cites this unit.
 - **Skill rating:** Level 3
 - **Determining tasks:** Construct tests for valid and invalid inputs against the module's input contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct tests for valid and invalid inputs against the module's input contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 714–719. | Compose input cases and expected results from the module's supplied input contract. |
 
@@ -419,7 +419,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document template variables at the top of the file.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use the template extension and place the file in the prescribed subdirectory. | Level 2 | Guide-based: `STYLE_GUIDE.md` 722–775. | Identify a template file and apply the stated location and extension. |
 | Document template variables at the top of the file. | Level 3 | Guide-based: `STYLE_GUIDE.md` 722–775. | Compose documentation for the values the template accepts. |
@@ -432,7 +432,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Provide a description covering purpose, constraints and special considerations.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Provide a description covering purpose, constraints and special considerations. | Level 3 | Guide-based: `STYLE_GUIDE.md` 779–797. | Write the description using the supplied input contract. |
 
@@ -444,7 +444,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Declare an explicit Terraform type constraint for the input.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Declare an explicit Terraform type constraint for the input. | Level 3 | Guide-based: `STYLE_GUIDE.md` 799–833. | Construct the applicable type declaration from the known input contract, including object shape where relevant. |
 
@@ -456,7 +456,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Specify an acceptable default when an optional variable requires one.
 - **Evidence gaps:** Specify an acceptable default when an optional variable requires one.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Include defaults for optional variables and omit them for required variables. | Level 2 | Guide-based: `STYLE_GUIDE.md` 835–852. | Classify requiredness using the input contract. Apply the fixed presence rule. |
 | Specify an acceptable default when an optional variable requires one. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 835–852. | The guide does not settle the default's actual value where the input contract omits it. |
@@ -469,7 +469,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Write the variable validation predicate for the input contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Write the variable validation predicate for the input contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 854–888. | Construct a Boolean condition for the supplied set, range, or format. The separate error-message task uses the documentation standard. |
 
@@ -481,7 +481,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Mark inputs containing sensitive data.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Mark inputs containing sensitive data. | Level 2 | Guide-based: `STYLE_GUIDE.md` 890–906, 3457–3465. | Recognize sensitive inputs and apply the required marker. |
 
@@ -493,7 +493,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Provide a description for each output.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Provide a description for each output. | Level 3 | Guide-based: `STYLE_GUIDE.md` 908–922. | Compose text that identifies the value and its purpose from the supplied output contract. |
 
@@ -505,7 +505,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Mark outputs containing sensitive data.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Mark outputs containing sensitive data. | Level 2 | Guide-based: `STYLE_GUIDE.md` 924–940, 3457–3473. | Recognize exposed sensitive values and apply the required marker. |
 
@@ -517,7 +517,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Declare nullable according to the input contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Declare nullable according to the input contract. | Level 2 | Guide-based: `STYLE_GUIDE.md` 942–983. | Determine whether null is meaningful or rejected, then select the supplied setting. |
 
@@ -529,7 +529,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct defensive access and its fallback without masking the separate validation purpose.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct defensive access and its fallback without masking the separate validation purpose. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1037–1082. | Use the expected value or fallback contract to construct the expression and distinguish value retrieval from `can()`-based validation. |
 
@@ -541,7 +541,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document expected failure cases and consider explicit null checks.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Document expected failure cases for `try()` and consider explicit null checks. | Level 3 | Guide-based: `STYLE_GUIDE.md`, **Common Anti-Patterns to Avoid**, line 4319. | Identify the expression's expected failures and compose the supporting documentation; consider whether explicit null checks better express the intended behavior. |
 
@@ -553,7 +553,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Decide whether an expression is overly complex and should move to a descriptive local.
 - **Evidence gaps:** Decide whether a resource expression is overly complex enough to extract into a descriptive local.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Decide whether a resource expression is overly complex enough to extract into a descriptive local. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, line 4320. | The guide recommends extraction but does not define how to identify an overly complex expression. |
 
@@ -565,7 +565,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Reserve checks for critical invariants and keep their expressions small and inexpensive.
 - **Evidence gaps:** Reserve checks for critical invariants and keep their expressions small and inexpensive.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep assertion expressions deterministic, within permitted inputs, independent of live external service reachability, and free of additional network calls. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1096, 1118–1125. | Construct a Boolean assertion from values already available to the plan; do not introduce a remote data source or other network call, even if its result is ignored. |
 | Keep the number of check blocks within the stated module limit. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1118–1125. | Count check blocks and apply the fixed threshold. |
@@ -579,7 +579,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Put resource meta-arguments before ordinary arguments and nested blocks.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Put resource meta-arguments before ordinary arguments and nested blocks. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1129–1168. | Recognize each argument category and apply the stated ordering. |
 
@@ -591,7 +591,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Group related ordinary arguments together.
 - **Evidence gaps:** Group related ordinary arguments together.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Put required arguments before optional arguments and place tags in the stated position. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1170–1176. | Look up requiredness in the provider's argument definitions and apply the prescribed relative order. |
 | Group related ordinary arguments together. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1170–1176. | The rule does not establish which ordinary arguments count as related where the relationship could change acceptance. |
@@ -604,7 +604,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Place nested blocks after simple arguments.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Place nested blocks after simple arguments. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1178–1206. | Recognize nested blocks and apply the required placement. |
 
@@ -616,7 +616,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Supply the five required tags.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Supply the five required tags. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1208–1218. | Identify taggable resources and retrieve the resource name, environment, project, management mechanism and owner. |
 
@@ -628,7 +628,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Configure provider-level default tags.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Configure provider-level default tags for a supported provider in a root configuration. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1220–1241. | Construct the defaults from shared project values using the applicable provider form. |
 
@@ -640,7 +640,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use lowercase GCP provider-level `default_labels` keys containing only lowercase letters, numbers, underscores, and dashes.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use lowercase GCP provider-level `default_labels` keys containing only lowercase letters, numbers, underscores, and dashes. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1241, 1245, and 1265. | Identify the GCP provider labels and apply the stated lowercase character set. |
 
@@ -652,7 +652,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Define common Azure tags in a `locals` block.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Define common Azure tags in a `locals` block because the provider does not support provider-level defaults. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1241–1245. | Identify the shared tag values and place them in the required block. |
 
@@ -664,7 +664,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct local values that calculate or merge tags.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct local values that calculate or merge shared and resource-specific tags. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1243–1265. | Use provider rules and supplied shared and resource-specific values to construct the required local values. |
 
@@ -676,7 +676,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct a local GCP label mapping that enforces lowercase keys and the permitted character set.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct local GCP labels with lowercase keys containing only lowercase letters, numbers, underscores, and dashes. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1241–1245 and 1265. | Construct local label values that meet the stated character and casing rules. |
 
@@ -688,7 +688,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct a precondition for the supplied prerequisite.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct a precondition for the supplied prerequisite. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1271–1293. | Write the predicate for the resource or input assumption that must hold before creation. |
 
@@ -700,7 +700,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct a postcondition for the supplied expected state.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct a postcondition for the supplied expected state. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1295–1317. | Write the predicate for the validated attribute or outcome after the operation. |
 
@@ -712,7 +712,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select the lifecycle option required by the established resource outcome.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select the lifecycle option required by the established resource outcome. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1319–1338. | Map continuity, protection, external ownership, or dependent replacement to its stated option. |
 
@@ -724,7 +724,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose an acceptable timeout value when a custom timeout is eligible.
 - **Evidence gaps:** Choose the acceptable timeout value when the eligibility condition is met.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Set a custom timeout only when operations consistently exceed defaults or a specific SLA requires a longer wait. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1382–1412. | Determine whether operations consistently overrun defaults or a specific SLA requires a longer wait; one overrun alone does not meet the stated condition. |
 | Choose the acceptable timeout value when the eligibility condition is met. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1382–1412. | A specific SLA may supply a required value; otherwise, the guide does not define which longer duration is acceptable. |
@@ -737,7 +737,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use explicit dependency only for a relevant dependency Terraform cannot infer.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use explicit dependency only for a relevant dependency Terraform cannot infer. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1414–1455. | Identify the relationship absent from configuration references and select the responsible target. |
 
@@ -749,7 +749,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use module-level `depends_on` sparingly for unavoidable ordering, and remove temporary debugging dependencies after identifying the cause.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use module-level `depends_on` sparingly when side effects or ordering cannot be represented with passed data; remove a temporary debugging dependency after identifying the cause. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1457–1503. | Classify the dependency, select the narrowest supported dependency form, and remove a temporary debugging dependency after finding its cause. |
 
@@ -761,7 +761,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose the collection or toggle construct from the guide's stated comparisons.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Choose the collection or toggle construct from the guide's stated comparisons. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1505–1552. | Identify keys, collection order, insertion and deletion patterns, and the accepted addressing contract. |
 
@@ -773,7 +773,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use the supplied Boolean count pattern and safe conditional resource reference.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use the supplied Boolean count pattern and safe conditional resource reference. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1554–1588. | Recognize the Boolean toggle and apply the stated template and treatment when the resource is absent. |
 
@@ -785,7 +785,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use dynamic blocks only when their stated benefits justify the additional complexity.
 - **Evidence gaps:** Use dynamic blocks only when their stated benefits justify the additional complexity.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use dynamic blocks only when their stated benefits justify the additional complexity. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1590–1656. | The guide identifies variable counts and repetitive structure. The maintenance or readability threshold remains material when these measures conflict. |
 
@@ -797,7 +797,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use terraform_data to implement the supplied trigger or value contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use terraform_data to implement the supplied trigger or value contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1658–1733. | Construct the data input, related references, and lifecycle behavior. Where migrating, preserve the existing contract with the replacement. |
 
@@ -809,7 +809,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Give the module one logical component and compose complex infrastructure from separate modules.
 - **Evidence gaps:** Give the module one logical component and compose complex infrastructure from separate modules.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Give the module one logical component and compose complex infrastructure from separate modules. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1737–1747. | The source gives examples without settling the general logical-component boundary or delegating acceptance criteria. |
 
@@ -821,7 +821,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Specify the required Terraform and provider versions in the module.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Specify the required Terraform and provider versions in the module. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1749–1766. | Retrieve minimum versions from the supplied feature and provider requirements and apply the versions.tf form. |
 
@@ -833,7 +833,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document output types and formats from the module contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Preserve naming consistency across module inputs and outputs. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1772 and 1779. | Identify the corresponding input and output names across modules and apply the established naming patterns. |
 | Document each output's type and format. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 1780. | Compose type and format documentation from each output's module contract. |
@@ -846,7 +846,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep mandatory inputs essential and provide suitable defaults where possible.
 - **Evidence gaps:** Keep mandatory inputs essential and provide suitable defaults where possible.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep mandatory inputs essential and provide suitable defaults where possible. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1782–1799. | An explicit calling contract can determine essential inputs and defaults. The guide does not settle them independently. |
 
@@ -858,7 +858,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use a documented object type for a complex module input.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use a documented object type for a complex module input. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1801–1823. | Construct the object type and field documentation from the supplied interface contract. |
 
@@ -870,7 +870,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Expose only values needed by consumers without exposing an entire resource unnecessarily.
 - **Evidence gaps:** Expose only values needed by consumers without exposing an entire resource unnecessarily.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Expose only values needed by consumers without exposing an entire resource unnecessarily. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1825–1846. | The guide states the result form but cannot establish which values are necessary without supplied consumer requirements. |
 
@@ -882,7 +882,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Apply the required semantic version increment.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Apply the required semantic version increment. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1848–1872. | Classify a broken contract, compatible feature, or fix and apply the specified component. |
 
@@ -894,7 +894,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Pin the module to the required version constraint.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Pin the module to the required version constraint. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1856–1872. | Identify registry modules and retrieve the revision or compatibility range the project requires. |
 
@@ -906,7 +906,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Create a moved declaration, review plans around the change, and retain it through migration.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Create a moved declaration, review plans around the change, and retain it through migration. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1878–1906. | Retrieve the old and new addresses, use the supplied block, and follow the plan and retention workflow against known intent. |
 
@@ -918,7 +918,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Provide import declarations and matching configuration with no unintended plan changes.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Provide import declarations and matching configuration with no unintended plan changes. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1908–1936. | Retrieve provider identifiers, construct configuration matching existing infrastructure, and verify it using the assigned workflow. |
 
@@ -930,7 +930,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Record why Terraform management is ending.
 - **Evidence gaps:** Record why Terraform management is ending.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select the removed block treatment and persistence behavior from the supplied removal contract. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1938–1969. | Identify the address, apply the prescribed value when infrastructure must persist, and follow the apply-related removal rule. |
 | Record why Terraform management is ending. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1967–1969. | The guide requires a reason in a comment or commit message but gives no acceptance criteria for that reason. |
@@ -943,7 +943,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document a clear rationale and verify that state is consistent after the operation.
 - **Evidence gaps:** Document the direct state command in a commit message with a clear rationale. Verify that state is consistent after the command.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Document the direct state command in a commit message with a clear rationale. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1971–1987. | The guide requires a clear rationale but does not define what makes it clear. |
 | Obtain review from a second team member when possible. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 1984. | Identify an available team member and obtain the review when one is available. |
@@ -957,7 +957,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Do not manually edit Terraform state files.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Do not manually edit Terraform state files. | Level 2 | Guide-based. `STYLE_GUIDE.md`, **State Management (Quick Reference)**, line 137. | Recognize state-file changes and use the guide-permitted Terraform workflow instead of editing state data directly. |
 
@@ -969,7 +969,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document the backend approach and apply the guide's platform-managed exceptions.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Document the backend approach and apply the guide's platform-managed exceptions. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2019–2050. | Identify the managed platform and lookup which responsibilities it supplies. Record the chosen backend approach and retain applicable exclusion requirements. |
 
@@ -981,7 +981,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select and configure the workspace form from supplied workflow requirements.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select and configure the workspace form from supplied workflow requirements. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2052–2099. | Determine whether one named workspace or the stated tag selection matches the workflow and populate the matching shape. |
 
@@ -993,7 +993,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct and apply the dedicated bootstrap configuration.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct and apply state-storage infrastructure with the backend absent while Terraform uses local state. | Level 3 | Guide-based: `STYLE_GUIDE.md` 2107–2182. | Adapt the configuration to the selected backend and provider, then apply it through the documented local-state sequence. |
 | Before migration, record the local state file, workspace, lineage and serial, plus the intended remote backend and workspace in a protected migration record. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2186. | Retrieve each source and destination value and enter it in the specified record. |
@@ -1008,7 +1008,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document the bootstrap process in the repository README or contributing guide.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Protect state-storage resources from accidental deletion with `prevent_destroy`. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2213. | Apply the named lifecycle protection to the state-storage resources. |
 | Keep state infrastructure in a dedicated directory separate from application infrastructure. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2212. | Identify the state resources and place their configuration outside application infrastructure. |
@@ -1022,7 +1022,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Make state encryption effective for the selected backend.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Make state encryption effective for the selected backend. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2217–2235, 3475–3530. | Determine what the backend supplies and apply its prescribed encryption treatment where needed. |
 
@@ -1034,7 +1034,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Enable the selected backend's supported locking mechanism.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Enable the selected backend's supported locking mechanism. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2237–2256, 3475–3485. | Identify the applicable backend and its available lock mechanism and apply the stated requirement. |
 
@@ -1046,7 +1046,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep Terraform production state in the prescribed nonlocal form.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep Terraform production state in the prescribed nonlocal form. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2258–2265, 3479–3485. | Classify the environment and backend relationship and apply the stated prohibition on local state. |
 
@@ -1058,7 +1058,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep state, crash logs, overrides, and related excluded artifacts out of version control.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep state, crash logs, overrides, and related excluded artifacts out of version control. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2267–2292. | Identify the artifact kinds and apply the provided ignore and exclusion patterns. |
 
@@ -1070,7 +1070,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Organize state by environment and component in the remote backend.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Organize state by environment and component in the remote backend. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2294–2314. | Retrieve the environment and component and map them to the prescribed path structure. |
 
@@ -1082,7 +1082,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Enable versioning for state storage.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Enable versioning for production state storage and bootstrap state-storage buckets. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2214 and lines 2322–2326. | Identify the state-storage bucket or backend and apply the prescribed versioning setting. |
 
@@ -1094,7 +1094,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose a retention period when the organization has not supplied one.
 - **Evidence gaps:** Select a retention period for production state versions based on organizational requirements.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select a retention period for production state versions based on organizational requirements. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 2320–2326. | When an organization has not supplied a period, the guide does not define who chooses it or how to judge an acceptable period. |
 
@@ -1106,7 +1106,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Capture and verify the current snapshot using the specified private backup workflow, and record its verified identity in the protected recovery record.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Capture and verify the current snapshot using the specified private backup workflow. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2710–2754; local-source migration at line 2186. | Identify the stored object and trusted backend, workspace, lineage, and serial records; for a local-source migration, verify the state file and workspace in place of the remote account and storage object; then run the prescribed procedure and follow its stop conditions. |
 | Retrieve and record the verified backend, workspace, lineage, serial, capture time, and private-backup digest in the protected recovery record. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2710–2754. | Retrieve the fixed identity fields from the trusted record and completed backup, then enter them in the specified recovery record. |
@@ -1119,7 +1119,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Compare the destination digest with the trusted source digest before use.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Before use, compare the destination digest with the trusted source digest using the same byte representation. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2710–2754. | Obtain the destination and trusted source digests, ensure they describe the same byte representation, and apply the prescribed comparison. |
 
@@ -1131,7 +1131,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Determine whether a workspace or separate production directories satisfy the environment requirements.
 - **Evidence gaps:** Determine whether a workspace or separate production directories satisfy the environment requirements.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Determine whether a workspace or separate production directories satisfy the environment requirements. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 2765–2774, 2917–2921. | The guide recommends directory separation for production. Beyond that default, simple and complex cases can change the acceptable result and are not independently defined. |
 
@@ -1143,7 +1143,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct independent environment directories from shared reusable modules.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct independent environment directories from shared reusable modules. | Level 3 | Guide-based: `STYLE_GUIDE.md` 2840–2915. | Create the environment-specific configurations and state boundaries from the known project layout and interface. |
 
@@ -1155,7 +1155,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Avoid normal targeting and recognize the specific exceptional recovery use.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Avoid normal targeting and recognize the specific exceptional recovery use. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2923–2931. | Classify the operation by the supplied need to modify a particular resource in isolation. |
 
@@ -1167,7 +1167,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Split regularly targeted configurations into smaller modules that can be applied independently.
 - **Evidence gaps:** None when the stated applicability condition is established.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | When targeting is needed regularly, split the configuration into smaller modules that can be applied independently. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 2933. | Design module boundaries that allow the needed configuration parts to be applied independently. If the source's undefined frequency threshold changes whether the task applies, record that applicability evidence separately. |
 
@@ -1179,7 +1179,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Review the planned changes for unexpected deletion, replacement, or other effects.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Review the planned changes for unexpected deletion, replacement, or other effects. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2935–2956. | Classify symbols and warning signs against the supplied intended change before applying the reviewed plan. |
 | Save the plan with `terraform plan -out=tfplan`, then apply that same reviewed file with `terraform apply tfplan`. | Level 1 | Guide-based: `STYLE_GUIDE.md` 2950–2956. | Run the supplied save and apply commands in order, reviewing the saved plan under the separate review task before applying it. |
@@ -1192,7 +1192,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Implement an allowed producer and consumer path for published cross-stack values.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Implement an allowed producer and consumer path for published cross-stack values. | Level 3 | Guide-based: `STYLE_GUIDE.md` 2960–3053. | Construct the appropriate publication and retrieval configuration. |
 
@@ -1204,7 +1204,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document the coupling created by the selected remote-state relationship.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Document the producer-state dependency and output contract created by the selected `terraform_remote_state` relationship. | Level 3 | Guide-based: `STYLE_GUIDE.md` 142, 3031–3033, and 3071–3074. | Identify the producer state and outputs read by the consumer, then describe the dependency and shared-value contract. |
 
@@ -1216,7 +1216,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Share approved non-sensitive references and keep secrets and full resource objects outside this channel.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Share approved non-sensitive references and keep secrets and full resource objects outside this channel. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3054–3067. | Classify the data and apply the stated sharing exclusions. |
 
@@ -1228,7 +1228,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document the published values and formats using an explicit contract, and establish a consistent parameter naming scheme.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Document the published values and formats in an explicit contract. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 3071. | Compose the contract from the values published by the producer and the formats expected by consumers. |
 | Establish a consistent parameter naming scheme. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 3072. | Compose a convention that fits the project; the supplied path pattern is an example, not a required component list. |
@@ -1243,7 +1243,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose an allowed version-constraint form and put it in versions.tf.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Choose an allowed version-constraint form and put it in versions.tf. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3080–3109, 3135–3145. | Retrieve the existing reproducibility or permitted update range and apply the corresponding constraint syntax. |
 
@@ -1252,15 +1252,15 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Applicability conditions:** When authoring a Terraform project with provider dependencies; keep any existing lock file committed.
 - **Grouping basis:** The lock-file requirements in `STYLE_GUIDE.md`, lines 3111–3133; repeated version-control requirements at lines 148 and 4434–4436.
 - **Skill rating:** Level 2
-- **Determining tasks:** Keep the lock file committed. Update on provider-version changes. Check regeneration triggers; prefer `terraform providers lock`; review and commit the diff; reserve `terraform init -upgrade` for intended provider updates.
+- **Determining tasks:** Keep the lock file committed. Update on provider-version changes. For other changes, require an explicit need and check regeneration triggers; prefer `terraform providers lock`; review and commit the diff; reserve `terraform init -upgrade` for intended provider updates.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep `.terraform.lock.hcl` committed to version control. | Level 2 | Guide-based: `STYLE_GUIDE.md` 148, 3113–3115, and 4434–4436. | Include the provider lock file in version control for the adopting project. |
 | Update `.terraform.lock.hcl` when provider versions change. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3117. | Apply the required update. |
-| Regenerate only for an intentional provider-version change, adding/removing a provider, or adding an execution platform; the latter triggers permit but do not require regeneration. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3117, 3131–3133. | Compare the change with the trigger list; platform removal or a missing CI hash alone does not permit regeneration. |
-| For any permitted lock-file update, prefer `terraform providers lock`; after regeneration, review and commit the diff. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3116, 3133. | Use the recommended command and inspect and commit the generated change. |
+| For changes other than provider-version changes, modify the lock file only when explicitly required; regenerate only for a listed trigger, and treat that trigger as a limit rather than permission. | Level 2 | Guide-based: `STYLE_GUIDE.md` 195, 3117, 3131–3133. | Verify the explicit requirement and regeneration trigger separately; a trigger alone does not authorize a change. |
+| For an explicitly required regeneration, prefer `terraform providers lock`; then review and commit the diff. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3116, 3133. | Use the recommended command and inspect and commit the generated change. |
 | Avoid `terraform init -upgrade` unless intentionally updating provider versions. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3133. | Check the intended change before choosing the upgrade command. |
 
 ### Skill: Lock File CI Platform Coverage
@@ -1271,7 +1271,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Include hashes for every platform used in project CI when making an authorized lock-file update.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | When an allowed lock-file update is made for a project using CI, include hashes for every CI platform, as recommended. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3118–3128 and 3131–3133. | Identify each CI operating-system and architecture pair. A missing hash or platform removal alone does not authorize regeneration. |
 
@@ -1283,7 +1283,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Compose aliases and associate the correct configuration with each resource.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Compose aliases and associate the correct configuration with each resource. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3147–3208. | Use the given region, account, or configuration assignments to construct and reference provider aliases. |
 
@@ -1295,7 +1295,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Declare all needed aliases and map callers' configurations to them.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Declare all needed aliases and map callers' configurations to them. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3210–3271. | Construct the module-side alias contracts and complementary caller mappings from the established deployment needs. |
 
@@ -1304,15 +1304,28 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Applicability conditions:** When configuring cross-account provider access.
 - **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3273–3357.
 - **Skill rating:** Level 2
-- **Determining tasks:** Prefer short-lived credentials, apply least privilege, enable identity audit logging, and use an external ID for third-party AWS grants.
+- **Determining tasks:** Prefer short-lived credentials, apply least privilege, enable identity audit logging, use an external ID for third-party AWS grants, and verify the AWS target role's trust policy.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Prefer short-lived role assumption or service-account impersonation over static access keys or key files. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3352. | Select the prescribed short-lived credential method for the provider and access contract. |
 | Apply least-privilege permissions to cross-account roles and service accounts. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3355. | Limit the role or service account to the permissions required for its tasks. |
 | Enable audit logging for role assumptions or service-account impersonation. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3356. | Configure logging that records the identities used for cross-account access. |
 | For third-party AWS grants, include the supplied `external_id` in role assumption. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3354. | Apply the given external ID to the third-party role assumption. |
+| For AWS cross-account access, verify that the target role's trust policy allows the specified source principal. | Level 2 | Guide-based. `STYLE_GUIDE.md`, lines 3300–3302. | Identify the source account, role, or user and confirm that the target role permits it to assume the role. |
+
+### Skill: AWS Target Role Trust Policy Construction
+
+- **Applicability conditions:** When the reader is responsible for authoring or changing the target role's trust policy for AWS cross-account access.
+- **Grouping basis:** The trust-relationship requirement in `STYLE_GUIDE.md`, lines 3300–3302.
+- **Skill rating:** Level 3
+- **Determining tasks:** Construct the target role's trust policy for the specified source principal.
+- **Evidence gaps:** None.
+
+| Task | Outcome | Evidence | Reader contribution/gap |
+| --- | --- | --- | --- |
+| Construct or change the target role's trust policy to permit the specified source account, role, or user. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3300–3302. | Produce a policy that permits the supplied principal; the guide states whom it must allow but leaves the policy form to the author. |
 
 ### Skill: Cross-Account Module Documentation
 
@@ -1322,7 +1335,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Document the cross-account access pattern and permission requirements in the module README.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Document the module's cross-account access pattern and required permissions in its README. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 3353. | Compose the module-specific role and permission requirements for its consumers. |
 
@@ -1334,7 +1347,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep secret values out of Terraform source and version control.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep secret values out of Terraform source and version control. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3362–3379. | Recognize secret material and identify prohibited storage or inclusion. |
 
@@ -1346,7 +1359,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Exclude sensitive defaults from variable declarations.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Exclude sensitive defaults from variable declarations. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3381–3393. | Recognize sensitive variables and apply the fixed no-default treatment. |
 
@@ -1358,7 +1371,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Implement an approved external or runtime method for obtaining secret values.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Implement an approved external or runtime method for obtaining secret values. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3395–3455. | Construct the integration for the selected environment or secret manager without hardcoding the values. |
 
@@ -1370,7 +1383,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Configure state access so only authorized roles or users can read it.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Configure state access so only authorized roles or users can read it. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1993–2017, 3475–3530. | Construct backend-specific access control from the supplied authorized principals and access requirements. |
 
@@ -1382,7 +1395,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct a least-privilege permission set for the given role and resource contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct a least-privilege permission set for the given role and resource contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3531–3620. | Retrieve the required actions and target resources and author the policy with the guide's restrictions and applicable conditions. |
 
@@ -1394,7 +1407,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Keep sensitive values out of every `for_each` and `count` expression; construct instance selection from non-sensitive values.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Keep all `for_each` and `count` expressions, including dynamic-block expressions, free of sensitive values; construct instance selection from non-sensitive identifiers and keep sensitive values in permitted resource attributes. | Level 3 | Guide-based: `STYLE_GUIDE.md` 160, 1609–1610, and 3621–3662. | Evaluate sensitivity across each expression, then construct the required instance selection from non-sensitive values. |
 
@@ -1406,7 +1419,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select a supported ephemeral or sensitive treatment according to the persistence contract.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select a supported ephemeral or sensitive treatment according to the persistence contract. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3664–3675, 3707–3714. | Check Terraform version, whether the consumer persists the value, and whether Terraform needs the value for tracking. |
 
@@ -1418,7 +1431,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Apply the ephemeral declaration form only at allowed boundaries.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Apply the ephemeral declaration form only at allowed boundaries. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3677–3706. | Identify the declaration and consumption site, then use the prescribed attribute and absence-of-persistence requirement. |
 
@@ -1430,7 +1443,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct a targeted output flow that keeps values out of intermediate logs.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct a targeted output flow that keeps values out of intermediate logs. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3716–3765. | Select the supported output form and compose direct consumption or host-appropriate handling without broad logging. |
 
@@ -1442,7 +1455,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Pass sensitive values directly to their consumers without intermediate logs.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Pass sensitive values directly to their consumers without logging intermediate output. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3727–3734. | Construct a targeted pipeline that keeps the value out of logs. |
 | Use CI secret masking when available and audit pipeline logs for exposure. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3762–3764. | Check masking support and inspect the relevant pipeline logs for sensitive values. |
@@ -1455,7 +1468,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Integrate the scanner selected for the adopting project into its development workflow.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Integrate the scanner selected for the adopting project into its development workflow. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3767–3794. | Construct the scanner workflow using the adopting project's runtime and tooling. |
 
@@ -1467,7 +1480,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use Trivy for new-project Terraform security scanning.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use Trivy for Terraform security scanning in a new project. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3767–3784. | Select the recommended scanner for the new project's Terraform workflow. |
 
@@ -1479,7 +1492,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Plan the migration of the existing `tfsec` workflow to Trivy.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Plan migration of the existing `tfsec` workflow to Trivy without treating continued operation as migration. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3780–3784. | Identify the existing workflow and compose a migration plan for the adopting project. |
 
@@ -1491,7 +1504,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Name tests with the exact Terraform native test extension.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Name tests with the exact Terraform native test extension. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3803–3809. | Identify the test files and apply the suffix. |
 
@@ -1503,7 +1516,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Choose a supported test location for the owning module.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Place native test files in the module's `tests/` directory (recommended) or alongside its configuration (the stated alternative). | Level 2 | Guide-based: `STYLE_GUIDE.md` 716 and 3811–3839. | Identify the module and apply the recommended or alternative layout. |
 
@@ -1515,7 +1528,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct the test-file and run-block structure for the intended scenario.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct the test-file and run-block structure for the intended scenario. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3841–3884. | Compose applicable inputs, runs, and options in the provided test format. |
 
@@ -1527,7 +1540,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Provide a conforming assertion in each applicable run.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Provide a conforming assertion in each applicable run. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3886–3904. | Construct a predicate that checks the supplied expected behavior against Terraform results. |
 
@@ -1539,7 +1552,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Create positive and expected-failure cases for the documented input rules.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Create positive and expected-failure cases for the documented input rules. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3906–3935. | Construct valid and invalid input fixtures and use the prescribed expected-failure mechanism. |
 
@@ -1551,7 +1564,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select mock providers for supported versions or the documented Terraform 1.6.x fallback.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | On a supported version, use mock providers for provider-backed unit tests; on Terraform 1.6.x, use real provider credentials or skip provider-dependent tests. | Level 2 | Guide-based: `STYLE_GUIDE.md` 173 and 3961–3963. | Check the Terraform version and select the applicable test mechanism. |
 
@@ -1563,7 +1576,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct controlled provider results for the test case without creating actual resources.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Set up controlled provider results appropriate for the test case. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3959–4033. | Construct mocks and overrides under the guide's rules for the requested test behavior without creating actual resources. |
 
@@ -1575,7 +1588,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use plan execution for testing configuration behavior without creating actual resources.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use plan execution for testing configuration behavior without creating actual resources. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4035–4052. | Identify the test scope and apply the stated command. |
 
@@ -1587,7 +1600,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use apply execution and the prescribed authorized execution context.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use apply execution and the prescribed authorized execution context. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4054–4074. | Identify which tests exercise real infrastructure and apply the specified execution form and workflow placement. |
 
@@ -1599,7 +1612,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** During development, select and run plan-mode test files or runs frequently.
 - **Evidence gaps:** During development, select and run plan-mode test files or runs frequently.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Invoke Terraform tests for the requested directory or specified test file. | Level 1 | Guide-based: `STYLE_GUIDE.md` 4078–4089. | Run the supplied command with the given file or directory. |
 | During development, select and run plan-mode test files or runs frequently. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4035–4052, 4074, and 4078–4089. | Distinguish plan-mode tests from apply-mode integration tests, then choose a file or run to execute. The guide gives no general command for selecting only plan-mode runs in a mixed suite and does not define how frequent a run must be. |
@@ -1612,7 +1625,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Construct scenarios for the applicable Terraform behaviors and boundary cases.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Construct scenarios for the applicable Terraform behaviors and boundary cases, including output values. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4104–4122. | Choose fixtures for the supplied configuration contract, including validations, computed values, outputs, and integrated modules. |
 | Exclude cloud-provider behavior, Terraform core behavior, and external-service availability from tests. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4117–4122. | Identify tests that target excluded behavior and keep them outside the Terraform test suite. |
@@ -1625,7 +1638,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Compose the module README with the required description, runnable usage, versions, inputs and outputs.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Compose the module README with the required description, runnable usage, versions, inputs and outputs. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4127–4175. | Assemble and write the five prescribed parts using the module's behavior, declarations and constraints. |
 
@@ -1637,7 +1650,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Write single- or multiline comments that explain reasons under the guide's style forms.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Write single- or multiline comments that explain reasons under the guide's style forms. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4177–4206. | Compose a concise reason for the established design behavior. |
 
@@ -1649,7 +1662,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Record the responsible name and actionable context using the provided TODO form.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Record the responsible name and actionable context using the provided TODO form. | Level 3 | Guide-based: `STYLE_GUIDE.md` 180 and 4208–4215. | Compose the context and use the stated comment format. |
 
@@ -1661,7 +1674,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Use `latest` in comment URLs; allow pinned URLs only in clearly labeled non-compliant examples of this rule; preserve executable version pins.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Use `latest` in comment URLs, allow pinned URLs only in clearly labeled non-compliant examples of this rule, and preserve executable version pins. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4217–4259. | Classify comment URLs, labeled examples of this rule, and executable references, then apply the fixed location and replacement rule. |
 
@@ -1673,7 +1686,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Write a message that identifies the failed condition and an acceptable remediation without exposing sensitive data.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Write a message that identifies the failed condition and an acceptable remediation without exposing sensitive data. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4261–4304, 1123. | Compose the message from the supplied acceptance contract and available safe value or range information. |
 
@@ -1685,7 +1698,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Implement portable wrappers or document an explicitly supported shell environment.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Implement portable wrappers or document an explicitly supported shell environment. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4336–4342. | Choose the permitted path and compose host-aware execution that addresses shell use, tool resolution and missing-tool guidance. |
 
@@ -1697,7 +1710,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Review and commit all auto-fixes, then push the change to the configured remote.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Run the prescribed formatting, validation and pre-commit commands in order. | Level 1 | Guide-based: `STYLE_GUIDE.md` 4325–4355. | Carry out the supplied commands and observe their results. |
 | Review and commit all auto-fixes as part of the change. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4351–4352. | Identify tool modifications, review them against the intended change, and include every auto-fix in the commit. |
@@ -1711,7 +1724,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Configure hooks for formatting, validation, and linting.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Configure pre-commit hooks for `terraform fmt`, `terraform validate`, and `tflint`. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4329–4333. | Adapt the recommended checks to the project's hook configuration. |
 
@@ -1723,7 +1736,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Configure the adopted security scanner in the pre-commit hook workflow.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Configure the adopted security scanner in the pre-commit hook workflow. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 4334. | Apply the project's selected scanner and supported hook configuration. |
 
@@ -1735,7 +1748,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Select applicable provider-specific plugins and verify stable versions.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Select applicable provider-specific plugins and verify stable versions. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4374–4386. | Identify the actual provider set and retrieve the stable plugin versions from the named registry. |
 
@@ -1747,7 +1760,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Implement the recommended format, validation, lint, and applicable test steps with fail-fast ordering.
 - **Evidence gaps:** None.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Implement the recommended formatting, validation, lint, and applicable test checks in the selected host's workflow, with the prescribed fail-fast dependencies. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4388–4397. | Compose host-specific checks for the project. Make format failures block validation, and validation failures block linting and testing; linting and testing may run in parallel. |
 
@@ -1759,7 +1772,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Ensure all Terraform code passes `terraform validate`. Clear TFLint errors under the adopting project's configured rules. Ensure all configured pre-commit hooks pass.
 - **Evidence gaps:** Ensure all Terraform code passes `terraform validate`. Clear TFLint errors under the adopting project's configured rules. Ensure all configured pre-commit hooks pass.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Ensure all Terraform code passes `terraform validate`. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Done Definition: Code Quality**, lines 4407–4410. | The pinned guide repository provides no provider schemas, module schemas, assigned configuration inputs, or validation diagnostic. These can determine whether a repair changes source configuration, supplies missing inputs, or addresses an environment/dependency failure. |
 | Clear TFLint errors under the adopting project's configured rules. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Done Definition: Code Quality**, lines 4407–4411. | The pinned guide repository provides no active `.tflint.hcl`, configured plugin/rule set, or diagnostic output. Those details can change the applicable criterion and the form of a valid repair. |
@@ -1773,22 +1786,44 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Clear findings from the applicable security scan.
 - **Evidence gaps:** Clear findings from the applicable security scan.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Clear findings from the applicable security scan. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4421–4426. | The pinned guide repository supplies no configured scanner, rule set, project severity or exception policy, or scan findings. These can determine whether the finding requires a source change, configuration change, or an explicitly permitted exception. |
 
-### Skill: Done Definition: Testing
+### Skill: Done Definition: Critical Output Testing
 
-- **Applicability conditions:** When closing a Terraform change. Output and validation-coverage tasks apply when the corresponding outputs or validation rules exist.
-- **Grouping basis:** The **Testing** checklist in the defining requirement unit, `STYLE_GUIDE.md`, lines 4428–4432.
+- **Applicability conditions:** When closing a Terraform change that has outputs.
+- **Grouping basis:** The critical-output testing requirements in `STYLE_GUIDE.md`, lines 714–720 and 4428–4432.
 - **Skill rating:** Insufficient evidence.
-- **Determining tasks:** When a change has outputs, test the outputs that the change makes critical. Ensure `terraform test` passes.
-- **Evidence gaps:** When a change has outputs, test the outputs that the change makes critical. Ensure `terraform test` passes.
+- **Determining tasks:** Test the outputs that the change makes critical.
+- **Evidence gaps:** Test the outputs that the change makes critical.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | When a change has outputs, test the outputs that the change makes critical. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 714–720 and 4430–4432. | The guide requires critical outputs to be tested but does not define the criterion for criticality; that missing criterion can change which outputs and assertions are required. |
-| When a change includes variable validation rules, verify that each applicable rule has corresponding test coverage. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4430–4432. | Identify applicable validation rules and check that the test suite covers them. |
+
+### Skill: Done Definition: Variable Validation Test Coverage
+
+- **Applicability conditions:** When closing a Terraform change that includes variable validation rules.
+- **Grouping basis:** The variable-validation testing requirement in `STYLE_GUIDE.md`, lines 4428–4432.
+- **Skill rating:** Level 2
+- **Determining tasks:** Ensure each applicable variable validation rule has test coverage.
+- **Evidence gaps:** None.
+
+| Task | Outcome | Evidence | Reader contribution/gap |
+| --- | --- | --- | --- |
+| When a change includes variable validation rules, verify that each applicable rule has corresponding test coverage. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4430. | Identify applicable validation rules and check that the test suite covers them. |
+
+### Skill: Done Definition: Terraform Test Execution
+
+- **Applicability conditions:** When closing any Terraform change.
+- **Grouping basis:** The `terraform test` requirement in `STYLE_GUIDE.md`, lines 4428–4432.
+- **Skill rating:** Insufficient evidence.
+- **Determining tasks:** Ensure `terraform test` passes.
+- **Evidence gaps:** Ensure `terraform test` passes.
+
+| Task | Outcome | Evidence | Reader contribution/gap |
+| --- | --- | --- | --- |
 | Ensure `terraform test` passes. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4428–4432. | The pinned guide repository supplies no relevant test definitions, expected assertions, fixture/provider configuration, or failure output. Those artifacts can determine whether a failure requires a configuration change, test correction, or implementation repair. |
 
 ### Skill: Done Definition: Version Control
@@ -1799,7 +1834,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Write a descriptive commit message for the change.
 - **Evidence gaps:** Write a descriptive commit message for the change.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Write a descriptive commit message for the change. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4434–4438. | The guide requires a descriptive message but supplies no acceptance criteria or delegation for that description. |
 
@@ -1811,7 +1846,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Clear failures from the applicable adopting-project CI pipeline.
 - **Evidence gaps:** Clear failures from the applicable adopting-project CI pipeline.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Clear failures from the applicable adopting-project CI pipeline. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4440–4443. | Passing CI is required for the stated project condition. Provider, validation and security checks can vary and a generic pipeline cannot establish all remediation criteria. |
 
@@ -1823,7 +1858,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Provide a business, technical, or organizational reason for the deviation.
 - **Evidence gaps:** Provide a business, technical, or organizational reason for the deviation.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Identify and state the specific guide requirement affected by the deviation. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4447–4459. | Locate the requirement defined by this guide and name it accurately. |
 | Provide a business, technical, or organizational reason for the deviation. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4447–4459. | The guide names acceptable kinds of reasons but does not define sufficient justification or delegate that criterion to the author. |
@@ -1839,7 +1874,7 @@ Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-ch
 - **Determining tasks:** Follow the adopting repository's own governance and authorization process for a proposal that affects a repository-wide requirement.
 - **Evidence gaps:** Follow the adopting repository's own governance and authorization process for a proposal that affects a repository-wide requirement.
 
-| Task/result | Outcome/ceiling | Evidence/basis | Reader contribution/gap |
+| Task | Outcome | Evidence | Reader contribution/gap |
 | --- | --- | --- | --- |
 | Follow the adopting repository's own governance and authorization process for a proposal that affects a repository-wide requirement. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Scope Exceptions & Deviations**, lines 4447–4459. | The guide directs the author to the adopting repository's process but does not define its steps or criteria. |
 
