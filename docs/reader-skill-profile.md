@@ -6,1895 +6,1491 @@
 
 - **Status:** Active
 - **Owner:** Repository Maintainers
-- **Last Updated:** 2026-12-19
-- **Scope:** Expected reader contribution when authoring Terraform changes and their applicable validation under Terraform Writing Style.
+- **Last Updated:** 2026-12-20
+- **Scope:** Expected reader contribution when authoring Terraform code and performing the supporting documentation, validation, deployment, and state operations that the guide assigns to those authors.
 
 ## Profile Scope
 
-- **Rubric:** [Reader Capability Rubric for Technical Style Guides](reader-skill-rating-scale.md), Version 1.0.20261219.0. Canonical path PSStyleGuide/docs/reader-skill-rating-scale.md. SHA-256 `3E3905F75F886AE1865707C28AA23E9832827F232733B2932C16BC06D84788CF`.
+- **Rubric:** [Reader Capability Rubric for Technical Style Guides](reader-skill-rating-scale.md), Version 1.0.20261220.0. Canonical path PSStyleGuide/docs/reader-skill-rating-scale.md. SHA-256 `6961D98089BBA10B1EB48F1DD618D1BB636F42A4D8DD1BC04CBB7D9A612F0133`.
 - **Guide sources:** [Terraform Writing Style](../STYLE_GUIDE.md). Line citations identify the guide at the source revision below.
-- **Incorporated external sources:** [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) defines guide keywords under **Keywords** (22–24). Major upgrades require the version-specific [Terraform upgrade guide](https://developer.hashicorp.com/terraform) (**Version Upgrade Requirements**, 222–229). Provider-specific TFLint plugin versions come from the [TFLint Ruleset Registry](https://github.com/terraform-linters) (**TFLint Configuration**, 4374–4386).
+- **Incorporated external sources:** [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) defines guide keywords under **Keywords** (22–24). Major upgrades require review of the official version-specific Terraform upgrade guide (**Version Upgrade Requirements**, 222–229); the pinned guide does not supply its title, URL, or applicable version. Provider-specific TFLint plugin versions come from the [TFLint Ruleset Registry](https://github.com/terraform-linters) (**TFLint Configuration**, 4374–4386).
 - **Source revision:** Commit `48bcb8166d9e451fb03c06c6e763a23aa0e77d3e`, tree `79ccb6b5d226979f13d0f07052644c8beee7d603`.
-- **Reader audience:** A typical human author applying the guide to covered Terraform changes in an adopting project. The guide also addresses large language models (LLMs) in its Quick Reference Checklist and Code Authoring Guidelines; this profile is limited to human readers and does not rate LLM capability. See `STYLE_GUIDE.md`, lines 7–35, 28, and 184–195.
-- **Audience interpretations considered:** Minimal baseline only. The guide distinguishes module, root, and test work. Restore operations name an authorized operator and backend custodian; this author profile covers backups for the author's change, not incident restores or custodian duties. See `STYLE_GUIDE.md`, lines 30–35 and 2710–2763.
-- **Applicability conditions:** Covered Terraform files include `.tf`, `.tfvars`, `.tftest.hcl`, `.tf.json`, `.tftpl`, and `.tfbackend`. Apply the relevant scope tags and explicit conditions. Optional tools and surfaces apply with adoption or use as stated. Adopting-repository requirements remain in force. See `STYLE_GUIDE.md`, lines 7–35.
+- **Reader audience:** A typical human author applying the guide to covered Terraform changes in an adopting project. The guide also addresses large language models (LLMs) in its Quick Reference Checklist and Code Authoring Guidelines; this profile is limited to human readers and does not rate LLM capability. See `S`, lines 7–35, 28, and 184–195.
+- **Audience interpretations considered:** Minimal baseline only. The profile includes operations assigned to a human author. It does not assign another person’s custody or approval authority to the reader; obtaining or checking required authorization remains included. See S, State Backup and Recovery, and Scope Exceptions & Deviations from Standards.
+- **Applies:** Covered Terraform files include `.tf`, `.tfvars`, `.tftest.hcl`, `.tf.json`, `.tftpl`, and `.tfbackend`. Apply the relevant scope tags and explicit conditions. Optional tools and surfaces apply with adoption or use as stated. Adopting-repository requirements remain in force. See `S`, lines 7–35.
 - **Shared baseline:** Minimal baseline. The guide establishes no whole-audience Terraform prerequisite. This baseline covers reading the guide, editing covered files, using a spelled-out command and viewing its output, and following an explicit reference. Authoring configuration or knowing how to interpret a Terraform plan is assessed through the applicable task.
-- **Permitted lookups:** Default: available guide sources. Default: assigned or visible check output. Default: public official docs and built-in help for guide-named languages, formats, and tools. Supplied project inputs/requirements are task inputs. Explicit permissions: lock-task CI platforms and TFLint registry versions. See `STYLE_GUIDE.md`, lines 184–195, 3111–3133, and 4374–4386.
+- **Permitted lookups:** Default: available guide sources. Default: assigned or visible check output. Default: public official docs and built-in help for guide-named languages, formats, and tools. Supplied project inputs/requirements are task inputs. Explicit permissions: lock-task CI platforms and TFLint registry versions. See `S`, lines 184–195, 3111–3133, and 4374–4386.
 - **Lookups not permitted:** None stated.
-- **Mandatory methods and workflow constraints:** Run prescribed checks and review auto-fixes before commit; review plans before apply. Follow scoped refactor, import, backup, and bootstrap workflows. Backend and lock-file changes follow the guide's authorization and trigger rules. See `STYLE_GUIDE.md`, lines 184–195, 1878–1987, 2105–2200, 2710–2754, 2935–2956, 3111–3133, and 4325–4355.
-
-The guide generator and Markdown checks are contributor duties (`CONTRIBUTING.md`, **Regenerate and publish the style guide artifacts**; `build.yml`; `markdownlint.yml`). Terraform pre-commit, test, and CI duties come from the adopting-project guide.
+- **Mandatory methods and workflow constraints:** Run prescribed checks and review auto-fixes before commit; review plans before apply. Follow scoped refactor, import, backup, and bootstrap workflows. Backend and lock-file changes follow the guide's authorization and trigger rules. See `S`, lines 184–195, 1878–1987, 2105–2200, 2710–2754, 2935–2956, 3111–3133, and 4325–4355.
 
 Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-checklist), [Resource Configuration](../STYLE_GUIDE.md#resource-configuration), [Module Design](../STYLE_GUIDE.md#module-design), [State Management](../STYLE_GUIDE.md#state-management), [Testing with Terraform Test](../STYLE_GUIDE.md#testing-with-terraform-test), and [Pre-commit Discipline for Terraform](../STYLE_GUIDE.md#pre-commit-discipline-for-terraform).
 
+Validation tasks in this profile arise from S and apply to authors in adopting Terraform projects.
+
 ## Skills
 
-### Skill: Code Authoring Guidelines
+**Notation:** L1–L4 are rubric levels; IE means Insufficient evidence; IE/— means no ceiling; IE/Ln means a ceiling of Level n. S = the repository-local STYLE_GUIDE.md, with each citation naming an exact heading or stable line range; G = guide-based, C = CI-only, M = mixed. G alone uses the Grouping basis; G: S/ names additional guide sections. T numbers are local to a skill. U numbers identify entries under Unresolved Tasks and Task Sets.
+
+Task evidence below shows rating-determining tasks and tasks with evidence gaps. The complete in-scope task inventories remain in the private source assessments; routine lower-level tasks are not repeated here. Testing skills whose membership or applicability varies by reading are recorded only under U2, not as stable skill rows.
+
+| Group | Skill | Applicability conditions | Grouping basis | Skill rating | Determining tasks | Evidence gaps |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2.1 Authoring, versions and formatting | [Code Authoring Guidelines (Quick Reference)](#skill-code-authoring-guidelines-quick-reference) | Profile scope | S | IE/— | T1–T3 | T1–T3 |
+| 2.1 Authoring, versions and formatting | [Terraform Version Requirements](#skill-terraform-version-requirements) | Older-version adoption | S | L2 | T1 | None |
+| 2.1 Authoring, versions and formatting | [Version Upgrade Requirements](#skill-version-upgrade-requirements) | Terraform upgrades | S | IE/— | T1–T3 | T1–T3 |
+| 2.1 Authoring, versions and formatting | [Version Upgrade Requirements — major upgrades](#skill-version-upgrade-requirements--major-upgrades) | Major Terraform upgrades | S | L2 | T1 | None |
+| 2.1 Authoring, versions and formatting | [terraform fmt Compliance](#skill-terraform-fmt-compliance) | Profile scope | S | L1 | T1 | None |
+| 2.1 Authoring, versions and formatting | [Indentation Rules](#skill-indentation-rules) | Profile scope | S | IE/— | T3 | T1–T3 |
+| 2.1 Authoring, versions and formatting | [File Encoding](#skill-file-encoding) | Profile scope | S | L1 | T1 | None |
+| 2.1 Authoring, versions and formatting | [File Endings](#skill-file-endings) | Profile scope | S | L1 | T1 | None |
+| 2.1 Authoring, versions and formatting | [Line Length](#skill-line-length) | Profile scope | S | IE/— | T1 | T1 |
+| 2.1 Authoring, versions and formatting | [Blank Lines](#skill-blank-lines) | Profile scope | S | IE/— | T1–T2 | T1–T2 |
+| 2.1 Authoring, versions and formatting | [Comment Style](#skill-comment-style) | Profile scope | S | IE/— | T1 | T1, U1.1, U1.2 |
+| 2.2 Naming and file organization | [Resource Naming](#skill-resource-naming) | Profile scope | S | IE/— | T1 | T1 |
+| 2.2 Naming and file organization | [Variable Naming](#skill-variable-naming) | Profile scope | S | IE/— | T1 | T1 |
+| 2.2 Naming and file organization | [Output Naming](#skill-output-naming) | Profile scope | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Module Naming](#skill-module-naming) | Module | S | L2 | T1 | None |
+| 2.2 Naming and file organization | [Data Source Naming](#skill-data-source-naming) | Profile scope | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Local Value Naming](#skill-local-value-naming) | Profile scope | S | IE/— | T1 | T1 |
+| 2.2 Naming and file organization | [Boolean Naming Patterns](#skill-boolean-naming-patterns) | Profile scope | S | L2 | T1 | None |
+| 2.2 Naming and file organization | [Globally Unique Resource Names](#skill-globally-unique-resource-names) | All, where global uniqueness applies | S | IE/— | T1 | T1 |
+| 2.2 Naming and file organization | [Recommended Patterns](#skill-recommended-patterns) | Adoption of `random_id` naming | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [File Organization (Quick Reference)](#skill-file-organization-quick-reference) | Profile scope | S | L2 | T1–T3 | None |
+| 2.2 Naming and file organization | [Provider Configuration File](#skill-provider-configuration-file) | Root | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Backend Configuration](#skill-backend-configuration) | Root | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Partial Backend Configuration](#skill-partial-backend-configuration) | Root using partial configuration | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Variable File Naming Conventions](#skill-variable-file-naming-conventions) | `.tfvars` use | S | L2 | T1 | None |
+| 2.2 Naming and file organization | [Content Guidelines](#skill-content-guidelines) | `.tfvars` use | S | IE/— | T1 | T1 |
+| 2.2 Naming and file organization | [Version Control Guidelines](#skill-version-control-guidelines) | `.tfvars` use | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Terraform Cloud Variable Precedence](#skill-terraform-cloud-variable-precedence) | Terraform Cloud or Enterprise variable management | S | L3 | T1 | None |
+| 2.2 Naming and file organization | [Module Directory Structure](#skill-module-directory-structure) | Module | S | L2 | T1 | None |
+| 2.2 Naming and file organization | [Module Examples](#skill-module-examples) | Module | S | IE/— | T1 | T1 |
+| 2.2 Naming and file organization | [Template Files (.tftpl)](#skill-template-files-tftpl) | Projects using templates | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Variable Documentation Requirements](#skill-variable-documentation-requirements) | Profile scope | S | IE/— | T1 | T1 |
+| 2.3 Variables, outputs and continuous validation | [Variable Type Constraints](#skill-variable-type-constraints) | Profile scope | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Variable Defaults](#skill-variable-defaults) | Profile scope | S | IE/— | T1 | T1 |
+| 2.3 Variables, outputs and continuous validation | [Variable Validation](#skill-variable-validation) | Profile scope | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Output Documentation Requirements](#skill-output-documentation-requirements) | Profile scope | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Sensitive Output Marking](#skill-sensitive-output-marking) | Profile scope | S | L2 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Nullable Variables](#skill-nullable-variables) | Terraform 1.1+ configurations, including variables without an explicit `nullable` attribute | S | L2 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Defensive Attribute Access with try()](#skill-defensive-attribute-access-with-try) | Profile scope | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Common Anti-Patterns to Avoid — defensive access](#skill-common-anti-patterns-to-avoid--defensive-access) | Use of `try()` | S | IE/— | T1 | T1 |
+| 2.3 Variables, outputs and continuous validation | [When to Use check Blocks](#skill-when-to-use-check-blocks) | Projects using `check` blocks | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [When to Use check Blocks — runtime validation](#skill-when-to-use-check-blocks--runtime-validation) | Runtime health or external dependency validation undertaken | S | L3 | T1 | None |
+| 2.3 Variables, outputs and continuous validation | [Best Practices — check blocks](#skill-best-practices--check-blocks) | Modules using `check` blocks | S | IE/— | T1 | T1 |
+| 2.3 Variables, outputs and continuous validation | [Best Practices — assertions](#skill-best-practices--assertions) | Projects using `check` blocks | S | IE/— | T1–T3 | T1–T3 |
+| 2.4 Resource configuration | [Meta-Argument Ordering](#skill-meta-argument-ordering) | Profile scope | S | IE/— | T1 | T1, U1.4 |
+| 2.4 Resource configuration | [Argument Ordering](#skill-argument-ordering) | Profile scope | S | IE/— | T1–T2 | T1–T2, U1.4 |
+| 2.4 Resource configuration | [Nested Block Placement](#skill-nested-block-placement) | Profile scope | S | IE/— | T1 | T1 |
+| 2.4 Resource configuration | [Required Tags](#skill-required-tags) | All taggable resources | S | IE/— | T1 | T1, U5 |
+| 2.4 Resource configuration | [Default Tags Configuration](#skill-default-tags-configuration) | Root | S | L3 | T1 | None |
+| 2.4 Resource configuration | [Local Tags Pattern](#skill-local-tags-pattern) | Profile scope | S | L3 | T1 | None |
+| 2.4 Resource configuration | [Local Tags Pattern — Azure](#skill-local-tags-pattern--azure) | Azure projects | S | L3 | T1 | None |
+| 2.4 Resource configuration | [Local Tags Pattern — GCP](#skill-local-tags-pattern--gcp) | GCP configurations requiring consistent lowercase enforcement | S | IE/— | U5 | U5 |
+| 2.4 Resource configuration | [Local Tags Pattern — GCP label syntax](#skill-local-tags-pattern--gcp-label-syntax) | GCP label use | S | L2 | T1 | None |
+| 2.4 Resource configuration | [Resource Preconditions](#skill-resource-preconditions) | Terraform 1.2+ resource configurations | S | L3 | T1 | None |
+| 2.4 Resource configuration | [Resource Postconditions](#skill-resource-postconditions) | Terraform 1.2+ resource configurations | S | L3 | T1 | None |
+| 2.4 Resource configuration | [When to Use Each Option](#skill-when-to-use-each-option) | All, subject to supported lifecycle features | S | IE/— | T1 | T1 |
+| 2.4 Resource configuration | [Common Use Cases — resource timeouts](#skill-common-use-cases--resource-timeouts) | Custom timeouts undertaken | S | IE/— | T1 | T1 |
+| 2.4 Resource configuration | [When depends_on is Appropriate](#skill-when-depends_on-is-appropriate) | Profile scope | S | L2 | T1 | None |
+| 2.4 Resource configuration | [Module-Level depends_on](#skill-module-level-depends_on) | Configurations calling modules | S | IE/— | T1 | T1 |
+| 2.4 Resource configuration | [for_each vs count](#skill-for_each-vs-count) | Multiple-instance or conditional resource creation | S | IE/— | T1 | T1 |
+| 2.4 Resource configuration | [Conditional Resource Creation](#skill-conditional-resource-creation) | Conditional creation using `count` | S | L3 | T1 | None |
+| 2.4 Resource configuration | [Dynamic Blocks](#skill-dynamic-blocks) | Profile scope | S | IE/— | T1 | T1 |
+| 2.4 Resource configuration | [The terraform_data Resource](#skill-the-terraform_data-resource) | Terraform 1.4+ configurations using the described replacement pattern | S | L2 | T1 | None |
+| 2.4 Resource configuration | [Common Anti-Patterns to Avoid — resource expressions](#skill-common-anti-patterns-to-avoid--resource-expressions) | Profile scope | S | IE/— | T1 | T1 |
+| 2.5 Reusable modules and versioning | [Single Responsibility](#skill-single-responsibility) | Module | S | IE/— | T1–T2 | T1–T2 |
+| 2.5 Reusable modules and versioning | [Module Version Constraints](#skill-module-version-constraints) | Module | S | L3 | T1 | None |
+| 2.5 Reusable modules and versioning | [Module Interface Design](#skill-module-interface-design) | Module | S | IE/— | T1–T2 | T1–T2 |
+| 2.5 Reusable modules and versioning | [Minimal Required Inputs](#skill-minimal-required-inputs) | Module | S | IE/— | T1–T2 | T1–T2 |
+| 2.5 Reusable modules and versioning | [Complex Input Types](#skill-complex-input-types) | Module | S | IE/— | T1–T2 | T1–T2 |
+| 2.5 Reusable modules and versioning | [Module Output Design](#skill-module-output-design) | Module | S | L3 | T1 | None |
+| 2.5 Reusable modules and versioning | [Module Versioning](#skill-module-versioning) | Published modules | S | L2 | T1 | None |
+| 2.5 Reusable modules and versioning | [Module Versioning — root consumers](#skill-module-versioning--root-consumers) | Root calling versioned modules | S | L3 | T1 | None |
+| 2.6 Refactoring | [Refactoring with Moved Blocks](#skill-refactoring-with-moved-blocks) | Resource renaming or applicable restructuring, Terraform 1.1+ | S | IE/— | T1 | T1 |
+| 2.6 Refactoring | [Importing Resources with Import Blocks](#skill-importing-resources-with-import-blocks) | Importing existing infrastructure, Terraform 1.5+ | S | IE/— | T1 | T1 |
+| 2.6 Refactoring | [Removing Resources from State with Removed Blocks](#skill-removing-resources-from-state-with-removed-blocks) | Ceasing management, Terraform 1.7+ | S | IE/— | T1 | T1 |
+| 2.6 Refactoring | [State Manipulation Commands](#skill-state-manipulation-commands) | Profile scope | S | L2 | T1 | None |
+| 2.6 Refactoring | [State Manipulation Commands — exceptional use](#skill-state-manipulation-commands--exceptional-use) | Direct manipulation undertaken | S | IE/— | T1–T3 | T1–T3 |
+| 2.7 Backend, state protection and environment separation | [Remote Backend Configuration](#skill-remote-backend-configuration) | Root | S | IE/— | T1 | T1 |
+| 2.7 Backend, state protection and environment separation | [Terraform Cloud, Enterprise, and Alternative Backends](#skill-terraform-cloud-enterprise-and-alternative-backends) | Root using alternative orchestration-managed state | S | L3 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [Terraform Cloud Workspace Configuration](#skill-terraform-cloud-workspace-configuration) | Terraform Cloud workspace selection | S | L3 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [Bootstrap Best Practices](#skill-bootstrap-best-practices) | Root creating state storage | S | L3 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State Encryption](#skill-state-encryption) | Root using a backend requiring reader configuration | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State Encryption — customer-managed keys](#skill-state-encryption--customer-managed-keys) | Applicable Azure Storage or GCS configurations | S | L3 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State Locking](#skill-state-locking) | Root using a backend requiring reader configuration | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [No Local State in Production](#skill-no-local-state-in-production) | Production | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State File Exclusion](#skill-state-file-exclusion) | Profile scope | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State Management (Quick Reference) — manual edits](#skill-state-management-quick-reference--manual-edits) | Profile scope | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State File Organization](#skill-state-file-organization) | Remote state storage | S | L3 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [State Versioning Requirements](#skill-state-versioning-requirements) | Root, production state storage | S | IE/— | T2 | T2 |
+| 2.7 Backend, state protection and environment separation | [State Backup Strategies](#skill-state-backup-strategies) | AWS S3 state storage | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [Environment Separation Strategies](#skill-environment-separation-strategies) | Multiple-environment projects | S | IE/— | T1 | T1 |
+| 2.7 Backend, state protection and environment separation | [Recommendation](#skill-recommendation) | Production multienvironment projects | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [Directory-Based Approach](#skill-directory-based-approach) | Projects adopting directory separation | S/Directory-Based Approach; Sharing modules across environment directories | L3 | T1–T3 | None |
+| 2.7 Backend, state protection and environment separation | [Directory-Based Approach — cross-repository sharing](#skill-directory-based-approach--cross-repository-sharing) | Directory-separated projects sharing modules across repositories | S | L3 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [Resource Targeting](#skill-resource-targeting) | Profile scope | S | L2 | T1 | None |
+| 2.7 Backend, state protection and environment separation | [Resource Targeting — recurrent targeting](#skill-resource-targeting--recurrent-targeting) | Configurations needing regular targeting | S | IE/— | T1 | T1 |
+| 2.7 Backend, state protection and environment separation | [Reviewing Plan Output](#skill-reviewing-plan-output) | Applying Terraform changes | S | IE/— | T1 | T1, U6 |
+| 2.8 Bootstrap migration | [Bootstrap Workflow](#skill-bootstrap-workflow) | root configurations undertaking the stated local-to-remote bootstrap process | S/Applies to root configurations undertaking the stated local-to-remote bootstrap process. The four named steps form one ordered workflow. The backup and read-back results are explicit inputs to the subsequent verification steps. The separate general bootstrap best practices retain their own home unit | IE/— | T1–T6 | T1–T6 |
+| 2.9 Retained-version access, manual backup and restoration | [Read a retained state version safely](#skill-read-a-retained-state-version-safely) | Undertaking the guide's retained-version discovery or retrieval procedure | S/*State Backup and Recovery → Read a retained state version safely*, numbered procedure, runtime, storage preconditions and supported-input paragraphs. The numbered operations form one source-required sequence. Provider-specific groups below retain their narrower conditions | IE/— | T1–T3 | T1–T3 |
+| 2.9 Retained-version access, manual backup and restoration | [AWS S3](#skill-aws-s3) | AWS retained-version access | S | L2 | T1–T3 | None |
+| 2.9 Retained-version access, manual backup and restoration | [Azure Blob Storage](#skill-azure-blob-storage) | Azure retained-version access | S | L2 | T1–T3 | None |
+| 2.9 Retained-version access, manual backup and restoration | [Google Cloud Storage](#skill-google-cloud-storage) | GCS retained-version access | S | L2 | T1–T3 | None |
+| 2.9 Retained-version access, manual backup and restoration | [HCP Terraform](#skill-hcp-terraform) | HCP discovery | S | L2 | T1–T4 | None |
+| 2.9 Retained-version access, manual backup and restoration | [Read a retained state version safely — unsupported names](#skill-read-a-retained-state-version-safely--unsupported-names) | Object names outside the example subset | S | IE/— | T1 | T1 |
+| 2.9 Retained-version access, manual backup and restoration | [Manual State Backup](#skill-manual-state-backup) | Major upgrades, refactors, exceptional state operations, direct state manipulation, and other work expressly requiring this manual procedure | S/*Manual State Backup*, steps 1–3 and concluding record paragraph, with required runtime and storage inputs from *Read a retained state version safely*. The specified capture, verification and evidence form an ordered workflow | IE/— | T1–T2 | T1–T2, U7 |
+| 2.9 Retained-version access, manual backup and restoration | [Restore a verified recovery point](#skill-restore-a-verified-recovery-point) | Undertaking recovery of state | S/*Restore a verified recovery point*, numbered steps 1–6. This is an ordered workflow. Its selected recovery point, authorization, exclusion and confirmation results are required by the subsequent steps | IE/— | T1–T7 | T1–T7 |
+| 2.10 Cross-stack sharing | [Preferred: Cloud-Native Parameter Stores](#skill-preferred-cloud-native-parameter-stores) | Root sharing data between independent stacks | S | L3 | T1 | None |
+| 2.10 Cross-stack sharing | [Acceptable: terraform_remote_state Data Source](#skill-acceptable-terraform_remote_state-data-source) | Root electing remote-state sharing | S | L3 | T1 | None |
+| 2.10 Cross-stack sharing | [What to Share (and What Not to Share)](#skill-what-to-share-and-what-not-to-share) | Cross-stack sharing | S | L2 | T1–T4 | None |
+| 2.10 Cross-stack sharing | [Cross-Stack Data Sharing Best Practices](#skill-cross-stack-data-sharing-best-practices) | Cross-stack sharing | S | L4 | T1 | None |
+| 2.11 Provider management | [Provider Version Constraints](#skill-provider-version-constraints) | Profile scope | S | L3 | T1 | None |
+| 2.11 Provider management | [Pessimistic Constraints](#skill-pessimistic-constraints) | Profile scope | S | L2 | T1 | None |
+| 2.11 Provider management | [Lock File Management](#skill-lock-file-management) | Terraform configurations using providers | S | L2 | T1–T5 | None |
+| 2.11 Provider management | [Lock File CI Platform Coverage](#skill-lock-file-ci-platform-coverage) | Projects using provider locking and CI platforms | S/Lock File Management | L2 | T1 | None |
+| 2.11 Provider management | [Provider Aliasing](#skill-provider-aliasing) | Multi-region, multi-account or differing-provider-configuration deployments | S | L3 | T1–T2 | None |
+| 2.11 Provider management | [Module Provider Configuration with configuration_aliases](#skill-module-provider-configuration-with-configuration_aliases) | Module accepting multiple provider configurations | S | L2 | T1–T2 | None |
+| 2.11 Provider management | [Module Provider Configuration with configuration_aliases — caller](#skill-module-provider-configuration-with-configuration_aliases--caller) | Calling a module requiring aliases | S | L3 | T1 | None |
+| 2.11 Provider management | [AWS: Assume Role Configuration](#skill-aws-assume-role-configuration) | Cross-account AWS access | S | L3 | T1–T2 | None |
+| 2.11 Provider management | [Cross-Account Pattern Summary — Azure cross-subscription](#skill-cross-account-pattern-summary--azure-cross-subscription) | Cross-subscription Azure deployments | S/Cross-Account Pattern Summary | L2 | T1 | None |
+| 2.11 Provider management | [Cross-Account Pattern Summary — GCP elevated cross-account access](#skill-cross-account-pattern-summary--gcp-elevated-cross-account-access) | GCP elevated cross-account access | S/Cross-Account Pattern Summary | IE/— | T1 | T1 |
+| 2.11 Provider management | [Security Considerations for Cross-Account Access](#skill-security-considerations-for-cross-account-access) | Cross-account access | S | L3 | T1–T3 | None |
+| 2.11 Provider management | [Security Considerations for Cross-Account Access — module documentation](#skill-security-considerations-for-cross-account-access--module-documentation) | Modules requiring cross-account permissions | S | L3 | T1 | None |
+| 2.11 Provider management | [Security Considerations for Cross-Account Access — third parties](#skill-security-considerations-for-cross-account-access--third-parties) | AWS third-party cross-account grants | S | L2 | T1 | None |
+| 2.12 Secrets, permissions and exposure | [Secret Management](#skill-secret-management) | Profile scope | S | L2 | T1–T2 | None |
+| 2.12 Secrets, permissions and exposure | [No Secret Defaults](#skill-no-secret-defaults) | Profile scope | S | IE/— | T1 | T1, U4 |
+| 2.12 Secrets, permissions and exposure | [Approved Secret Patterns](#skill-approved-secret-patterns) | Projects supplying secrets | S | L3 | T1 | None |
+| 2.12 Secrets, permissions and exposure | [Pattern 3: HashiCorp Vault (Provider-Agnostic)](#skill-pattern-3-hashicorp-vault-provider-agnostic) | Vault pattern adopted | S | L2 | T1 | None |
+| 2.12 Secrets, permissions and exposure | [IAM Policy Guidelines](#skill-iam-policy-guidelines) | IAM policies or resource permissions | S | IE/— | T1 | T1 |
+| 2.12 Secrets, permissions and exposure | [Sensitive Values in Meta-Arguments](#skill-sensitive-values-in-meta-arguments) | Profile scope | S | IE/— | T2 | T2 |
+| 2.12 Secrets, permissions and exposure | [When to Use Ephemeral vs Sensitive](#skill-when-to-use-ephemeral-vs-sensitive) | Terraform 1.10+ sensitive-data handling | S | L2 | T1–T2 | None |
+| 2.12 Secrets, permissions and exposure | [Use Cases for Ephemeral Values — older versions](#skill-use-cases-for-ephemeral-values--older-versions) | Older Terraform configurations needing the described protection | S | IE/— | T1 | T1 |
+| 2.12 Secrets, permissions and exposure | [Sensitive Output Exposure in CLI](#skill-sensitive-output-exposure-in-cli) | CI/CD access to sensitive outputs | S | IE/— | T1–T2 | T1–T2 |
+| 2.13 Scanning and testing | [Security Scanning](#skill-security-scanning) | Development workflows | S | L3 | T1 | None |
+| 2.13 Scanning and testing | [Recommended Tools](#skill-recommended-tools) | New projects adopting Terraform scanning | S | L2 | T1 | None |
+| 2.13 Scanning and testing | [Recommended Tools — existing tfsec workflows](#skill-recommended-tools--existing-tfsec-workflows) | Existing `tfsec` use | S | IE/— | T1 | T1 |
+| 2.13 Scanning and testing | [Pre-commit Integration Example (POSIX-compatible Shell)](#skill-pre-commit-integration-example-posix-compatible-shell) | Security hooks required on native Windows/PowerShell without Git Bash or WSL | S | L3 | T1 | None |
+| 2.13 Scanning and testing | [Test File Naming](#skill-test-file-naming) | Test | S | L2 | T1 | None |
+| 2.13 Scanning and testing | [Test File Location](#skill-test-file-location) | Test | S | L2 | T1 | None |
+| 2.13 Scanning and testing | [Test Block Reference](#skill-test-block-reference) | Test | S | L3 | T1 | U1.5 |
+| 2.13 Scanning and testing | [Negative Test Cases](#skill-negative-test-cases) | Negative test cases | S/Testing (Quick Reference) | L2 | T1 | None |
+| 2.13 Scanning and testing | [Mock Providers](#skill-mock-providers) | Unit testing, Terraform 1.7+ | S | L3 | T1 | None |
+| 2.13 Scanning and testing | [Mock Providers — Terraform 1.6.x](#skill-mock-providers--terraform-16x) | Provider-dependent tests on Terraform 1.6.x | S | IE/— | T1 | T1 |
+| 2.13 Scanning and testing | [Unit Tests](#skill-unit-tests) | Unit tests | S | L3 | T1 | None |
+| 2.13 Scanning and testing | [Integration Tests](#skill-integration-tests) | Integration-test work | S | L3 | T1 | None |
+| 2.13 Scanning and testing | [Integration Tests — development cadence](#skill-integration-tests--development-cadence) | Development involving unit tests | S | IE/— | T1 | T1 |
+| 2.13 Scanning and testing | [What to Test](#skill-what-to-test) | Test | S | L3 | T1–T5 | None |
+| 2.14 Documentation | [Module README Requirements](#skill-module-readme-requirements) | Module | S | IE/— | T1–T3 | T1–T3 |
+| 2.14 Documentation | [Inline Comment Conventions](#skill-inline-comment-conventions) | Profile scope | S | L3 | T1 | None |
+| 2.14 Documentation | [TODO Comment Format](#skill-todo-comment-format) | All, when adding TODOs | S | IE/— | T1–T2 | T1–T2 |
+| 2.14 Documentation | [Terraform Registry Documentation URLs](#skill-terraform-registry-documentation-urls) | Terraform-related files supporting comments | S | L2 | T1–T3 | None |
+| 2.14 Documentation | [Error Message Best Practices](#skill-error-message-best-practices) | Validation, precondition, postcondition and assertion messages | S | L3 | T1–T2 | None |
+| 2.15 Pre-commit, integration and completion | [Pre-commit Discipline for Terraform](#skill-pre-commit-discipline-for-terraform) | Projects establishing Terraform pre-commit hooks | S | L3 | T1–T4 | None |
+| 2.15 Pre-commit, integration and completion | [Cross-platform Hook Execution](#skill-cross-platform-hook-execution) | Repositories supporting native Windows/PowerShell contributors | S | L3 | T1–T2 | None |
+| 2.15 Pre-commit, integration and completion | [Cross-platform Hook Execution — wrappers](#skill-cross-platform-hook-execution--wrappers) | Projects using validation wrappers | S | IE/— | T1 | T1 |
+| 2.15 Pre-commit, integration and completion | [Cross-platform Hook Execution — shell-based collections](#skill-cross-platform-hook-execution--shell-based-collections) | Third-party shell hook collections adopted | S | L3 | T1 | None |
+| 2.15 Pre-commit, integration and completion | [Workflow: Local checks and commit](#skill-workflow-local-checks-and-commit) | Changes prepared for commit | S/Workflow, steps 1–5 | L2 | T4–T5 | None |
+| 2.15 Pre-commit, integration and completion | [Workflow: Push](#skill-workflow-push) | Changes to be pushed to a Git remote | S/Workflow, step 6 | L2 | T1 | None |
+| 2.15 Pre-commit, integration and completion | [TFLint Configuration](#skill-tflint-configuration) | Projects adopting the TFLint template | S | L3 | T2 | None |
+| 2.15 Pre-commit, integration and completion | [TFLint Configuration — plugin versions](#skill-tflint-configuration--plugin-versions) | Enabling provider-specific plugins | S | L2 | T1 | None |
+| 2.15 Pre-commit, integration and completion | [CI Workflow Integration](#skill-ci-workflow-integration) | Projects adopting a Terraform CI workflow | S | L3 | T1–T5 | None |
+| 2.15 Pre-commit, integration and completion | [Done — Code Quality](#skill-done--code-quality) | Terraform changes, applicable validation toolchains | S | IE/— | T1–T3 | T1–T3 |
+| 2.15 Pre-commit, integration and completion | [Done — Security](#skill-done--security) | Configured security scanning | S | IE/— | T1 | T1 |
+| 2.15 Pre-commit, integration and completion | [Done — Version Control](#skill-done--version-control) | Terraform changes | S | IE/— | T1 | T1 |
+| 2.15 Pre-commit, integration and completion | [Done — CI/CD](#skill-done--cicd) | Changes with an applicable pipeline | S | IE/— | T1 | T1, U6 |
+| 2.16 Deviations and applicable repository governance | [Applicability and Precedence](#skill-applicability-and-precedence) | Adopting repositories with additional applicable requirements | S | IE/— | T1 | T1 |
+| 2.16 Deviations and applicable repository governance | [Scope Exceptions & Deviations from Standards](#skill-scope-exceptions--deviations-from-standards) | Recording guide deviations | S | L3 | T1 | None |
+| 2.16 Deviations and applicable repository governance | [Scope Exceptions & Deviations from Standards — repository governance](#skill-scope-exceptions--deviations-from-standards--repository-governance) | Proposals affecting repository-wide requirements | S | IE/— | T1 | T1 |
 
-- **Applicability conditions:** All authors.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 184–195, 191–193.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Produce minimal, reproducible, documented code and provider-agnostic examples when the provider is unknown.
-- **Evidence gaps:** Produce minimal, reproducible, documented code and provider-agnostic examples when the provider is unknown.
+## Task Evidence
 
-| Task | Outcome | Evidence | Reader contribution/gap |
-| --- | --- | --- | --- |
-| Check proposed providers, modules, and required values against confirmed project requirements. | Level 2 | Guide-based: `STYLE_GUIDE.md` 184–195. | Identify missing or unconfirmed facts. Ask for or verify them before use. |
-| Restrict backend alterations and lock-file alterations to explicitly required changes. | Level 2 | Guide-based: `STYLE_GUIDE.md` 184–195. | Identify which files or settings are affected, then check the request and any rule that requires a change. |
-| Produce minimal, reproducible, documented code and provider-agnostic examples when the provider is unknown. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 191–193. | The guide fixes when provider choice must be documented. The general minimum for minimal, reproducible, and well-documented code could change the author's remaining work. |
-
-### Skill: Terraform Version Requirements
+### 2.1 Authoring, versions and formatting
 
-- **Applicability conditions:** When choosing features on a declared Terraform version.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 199–218.
-- **Skill rating:** Level 2
-- **Determining tasks:** Verify that used Terraform features are available on the target version.
-- **Evidence gaps:** None.
+#### Skill: Code Authoring Guidelines (Quick Reference)
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Verify that used Terraform features are available on the target version. | Level 2 | Guide-based: `STYLE_GUIDE.md` 199–218. | Identify the constructs and retrieve their minimum versions from the guide's table. |
+| **T1: Default to minimal code** | IE/— | G | No minimum-content or removal criterion is established. |
+| **T2: Produce reproducible code** | IE/— | G | The environment and repeatability standard are unknown. |
+| **T3: Produce well-documented code** | IE/— | G | Specific documentation rules exist elsewhere, but the general sufficiency standard is unsettled. |
 
-### Skill: Version Upgrade Requirements
+#### Skill: Terraform Version Requirements
 
-- **Applicability conditions:** When upgrading the Terraform CLI version.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 222–229.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Update and commit `.terraform.lock.hcl` after a Terraform CLI version change.
-- **Evidence gaps:** Update and commit `.terraform.lock.hcl` after a Terraform version change.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Test the Terraform version upgrade in a non-production environment first. | Level 2 | Guide-based: `STYLE_GUIDE.md` 222–229. | Identify the non-production environment and perform the required upgrade test there before production. |
-| Update and commit `.terraform.lock.hcl` after a Terraform version change. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 222–229 and 3111–3133. | The upgrade rule requires the update, while the lock-file rule permits regeneration only for provider or execution-platform changes; the guide gives no method for a CLI-only change. |
-
-### Skill: Non-major Version Upgrade Backup
+| **T1: Verify availability of each adopted feature** | L2 | G: S/Terraform Version Requirements, required-version and feature-availability statements | Identify used features and compare their versions with the stated minima or retrieve the relevant fixed fact. |
 
-- **Applicability conditions:** When preparing a non-major Terraform CLI version upgrade.
-- **Grouping basis:** The backup requirement in `STYLE_GUIDE.md`, **Version Upgrade Requirements**, lines 222–229; the detailed **Manual State Backup** procedure applies explicitly to major upgrades, refactors, and exceptional state operations.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Back up state before a non-major Terraform version upgrade.
-- **Evidence gaps:** Back up state before a non-major Terraform version upgrade.
+#### Skill: Version Upgrade Requirements
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Back up state before a non-major Terraform version upgrade. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Version Upgrade Requirements**, lines 222–229, and **Manual State Backup**, lines 2710–2754. | The general requirement includes non-major upgrades, but the only detailed backup procedure is expressly scoped to major upgrades, refactors, and exceptional state operations. |
+| **T1: Test the upgrade in non-production first** | IE/— | G: S/Version Upgrade Requirements, non-production test requirement | The environment order is fixed, but required upgrade-test coverage and acceptance are unknown. |
+| **T2: Update and commit the lock file after version changes** | IE/— | G: S/Version Upgrade Requirements, lock-file update requirement; Lock File Management, provider regeneration conditions and recommended command | The guide requires this update. It does not state whether the recommended provider-lock command or another method applies when only Terraform itself changes. |
+| **T3: Back up state before every Terraform version upgrade** | IE/— | G: S/Version Upgrade Requirements, “State should be backed up before any version upgrade” | The obligation is explicit, but the guide does not specify an acceptable backup method for every upgrade. The separate manual capture procedure applies only where its own conditions are met. |
 
-### Skill: Major Version Upgrade Guide Review
+#### Skill: Version Upgrade Requirements — major upgrades
 
-- **Applicability conditions:** When performing a major Terraform CLI version upgrade.
-- **Grouping basis:** The major-upgrade requirement in `STYLE_GUIDE.md`, **Version Upgrade Requirements**, lines 222–229; its applicability differs from other upgrade tasks.
-- **Skill rating:** Level 2
-- **Determining tasks:** Review the official upgrade guide for the major version change.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Review the official upgrade guide for the major version change. | Level 2 | Guide-based: `STYLE_GUIDE.md` 222–229. | Identify the major upgrade and retrieve the applicable official guide. |
-
-### Skill: Terraform fmt Compliance
+| **T1: Review the official upgrade guide** | L2 | G: S/Version Upgrade Requirements, official upgrade-guide requirement | Identify the applicable version's guide and review it. No separate implementation of unspecified external instructions is assigned. |
 
-- **Applicability conditions:** All Terraform changes.
-- **Grouping basis:** The formatting requirement and done-definition check in `STYLE_GUIDE.md`, lines 235–249 and 4407–4409.
-- **Skill rating:** Level 1
-- **Determining tasks:** Format covered code and run the recursive format verification.
-- **Evidence gaps:** None.
+#### Skill: terraform fmt Compliance
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Format covered code and run the recursive format verification. | Level 1 | Guide-based: `STYLE_GUIDE.md` 235–249 and 4407–4409. | Use the supplied formatter and check commands. The method fixes formatting where its settings govern the result. |
+| **T1: Obtain code passing the stated recursive formatting check** | L1 | G | Execute the supplied formatter and check. No independent formatter-development task. |
 
-### Skill: Indentation Rules
+#### Skill: Indentation Rules
 
-- **Applicability conditions:** All Terraform files with indentation.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 260–279.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use consistent two-space indentation for nested code.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use consistent two-space indentation for nested code. | Level 2 | Guide-based: `STYLE_GUIDE.md` 260–279. | Identify nesting and apply the stated count and tab rule. |
+| T1: Use two-space indentation | Insufficient evidence (ceiling: L2) | G: S/Formatting and Style; Indentation Rules | The rule is fixed. Full independent coverage by the named formatter across the guide's scope is unknown. Otherwise recognize indentation locations. |
+| T2: Eliminate indentation tabs | Insufficient evidence (ceiling: L2) | G | Same formatter-coverage question for indentation characters. |
+| **T3: Maintain consistent nested indentation** | IE/— | G | The guide gives an example and a width, but no complete standard for additional nesting and alignment cases outside established formatter coverage. |
 
-### Skill: File Encoding
+#### Skill: File Encoding
 
-- **Applicability conditions:** All Terraform files.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 281–283.
-- **Skill rating:** Level 1
-- **Determining tasks:** Save the Terraform file as UTF-8 without BOM.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Save the Terraform file as UTF-8 without BOM. | Level 1 | Guide-based: `STYLE_GUIDE.md` 281–283. | Apply the one prescribed encoding. |
-
-### Skill: File Endings
+| **T1: Save every file as UTF-8 without BOM** | L1 | G | Every covered file and the required encoding are specified. |
 
-- **Applicability conditions:** All Terraform files.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 285–287.
-- **Skill rating:** Level 1
-- **Determining tasks:** End each file with a single newline and no trailing blank line.
-- **Evidence gaps:** None.
+#### Skill: File Endings
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| End each file with a single newline and no trailing blank line. | Level 1 | Guide-based: `STYLE_GUIDE.md` 285–287. | Apply a mechanically determined final line-terminator form. |
+| **T1: End every file with exactly one newline and no trailing blank lines** | L1 | G | The location and operation are fixed. |
 
-### Skill: Line Length
+#### Skill: Line Length
 
-- **Applicability conditions:** All Terraform files.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 289–295.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Wrap lines under the 120-character guidance and retain applicable exceptions.
-- **Evidence gaps:** Wrap lines under the 120-character guidance and retain applicable exceptions.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Wrap lines under the 120-character guidance and retain applicable exceptions. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 289–295. | The count and URL exception are fixed. Splittability and loss of readability are materially unsettled for the other exceptions. |
-
-### Skill: Blank Line Usage
+| **T1: Keep lines within 120 characters subject to the stated exceptions** | IE/— | G | URLs are identifiable, but reasonable string splitting and readability-reducing expression splitting have no settled standard. |
 
-- **Applicability conditions:** All Terraform files.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 297–305.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Use blank lines to divide resource blocks, logical sections, and related arguments.
-- **Evidence gaps:** Use blank lines to divide resource blocks, logical sections, and related arguments.
+#### Skill: Blank Lines
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Remove spaces and tabs from blank lines. | Level 1 | Guide-based: `STYLE_GUIDE.md` 297–305. | Find whitespace-only lines and make them empty. |
-| Use blank lines to divide resource blocks, logical sections, and related arguments. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 297–305. | Resource boundaries are identifiable. The logical-section and related-argument criteria can change the acceptable grouping. |
+| **T1: Separate logical file sections** | IE/— | G | The relevant section boundaries are undefined. |
+| **T2: Separate related argument groups** | IE/— | G | The grouping criterion is unknown. |
 
-### Skill: Comment Style
+#### Skill: Comment Style
 
-- **Applicability conditions:** When authoring Terraform comments.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 307–336.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Use a block comment sparingly when a single-line comment is insufficient.
-- **Evidence gaps:** Use a block comment sparingly when a single-line comment is insufficient.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Apply the appropriate comment syntax and put single-line comments above the associated code. | Level 2 | Guide-based: `STYLE_GUIDE.md` 307–336. | Identify the comment form and associated code. Use the stated placement and syntax. |
-| Use a block comment sparingly when a single-line comment is insufficient. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 307–336. | The guide gives forms but does not settle the sufficiency threshold. |
+| **T1: Restrict block comments to sparing use where a single comment is insufficient** | IE/— | G | Neither threshold is defined. The delimiter requirement has a separate placement issue in U1. |
 
-### Skill: Resource Naming
+### 2.2 Naming and file organization
 
-- **Applicability conditions:** When naming resources.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 340–357.
-- **Skill rating:** Level 3
-- **Determining tasks:** Compose descriptive resource names following snake_case and purpose or parent patterns.
-- **Evidence gaps:** None.
+#### Skill: Resource Naming
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Compose descriptive resource names following snake_case and purpose or parent patterns. | Level 3 | Guide-based: `STYLE_GUIDE.md` 340–357. | Choose words from the resource's supplied purpose and relationship, then construct the name. |
-
-### Skill: Variable Naming
+| **T1: Give resources descriptive, purpose-indicating names** | IE/— | G | Examples eliminate some forms, but do not settle descriptive adequacy. |
 
-- **Applicability conditions:** When naming variables.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 359–390.
-- **Skill rating:** Level 3
-- **Determining tasks:** Compose descriptive variable names in snake_case.
-- **Evidence gaps:** None.
+#### Skill: Variable Naming
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Compose descriptive variable names in snake_case. | Level 3 | Guide-based: `STYLE_GUIDE.md` 359–390. | Use the variable's role and the guide's patterns to produce the name. |
+| **T1: Use descriptive variable names** | IE/— | G | No general descriptiveness criterion. |
 
-### Skill: Output Naming
+#### Skill: Output Naming
 
-- **Applicability conditions:** When naming outputs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 391–401.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use snake_case and follow the exposed attribute's prescribed naming pattern.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use snake_case and follow the exposed attribute's prescribed naming pattern. | Level 2 | Guide-based: `STYLE_GUIDE.md` 391–401. | Locate the exposed attribute and apply the naming form. |
-
-### Skill: Module Naming
+| **T1: Name outputs after exposed attributes using the ID, ARN, name, endpoint or collection patterns** | L3 | G | Construct the appropriate stem and form. QR and prose differ on obligation strength, but that does not change the contribution. |
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 403–424.
-- **Skill rating:** Level 3
-- **Determining tasks:** Compose module-directory names using lowercase hyphen-separated words.
-- **Evidence gaps:** None.
+#### Skill: Module Naming
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Compose module-directory names using lowercase hyphen-separated words. | Level 3 | Guide-based: `STYLE_GUIDE.md` 403–424. | Construct a name for the module role using the required form. |
+| **T1: Use lowercase, hyphen-separated module-directory words** | L2 | G | Identify module directory names and apply the specified word form. |
 
-### Skill: Data Source Naming
+#### Skill: Data Source Naming
 
-- **Applicability conditions:** When naming data sources.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 426–448.
-- **Skill rating:** Level 3
-- **Determining tasks:** Add a purpose-based prefix when more than one data source of the same type is present.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Add a purpose-based prefix when more than one data source of the same type is present. | Level 3 | Guide-based: `STYLE_GUIDE.md` 426–448. | Identify recurring source types and compose useful role prefixes within the supplied pattern. |
+| **T1: Prefix same-type data sources with their purpose when multiple exist** | L3 | G | Identify the groups and compose purpose-based prefixes. |
 
-### Skill: Local Value Naming
+#### Skill: Local Value Naming
 
-- **Applicability conditions:** When naming local values.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 450–464.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Choose a descriptive name for each value.
-- **Evidence gaps:** Choose a descriptive name for each local value.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use `snake_case` for local value names. | Level 2 | Guide-based: `STYLE_GUIDE.md` 450–464. | Identify local-value declarations and apply the stated naming form. |
-| Choose a descriptive name for each local value. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 450–464. | The guide provides examples but does not define the required degree of description or delegate that criterion to the author. |
-
-### Skill: Boolean Naming Patterns
+| **T1: Use descriptive local names** | IE/— | G | No descriptive standard is established. |
 
-- **Applicability conditions:** When naming Boolean variables or locals.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 466–474.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use the prescribed prefix for flags, state checks, or presence checks.
-- **Evidence gaps:** None.
+#### Skill: Boolean Naming Patterns
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use the prescribed prefix for flags, state checks, or presence checks. | Level 2 | Guide-based: `STYLE_GUIDE.md` 466–474. | Classify the Boolean contract and select the matching prefix. The descriptive name belongs to its separate naming task. |
+| **T1: Use `enable_`, `is_` or `has_` according to feature, state or presence meaning** | L2 | G: S/Boolean Naming Patterns; Naming Conventions; Variable Naming | Classify each Boolean variable or local and apply the mapped prefix. |
 
-### Skill: Globally Unique Resource Names
+#### Skill: Globally Unique Resource Names
 
-- **Applicability conditions:** When provisioning a resource with a globally unique name.
-- **Grouping basis:** The defining requirement unit and quick reference in `STYLE_GUIDE.md`, lines 56 and 476–507.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct a name using a stable random suffix or organizational prefix.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct a name using a stable random suffix or organizational prefix. | Level 3 | Guide-based: `STYLE_GUIDE.md` 56 and 476–507. | Identify the provider's applicable resource constraint and compose the name and pattern for the intended resource. |
-
-### Skill: Provider Configuration File
+| **T1: Include a random suffix or organization prefix** | IE/— | G: S/Resources Requiring Globally Unique Names; Globally Unique Resource Names; Recommended Patterns; Naming Conventions | The selection rule between the two named strategies is unknown. The supplied `random_id` example does not establish both as mechanically equivalent. |
 
-- **Applicability conditions:** For root configurations.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 508–530.
-- **Skill rating:** Level 3
-- **Determining tasks:** Provide provider settings in providers.tf.
-- **Evidence gaps:** None.
+#### Skill: Recommended Patterns
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Provide provider settings in providers.tf. | Level 3 | Guide-based: `STYLE_GUIDE.md` 508–530. | Place the settings in the named file and construct provider-specific configuration using confirmed project values. |
+| **T1: Generate a stable random suffix and integrate it into the provider's naming attribute** | L3 | G | Adapt the generated value and resource naming expression to the actual provider and resource. |
 
-### Skill: Root Remote Backend Configuration
+#### Skill: File Organization (Quick Reference)
 
-- **Applicability conditions:** For every root module, including projects whose state is managed by an approved orchestration platform.
-- **Grouping basis:** The root backend requirement in `STYLE_GUIDE.md`, lines 127, 532–554, and 1995–2050.
-- **Skill rating:** Level 3
-- **Determining tasks:** Configure a remote backend for root modules or use the guide-permitted managed state approach.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Configure remote state for every root module, using a guide-permitted managed approach when the project uses one. | Level 3 | Guide-based: `STYLE_GUIDE.md` 127, 532–554, and 1995–2050. | Identify the root module and confirmed project/platform requirements, then construct the matching backend configuration or apply the documented managed-state form. |
-
-### Skill: Partial Backend Configuration
+| **T1: Provide `versions.tf` in every Terraform directory** | L2 | G | Identify Terraform directories. |
+| **T2: Place input variables in `variables.tf`** | L2 | G | Locate and classify declarations. |
+| **T3: Place outputs in `outputs.tf`** | L2 | G | Locate and classify outputs. |
 
-- **Applicability conditions:** For authors choosing the form of an explicitly required root backend change.
-- **Grouping basis:** **Backend Configuration** and **Partial Backend Configuration** supply complementary forms for one backend configuration result.
-- **Skill rating:** Level 4
-- **Determining tasks:** Select full inline or partial backend configuration for the team's workflow.
-- **Evidence gaps:** None.
+#### Skill: Provider Configuration File
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select full inline or partial backend configuration for the team's workflow. | Level 4 | Guide-based: `STYLE_GUIDE.md` 532–598. | The guide explicitly assigns the author the decision about which form best fits the team workflow. The choice criterion comes from the author when no project decision settles it. |
-| Supply confirmed backend values through the selected form. | Level 2 | Guide-based: `STYLE_GUIDE.md` 532–598. | Retrieve the project values and apply the prescribed inline or partial configuration, without copying illustrative values. |
+| **T1: Configure the required providers there** | L3 | G | Compose the project-specific provider configuration. |
 
-### Skill: Variable File Naming Conventions
+#### Skill: Backend Configuration
 
-- **Applicability conditions:** When naming variable files.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 604–610.
-- **Skill rating:** Level 2
-- **Determining tasks:** Select the name form for default, environment-specific, or automatically loaded values.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select the name form for default, environment-specific, or automatically loaded values. | Level 2 | Guide-based: `STYLE_GUIDE.md` 604–610. | Classify the file by loading behavior and map it to the naming pattern. |
-
-### Skill: Variable File Content Guidelines
+| **T1: Configure a remote backend in the permitted location** | L3 | G: S/Remote Backend Configuration; Backend Configuration; State Management | Construct the actual backend configuration, subject to the separately stated platform alternatives. |
 
-- **Applicability conditions:** When supplying variable-file values.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 612–635.
-- **Skill rating:** Level 2
-- **Determining tasks:** Keep secret material outside tfvars files and apply the prescribed precedence rules.
-- **Evidence gaps:** None.
+#### Skill: Partial Backend Configuration
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep secret material outside tfvars files and apply the prescribed precedence rules. | Level 2 | Guide-based: `STYLE_GUIDE.md` 612–635. | Classify values and sources, then determine the winning assignment under the applicable local order. |
+| **T1: Separate committed static backend settings from runtime values** | L3 | G: S/Partial Backend Configuration; Backend Configuration | Construct the split configuration for the selected backend. |
 
-### Skill: Variable File Version Control
+#### Skill: Variable File Naming Conventions
 
-- **Applicability conditions:** When deciding which variable files enter version control.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 637–649.
-- **Skill rating:** Level 2
-- **Determining tasks:** Exclude sensitive variable files and use the example extension for replacement templates.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Exclude sensitive variable files and use the example extension for replacement templates. | Level 2 | Guide-based: `STYLE_GUIDE.md` 637–649. | Identify sensitive files and apply the stated commit or template treatment. |
+| **T1: Use the default, environment or auto-loaded naming form as applicable** | L2 | G: S/Variable File Naming Conventions; Naming Conventions | Classify the intended loading behavior and apply the stated form. |
 
-### Skill: Terraform Cloud Variable Precedence
+#### Skill: Content Guidelines
 
-- **Applicability conditions:** For Terraform Cloud or Terraform Enterprise variable configuration.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 667–681.
-- **Skill rating:** Level 2
-- **Determining tasks:** Apply the cloud assignment order and retrieve the actual variable-management approach for documentation.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Apply the cloud assignment order to values from the supported sources. | Level 2 | Guide-based: `STYLE_GUIDE.md` 667–679. | Identify each value's source and apply the specified precedence. |
-| Document which variable-management approach the organization uses in the Scope Exceptions section. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 681. | Retrieve the organization's selected approach and record it in the specified section. |
-
-### Skill: Terraform Directory File Organization
+| **T1: Exclude other values that should not be committed** | IE/— | G | The additional governing commit-eligibility standard is unknown. |
 
-- **Applicability conditions:** For every Terraform directory, whether it belongs to a root configuration or a reusable module.
-- **Grouping basis:** The all-directory file requirements in `STYLE_GUIDE.md`, **File Organization (Quick Reference)**, lines 60–62.
-- **Skill rating:** Level 2
-- **Determining tasks:** Keep `versions.tf` in every Terraform directory and place input variables and outputs in their named files.
-- **Evidence gaps:** None.
+#### Skill: Version Control Guidelines
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep a `versions.tf` file in every Terraform directory. | Level 2 | Guide-based. `STYLE_GUIDE.md`, **File Organization (Quick Reference)**, line 60. | Identify each Terraform directory and place its version requirements in the named file. |
-| Place input variables in `variables.tf` and outputs in `outputs.tf`. | Level 2 | Guide-based. `STYLE_GUIDE.md`, **File Organization (Quick Reference)**, lines 61–62. | Distinguish input variables from outputs and place each in its required file. |
+| **T1: Supply templates in place of sensitive files** | L3 | G: S/Version Control Guidelines; Version Control | Construct a customizable template without the sensitive values. |
 
-### Skill: Module Directory Structure
+#### Skill: Terraform Cloud Variable Precedence
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 59–70, 683–704.
-- **Skill rating:** Level 2
-- **Determining tasks:** Place the module's main configuration, README, and examples in their module-specific locations.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Place the module's main configuration, README, and examples in their module-specific locations. | Level 2 | Guide-based: `STYLE_GUIDE.md` 683–704. | Identify module-specific artifact kinds and apply the supplied directory layout. Authoring each separately required artifact remains its own task. |
-
-### Skill: Module Examples
+| **T1: Document the organization's variable-management approach in the exceptions section** | L3 | G | Describe the actual approach using the stated precedence information. |
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 706–712.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Choose examples covering common uses.
-- **Evidence gaps:** Choose examples covering common uses.
+#### Skill: Module Directory Structure
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Provide a complete runnable module example with its own usage explanation when included. | Level 3 | Guide-based: `STYLE_GUIDE.md` 706–712. | Construct a working configuration with the supplied use case and describe how to run it. |
-| Choose examples covering common uses. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 706–712. | The guide assigns coverage of common uses without establishing the acceptance set for an unspecified audience. |
+| **T1: Include required `variables.tf` and `outputs.tf` files in each module** | L2 | G: S/Module Directory Structure | Identify reusable module directories and supply the two module-specific files. The general `versions.tf` requirement is covered under *File Organization (Quick Reference)*. The documentation file is covered under *Module README Requirements*. |
 
-### Skill: Module Tests
+#### Skill: Module Examples
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The valid/invalid input coverage recommendation in `STYLE_GUIDE.md`, lines 716–719. Module test-file location is recorded under **Test File Location**; the test extension is recorded under **Test File Naming**; critical-output coverage is recorded once under **Done Definition: Critical Output Testing**, which also cites this unit.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct tests for valid and invalid inputs against the module's input contract.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct tests for valid and invalid inputs against the module's input contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 714–719. | Compose input cases and expected results from the module's supplied input contract. |
-
-### Skill: Template Files
+| **T1: Demonstrate common use cases** | IE/— | G | The boundary of common use is unknown. |
 
-- **Applicability conditions:** When authoring Terraform template files.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 722–775.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document template variables at the top of the file.
-- **Evidence gaps:** None.
+#### Skill: Template Files (.tftpl)
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use the template extension and place the file in the prescribed subdirectory. | Level 2 | Guide-based: `STYLE_GUIDE.md` 722–775. | Identify a template file and apply the stated location and extension. |
-| Document template variables at the top of the file. | Level 3 | Guide-based: `STYLE_GUIDE.md` 722–775. | Compose documentation for the values the template accepts. |
+| **T1: Document template variables in comments at the top** | L3 | G: S/Template Files (.tftpl), variable-comment requirement | Compose variable documentation at the specified location. |
 
-### Skill: Variable Documentation Requirements
+### 2.3 Variables, outputs and continuous validation
 
-- **Applicability conditions:** When documenting variables.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 779–797.
-- **Skill rating:** Level 3
-- **Determining tasks:** Provide a description covering purpose, constraints and special considerations.
-- **Evidence gaps:** None.
+#### Skill: Variable Documentation Requirements
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Provide a description covering purpose, constraints and special considerations. | Level 3 | Guide-based: `STYLE_GUIDE.md` 779–797. | Write the description using the supplied input contract. |
+| **T1: Explain special considerations** | IE/— | G: S/Variable Documentation Requirements, special-consideration requirement | The standard for which considerations qualify is unknown. |
 
-### Skill: Variable Type Constraints
+#### Skill: Variable Type Constraints
 
-- **Applicability conditions:** When declaring variables.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 799–833.
-- **Skill rating:** Level 3
-- **Determining tasks:** Declare an explicit Terraform type constraint for the input.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Declare an explicit Terraform type constraint for the input. | Level 3 | Guide-based: `STYLE_GUIDE.md` 799–833. | Construct the applicable type declaration from the known input contract, including object shape where relevant. |
-
-### Skill: Variable Defaults
+| **T1: Declare an explicit type constraint for every variable** | L3 | G | Construct the constraint corresponding to the input's structure. |
 
-- **Applicability conditions:** When declaring variables.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 835–852.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Specify an acceptable default when an optional variable requires one.
-- **Evidence gaps:** Specify an acceptable default when an optional variable requires one.
+#### Skill: Variable Defaults
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Include defaults for optional variables and omit them for required variables. | Level 2 | Guide-based: `STYLE_GUIDE.md` 835–852. | Classify requiredness using the input contract. Apply the fixed presence rule. |
-| Specify an acceptable default when an optional variable requires one. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 835–852. | The guide does not settle the default's actual value where the input contract omits it. |
+| **T1: Give optional variables a default and required variables none** | IE/— | G: S/No Secret Defaults; Variable Defaults | Identify optional and required variables and apply the corresponding rule. For optional sensitive variables, the required default conflicts with the prohibition in *No Secret Defaults*; U4 records this shared accepted-result conflict. |
 
-### Skill: Variable Validation
+#### Skill: Variable Validation
 
-- **Applicability conditions:** When a variable's values are constrained.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 854–888.
-- **Skill rating:** Level 3
-- **Determining tasks:** Write the variable validation predicate for the input contract.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Write the variable validation predicate for the input contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 854–888. | Construct a Boolean condition for the supplied set, range, or format. The separate error-message task uses the documentation standard. |
+| **T1: Express constrained input domains with validation blocks** | L3 | G: S/Variable Validation, validation-block recommendation | Construct conditions for the actual constraints. |
 
-### Skill: Sensitive Variable Marking
+#### Skill: Output Documentation Requirements
 
-- **Applicability conditions:** When declaring variables.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 890–906, 3457–3465.
-- **Skill rating:** Level 2
-- **Determining tasks:** Mark inputs containing sensitive data.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Mark inputs containing sensitive data. | Level 2 | Guide-based: `STYLE_GUIDE.md` 890–906, 3457–3465. | Recognize sensitive inputs and apply the required marker. |
-
-### Skill: Output Documentation Requirements
+| **T1: Supply an output description explaining the exposed value** | L3 | G: S/Output Documentation Requirements, output-description requirement | Identify the output and compose its description. |
 
-- **Applicability conditions:** When documenting outputs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 908–922.
-- **Skill rating:** Level 3
-- **Determining tasks:** Provide a description for each output.
-- **Evidence gaps:** None.
+#### Skill: Sensitive Output Marking
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Provide a description for each output. | Level 3 | Guide-based: `STYLE_GUIDE.md` 908–922. | Compose text that identifies the value and its purpose from the supplied output contract. |
+| **T1: Mark sensitive outputs `sensitive = true`** | L2 | G: S/Sensitive Marking Requirements; Variable and Output Design; Sensitive Output Marking, sensitive-output marking rules | Identify sensitive outputs and apply the fixed marking. |
 
-### Skill: Sensitive Output Marking
+#### Skill: Nullable Variables
 
-- **Applicability conditions:** When declaring outputs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 924–940, 3457–3473.
-- **Skill rating:** Level 2
-- **Determining tasks:** Mark outputs containing sensitive data.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Mark outputs containing sensitive data. | Level 2 | Guide-based: `STYLE_GUIDE.md` 924–940, 3457–3473. | Recognize exposed sensitive values and apply the required marker. |
-
-### Skill: Nullable Variables
+| **T1: Explicitly set null acceptance according to the input's null semantics** | L2 | G: S/Variable and Output Design; Nullable Variables; Quick Reference Checklist | For each covered variable on Terraform 1.1+, determine whether null is meaningful or must be rejected and set the corresponding Boolean, whether or not the attribute was already present. |
 
-- **Applicability conditions:** When declaring null handling for inputs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 942–983.
-- **Skill rating:** Level 2
-- **Determining tasks:** Declare nullable according to the input contract.
-- **Evidence gaps:** None.
+#### Skill: Defensive Attribute Access with try()
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Declare nullable according to the input contract. | Level 2 | Guide-based: `STYLE_GUIDE.md` 942–983. | Determine whether null is meaningful or rejected, then select the supplied setting. |
+| **T1: Use `try()` to obtain potentially absent attributes with a fallback** | L3 | G | Construct the access expression and fallback. |
 
-### Skill: Defensive Attribute Access with try()
+#### Skill: Common Anti-Patterns to Avoid — defensive access
 
-- **Applicability conditions:** When an attribute may be absent.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1037–1082.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct defensive access and its fallback without masking the separate validation purpose.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct defensive access and its fallback without masking the separate validation purpose. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1037–1082. | Use the expected value or fallback contract to construct the expression and distinguish value retrieval from `can()`-based validation. |
-
-### Skill: Documenting Expected `try()` Failures
+| **T1: Document expected failures** | IE/— | G | The scope of failures that must be documented and the necessary explanatory content are unknown. |
 
-- **Applicability conditions:** When authoring an expression that uses `try()`.
-- **Grouping basis:** The `try()` guidance in **Common Anti-Patterns to Avoid**, `STYLE_GUIDE.md`, line 4319.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document expected failure cases and consider explicit null checks.
-- **Evidence gaps:** None.
+#### Skill: When to Use check Blocks
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Document expected failure cases for `try()` and consider explicit null checks. | Level 3 | Guide-based: `STYLE_GUIDE.md`, **Common Anti-Patterns to Avoid**, line 4319. | Identify the expression's expected failures and compose the supporting documentation; consider whether explicit null checks better express the intended behavior. |
+| **T1: Use deterministic assertions based on configuration, state and resource attributes** | L3 | G: S/When to Use check Blocks, deterministic-assertion requirement; Best Practices, deterministic assertion bullet | Construct assertions using the permitted values and fixed expected behavior. The narrower Best Practices restatement adds no distinct result. |
+| **T2: Do not introduce network calls in check assertions** | L2 | G: S/When to Use check Blocks, network-call prohibition; Best Practices, matching prohibition | Recognize remote or live-service calls and exclude them. The repeated prohibition is one task. |
 
-### Skill: Resource Expression Complexity
+#### Skill: When to Use check Blocks — runtime validation
 
-- **Applicability conditions:** When assessing whether a resource-block expression is overly complex.
-- **Grouping basis:** The resource-expression anti-pattern in `STYLE_GUIDE.md`, line 4320.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Decide whether an expression is overly complex and should move to a descriptive local.
-- **Evidence gaps:** Decide whether a resource expression is overly complex enough to extract into a descriptive local.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Decide whether a resource expression is overly complex enough to extract into a descriptive local. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, line 4320. | The guide recommends extraction but does not define how to identify an overly complex expression. |
-
-### Skill: Check Block Best Practices
+| **T1: Use dedicated monitoring or observability tooling for that validation** | L3 | G | Implement the validation outside the Terraform check mechanism. The guide does not prescribe a product. |
 
-- **Applicability conditions:** When creating Terraform check blocks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1118–1125.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Reserve checks for critical invariants and keep their expressions small and inexpensive.
-- **Evidence gaps:** Reserve checks for critical invariants and keep their expressions small and inexpensive.
+#### Skill: Best Practices — check blocks
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep assertion expressions deterministic, within permitted inputs, independent of live external service reachability, and free of additional network calls. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1096, 1118–1125. | Construct a Boolean assertion from values already available to the plan; do not introduce a remote data source or other network call, even if its result is ignored. |
-| Keep the number of check blocks within the stated module limit. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1118–1125. | Count check blocks and apply the fixed threshold. |
-| Reserve checks for critical invariants and keep their expressions small and inexpensive. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1118–1125. | The numeric block threshold is fixed. Criticality, large collections, and materially increased latency can change the acceptance of a task. |
+| **T1: Reserve checks for critical invariants outside routine lifecycle validation** | IE/— | G | No criticality boundary is established. |
 
-### Skill: Meta-Argument Ordering
+#### Skill: Best Practices — assertions
 
-- **Applicability conditions:** When authoring resource blocks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1129–1168.
-- **Skill rating:** Level 2
-- **Determining tasks:** Put resource meta-arguments before ordinary arguments and nested blocks.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Put resource meta-arguments before ordinary arguments and nested blocks. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1129–1168. | Recognize each argument category and apply the stated ordering. |
+| **T1: Express assertions with a small number of Boolean expressions** | IE/— | G | No maximum for small is given. |
+| **T2: Avoid large iterations and deeply nested conditionals that materially increase latency** | IE/— | G | Collection size, nesting and latency criteria are unknown. |
+| **T3: Make that statement clear** | IE/— | G | No clarity standard is supplied. |
 
-### Skill: Argument Ordering
+### 2.4 Resource configuration
 
-- **Applicability conditions:** When authoring resource blocks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1170–1176.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Group related ordinary arguments together.
-- **Evidence gaps:** Group related ordinary arguments together.
+#### Skill: Meta-Argument Ordering
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Put required arguments before optional arguments and place tags in the stated position. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1170–1176. | Look up requiredness in the provider's argument definitions and apply the prescribed relative order. |
-| Group related ordinary arguments together. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1170–1176. | The rule does not establish which ordinary arguments count as related where the relationship could change acceptance. |
+| **T1: Put meta-arguments first** | IE/— | G: S/Meta-Argument Ordering; Argument Ordering | The list includes `lifecycle` first while the example expressly puts it at the end. No precedence or reconciliation instruction. |
 
-### Skill: Nested Block Placement
+#### Skill: Argument Ordering
 
-- **Applicability conditions:** When authoring resource blocks with nested blocks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1178–1206.
-- **Skill rating:** Level 2
-- **Determining tasks:** Place nested blocks after simple arguments.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Place nested blocks after simple arguments. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1178–1206. | Recognize nested blocks and apply the required placement. |
-
-### Skill: Required Tags
+| **T1: Group related arguments** | IE/— | G | The relation defining groups is unknown. |
+| **T2: Place `tags` last before nested blocks** | IE/— | G: S/Meta-Argument Ordering; Argument Ordering | Both examples put `tags` after a nested block. No governing exception is specified. |
 
-- **Applicability conditions:** When authoring taggable resources.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1208–1218.
-- **Skill rating:** Level 2
-- **Determining tasks:** Supply the five required tags.
-- **Evidence gaps:** None.
+#### Skill: Nested Block Placement
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Supply the five required tags. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1208–1218. | Identify taggable resources and retrieve the resource name, environment, project, management mechanism and owner. |
+| **T1: Place nested blocks after all simple arguments** | IE/— | G: S/Meta-Argument Ordering; Argument Ordering | The supplied conforming forms contradict the stated ordering for `tags`. |
 
-### Skill: Default Tags Configuration
+#### Skill: Required Tags
 
-- **Applicability conditions:** For root configurations using a provider that supports provider-level `default_tags`.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1220–1241.
-- **Skill rating:** Level 3
-- **Determining tasks:** Configure provider-level default tags.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Configure provider-level default tags for a supported provider in a root configuration. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1220–1241. | Construct the defaults from shared project values using the applicable provider form. |
-
-### Skill: GCP Default Label Keys
+| **T1: Supply a human-readable `Name`** | IE/— | G | The readability criterion is unspecified. |
 
-- **Applicability conditions:** When configuring provider-level `default_labels` for GCP.
-- **Grouping basis:** The GCP provider-label rules in `STYLE_GUIDE.md`, lines 1241–1245 and 1265.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use lowercase GCP provider-level `default_labels` keys containing only lowercase letters, numbers, underscores, and dashes.
-- **Evidence gaps:** None.
+#### Skill: Default Tags Configuration
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use lowercase GCP provider-level `default_labels` keys containing only lowercase letters, numbers, underscores, and dashes. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1241, 1245, and 1265. | Identify the GCP provider labels and apply the stated lowercase character set. |
+| **T1: Configure provider-level default tagging where supported** | L3 | G: S/Default Tags Configuration, provider-level recommendation | Construct the applicable defaults, observing Azure's limitation and the GCP provider-version condition. |
 
-### Skill: Azure Common Tags
+#### Skill: Local Tags Pattern
 
-- **Applicability conditions:** When configuring common tags for Azure resources.
-- **Grouping basis:** The Azure-specific requirement in `STYLE_GUIDE.md`, lines 1241–1245.
-- **Skill rating:** Level 2
-- **Determining tasks:** Define common Azure tags in a `locals` block.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Define common Azure tags in a `locals` block because the provider does not support provider-level defaults. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1241–1245. | Identify the shared tag values and place them in the required block. |
-
-### Skill: Local Tags Pattern
+| **T1: Construct computed or merged tags through locals** | L3 | G | Form the common and resource-specific expressions. |
 
-- **Applicability conditions:** When computing or merging shared and resource-specific tags.
-- **Grouping basis:** The computed and merged tag requirement in `STYLE_GUIDE.md`, lines 1243–1265.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct local values that calculate or merge tags.
-- **Evidence gaps:** None.
+#### Skill: Local Tags Pattern — Azure
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct local values that calculate or merge shared and resource-specific tags. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1243–1265. | Use provider rules and supplied shared and resource-specific values to construct the required local values. |
+| **T1: Define common tags through locals** | L3 | G: S/Default Tags Configuration; Local Tags Pattern | Construct local common tags because the guide states that provider defaults are unavailable. |
 
-### Skill: GCP Local Label Key Enforcement
+#### Skill: Local Tags Pattern — GCP
 
-- **Applicability conditions:** For GCP projects that use locals to enforce consistent lowercase label keys; the guide permits provider-level `default_labels` and recommends locals for this enforcement.
-- **Grouping basis:** The GCP local-label recommendation in `STYLE_GUIDE.md`, lines 1241–1245 and 1265.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct a local GCP label mapping that enforces lowercase keys and the permitted character set.
-- **Evidence gaps:** None.
+**Note:** U5 records the unresolved application of the Required Tags fields to GCP labels. The skill outcome is Insufficient evidence because the supported readings change the accepted label result.
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct local GCP labels with lowercase keys containing only lowercase letters, numbers, underscores, and dashes. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1241–1245 and 1265. | Construct local label values that meet the stated character and casing rules. |
+| **T1: Implement the recommended local label pattern** | L3 | G | Construct local labels under the stated enforcement condition. |
 
-### Skill: Resource Preconditions
+#### Skill: Local Tags Pattern — GCP label syntax
 
-- **Applicability conditions:** When guarding resource creation.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1271–1293.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct a precondition for the supplied prerequisite.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct a precondition for the supplied prerequisite. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1271–1293. | Write the predicate for the resource or input assumption that must hold before creation. |
-
-### Skill: Resource Postconditions
+| **T1: Use only lowercase letters, digits, underscores and dashes as label-key characters** | L2 | G | Classify label keys and apply the fixed character restriction. |
 
-- **Applicability conditions:** When checking resource results.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1295–1317.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct a postcondition for the supplied expected state.
-- **Evidence gaps:** None.
+#### Skill: Resource Preconditions
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct a postcondition for the supplied expected state. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1295–1317. | Write the predicate for the validated attribute or outcome after the operation. |
+| **T1: Validate creation or modification assumptions with lifecycle preconditions** | L3 | G | Construct conditions expressing actual prerequisite relationships. |
 
-### Skill: Lifecycle Block Options
+#### Skill: Resource Postconditions
 
-- **Applicability conditions:** When choosing resource lifecycle behavior.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1319–1338.
-- **Skill rating:** Level 2
-- **Determining tasks:** Select the lifecycle option required by the established resource outcome.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select the lifecycle option required by the established resource outcome. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1319–1338. | Map continuity, protection, external ownership, or dependent replacement to its stated option. |
+| **T1: Validate computed resource state after creation or modification** | L3 | G | Construct conditions expressing the required outcomes. |
 
-### Skill: Resource Timeouts
+#### Skill: When to Use Each Option
 
-- **Applicability conditions:** When considering a custom resource timeout.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1382–1412.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Choose an acceptable timeout value when a custom timeout is eligible.
-- **Evidence gaps:** Choose the acceptable timeout value when the eligibility condition is met.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Set a custom timeout only when operations consistently exceed defaults or a specific SLA requires a longer wait. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1382–1412. | Determine whether operations consistently overrun defaults or a specific SLA requires a longer wait; one overrun alone does not meet the stated condition. |
-| Choose the acceptable timeout value when the eligibility condition is met. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1382–1412. | A specific SLA may supply a required value; otherwise, the guide does not define which longer duration is acceptable. |
-
-### Skill: Explicit Resource Dependencies
+| **T1: Use `prevent_destroy` for critical resources** | IE/— | G | Examples identify some cases, but the criticality standard for other resources is unknown. |
 
-- **Applicability conditions:** When expressing a resource dependency.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1414–1455.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use explicit dependency only for a relevant dependency Terraform cannot infer.
-- **Evidence gaps:** None.
+#### Skill: Common Use Cases — resource timeouts
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use explicit dependency only for a relevant dependency Terraform cannot infer. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1414–1455. | Identify the relationship absent from configuration references and select the responsible target. |
+| **T1: Restrict custom timeouts to consistently exceeded defaults or longer SLA requirements** | IE/— | G: S/Resource Timeouts; Common Use Cases | SLA-based cases are determinate, but the frequency threshold for consistently exceeding defaults is unknown. |
 
-### Skill: Module-Level depends_on
+#### Skill: When depends_on is Appropriate
 
-- **Applicability conditions:** When a module dependency is under consideration.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1457–1503.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use module-level `depends_on` sparingly for unavoidable ordering, and remove temporary debugging dependencies after identifying the cause.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use module-level `depends_on` sparingly when side effects or ordering cannot be represented with passed data; remove a temporary debugging dependency after identifying the cause. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1457–1503. | Classify the dependency, select the narrowest supported dependency form, and remove a temporary debugging dependency after finding its cause. |
-
-### Skill: For Each versus Count
+| **T1: Avoid explicit resource dependencies when inference suffices, limiting them to the stated hidden, module or timing cases** | L2 | G: S/When depends_on is Appropriate; Explicit Dependencies | Trace relevant references and apply the given exception categories. |
 
-- **Applicability conditions:** When creating zero, one, or many instances of a resource.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1505–1552.
-- **Skill rating:** Level 2
-- **Determining tasks:** Choose the collection or toggle construct from the guide's stated comparisons.
-- **Evidence gaps:** None.
+#### Skill: Module-Level depends_on
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Choose the collection or toggle construct from the guide's stated comparisons. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1505–1552. | Identify keys, collection order, insertion and deletion patterns, and the accepted addressing contract. |
+| **T1: Use module-level dependencies sparingly** | IE/— | G | No independent frequency standard. |
 
-### Skill: Conditional Resource Creation
+#### Skill: for_each vs count
 
-- **Applicability conditions:** When implementing an on/off resource creation contract.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1554–1588.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use the supplied Boolean count pattern and safe conditional resource reference.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use the supplied Boolean count pattern and safe conditional resource reference. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1554–1588. | Recognize the Boolean toggle and apply the stated template and treatment when the resource is absent. |
-
-### Skill: Dynamic Blocks
+| **T1: Use `for_each` or `count` according to the collection and toggle distinctions** | IE/— | G: S/Conditional Resource Creation; When count is Appropriate; for_each vs count; Comparison Table; final selection recommendation | The branches define one selection result. Cases can meet both columns, with no complete precedence for conflicting properties. |
 
-- **Applicability conditions:** When deciding how to author repeated nested blocks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1590–1656.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Use dynamic blocks only when their stated benefits justify the additional complexity.
-- **Evidence gaps:** Use dynamic blocks only when their stated benefits justify the additional complexity.
+#### Skill: Conditional Resource Creation
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use dynamic blocks only when their stated benefits justify the additional complexity. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1590–1656. | The guide identifies variable counts and repetitive structure. The maintenance or readability threshold remains material when these measures conflict. |
+| **T1: Handle absence of the resource** | L3 | G | Construct a safe expression for the absent case. |
 
-### Skill: The terraform_data Resource
+#### Skill: Dynamic Blocks
 
-- **Applicability conditions:** When storing Terraform-native values or using lifecycle trigger behavior.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1658–1733.
-- **Skill rating:** Level 3
-- **Determining tasks:** Use terraform_data to implement the supplied trigger or value contract.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use terraform_data to implement the supplied trigger or value contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1658–1733. | Construct the data input, related references, and lifecycle behavior. Where migrating, preserve the existing contract with the replacement. |
-
-### Skill: Single Responsibility
+| **T1: Choose dynamic or explicit nested blocks using the variable/repetitive and fixed/small cases** | IE/— | G: S/When to Avoid Dynamic Blocks; When to Use Dynamic Blocks; Dynamic Blocks | Small, sparing use and maintenance burden are not established thresholds. The branches concern the same representation choice. |
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1737–1747.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Give the module one logical component and compose complex infrastructure from separate modules.
-- **Evidence gaps:** Give the module one logical component and compose complex infrastructure from separate modules.
+#### Skill: The terraform_data Resource
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Give the module one logical component and compose complex infrastructure from separate modules. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1737–1747. | The source gives examples without settling the general logical-component boundary or delegating acceptance criteria. |
+| **T1: Prefer `terraform_data` over `null_resource` for the described trigger, passing or provisioner roles** | L2 | G: S/The terraform_data Resource; When to Use terraform_data, stated preference | Classify purpose and version availability. |
 
-### Skill: Module Version Constraints
+#### Skill: Common Anti-Patterns to Avoid — resource expressions
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1749–1766.
-- **Skill rating:** Level 2
-- **Determining tasks:** Specify the required Terraform and provider versions in the module.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Specify the required Terraform and provider versions in the module. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1749–1766. | Retrieve minimum versions from the supplied feature and provider requirements and apply the versions.tf form. |
+| **T1: Extract overly complex resource expressions into descriptively named locals** | IE/— | G | Neither the extraction threshold nor naming adequacy is settled. |
 
-### Skill: Module Interface Design
+### 2.5 Reusable modules and versioning
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1768–1780.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document output types and formats from the module contract.
-- **Evidence gaps:** None.
+#### Skill: Single Responsibility
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Preserve naming consistency across module inputs and outputs. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1772 and 1779. | Identify the corresponding input and output names across modules and apply the established naming patterns. |
-| Document each output's type and format. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 1780. | Compose type and format documentation from each output's module contract. |
+| **T1: Limit a module to one well-defined logical component** | IE/— | G | The guide illustrates boundaries without defining the general component or overbreadth test. |
+| **T2: Compose complex infrastructure from multiple modules** | IE/— | G | The threshold for complex infrastructure is unknown. |
 
-### Skill: Minimal Required Inputs
+#### Skill: Module Version Constraints
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1782–1799.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Keep mandatory inputs essential and provide suitable defaults where possible.
-- **Evidence gaps:** Keep mandatory inputs essential and provide suitable defaults where possible.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep mandatory inputs essential and provide suitable defaults where possible. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1782–1799. | An explicit calling contract can determine essential inputs and defaults. The guide does not settle them independently. |
-
-### Skill: Complex Input Types
+| **T1: Specify the required Terraform version constraint** | L3 | G | Construct the constraint for the module's actual feature requirements. Provider constraints are assessed under their more complete provider unit. |
 
-- **Applicability conditions:** For reusable modules with complex inputs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1801–1823.
-- **Skill rating:** Level 3
-- **Determining tasks:** Use a documented object type for a complex module input.
-- **Evidence gaps:** None.
+#### Skill: Module Interface Design
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use a documented object type for a complex module input. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1801–1823. | Construct the object type and field documentation from the supplied interface contract. |
+| **T1: Use consistent variable names across modules** | IE/— | G | The example illustrates one repeated concept but supplies no complete correspondence standard across interfaces. |
+| **T2: Use consistent output naming patterns across modules** | IE/— | G | The cross-module consistency standard is unknown. |
 
-### Skill: Module Output Design
+#### Skill: Minimal Required Inputs
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1825–1846.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Expose only values needed by consumers without exposing an entire resource unnecessarily.
-- **Evidence gaps:** Expose only values needed by consumers without exposing an entire resource unnecessarily.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Expose only values needed by consumers without exposing an entire resource unnecessarily. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1825–1846. | The guide states the result form but cannot establish which values are necessary without supplied consumer requirements. |
-
-### Skill: Module Versioning
+| **T1: Minimize required variables to essential inputs** | IE/— | G | The essential-input test is unknown. |
+| **T2: Supply sensible defaults where possible** | IE/— | G | No general acceptability standard for a sensible default. |
 
-- **Applicability conditions:** When publishing modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1848–1872.
-- **Skill rating:** Level 2
-- **Determining tasks:** Apply the required semantic version increment.
-- **Evidence gaps:** None.
+#### Skill: Complex Input Types
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Apply the required semantic version increment. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1848–1872. | Classify a broken contract, compatible feature, or fix and apply the specified component. |
+| **T1: Use object types for complex inputs** | IE/— | G: S/Module Interface Design; Complex Input Types | The boundary identifying complex inputs is unknown. |
+| **T2: Clearly document object structure** | IE/— | G | The illustration supplies content support, but the clarity standard is unknown. |
 
-### Skill: Module Pins in Root Configurations
+#### Skill: Module Output Design
 
-- **Applicability conditions:** When consuming a published module in root configuration.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1856–1872.
-- **Skill rating:** Level 2
-- **Determining tasks:** Pin the module to the required version constraint.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Pin the module to the required version constraint. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1856–1872. | Identify registry modules and retrieve the revision or compatibility range the project requires. |
+| **T1: Expose only values needed by calling modules** | L3 | G: S/Module Interface Design; Module Output Design | Establish actual consumer requirements and construct the exposed subset. |
 
-### Skill: Refactoring with Moved Blocks
+#### Skill: Module Versioning
 
-- **Applicability conditions:** When moving a resource address.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1878–1906.
-- **Skill rating:** Level 2
-- **Determining tasks:** Create a moved declaration, review plans around the change, and retain it through migration.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Create a moved declaration, review plans around the change, and retain it through migration. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1878–1906. | Retrieve the old and new addresses, use the supplied block, and follow the plan and retention workflow against known intent. |
-
-### Skill: Importing Resources with Import Blocks
+| **T1: Apply semantic version increments by breaking change, compatible feature or fix/documentation category** | L2 | G | Classify changes and apply their assigned version treatment. |
 
-- **Applicability conditions:** When importing existing infrastructure.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1908–1936.
-- **Skill rating:** Level 3
-- **Determining tasks:** Provide import declarations and matching configuration with no unintended plan changes.
-- **Evidence gaps:** None.
+#### Skill: Module Versioning — root consumers
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Provide import declarations and matching configuration with no unintended plan changes. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1908–1936. | Retrieve provider identifiers, construct configuration matching existing infrastructure, and verify it using the assigned workflow. |
+| **T1: Pin nonlocal module versions** | L3 | G | Construct the applicable version argument. The example does not mandate its particular version. |
 
-### Skill: Removing Resources from State with Removed Blocks
+### 2.6 Refactoring
 
-- **Applicability conditions:** When intentionally removing resources from state.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1938–1969.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Record why Terraform management is ending.
-- **Evidence gaps:** Record why Terraform management is ending.
+#### Skill: Refactoring with Moved Blocks
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select the removed block treatment and persistence behavior from the supplied removal contract. | Level 2 | Guide-based: `STYLE_GUIDE.md` 1938–1969. | Identify the address, apply the prescribed value when infrastructure must persist, and follow the apply-related removal rule. |
-| Record why Terraform management is ending. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1967–1969. | The guide requires a reason in a comment or commit message but gives no acceptance criteria for that reason. |
+| **T1: Run and interpret plans before and after the change for unexpected changes** | IE/— | G: S/Refactoring with Moved Blocks, plan checks; Refactoring, plan review | Command and timing are fixed. The criterion defining unexpected changes beyond stated plan checks is unknown. |
 
-### Skill: State Manipulation Commands
+#### Skill: Importing Resources with Import Blocks
 
-- **Applicability conditions:** When a Terraform author uses exceptional direct state commands.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1971–1987. The required backup is covered by the cross-referenced [Manual State Backup](#skill-manual-state-backup) skill.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Document a clear rationale and verify that state is consistent after the operation.
-- **Evidence gaps:** Document the direct state command in a commit message with a clear rationale. Verify that state is consistent after the command.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Document the direct state command in a commit message with a clear rationale. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 1971–1987. | The guide requires a clear rationale but does not define what makes it clear. |
-| Obtain review from a second team member when possible. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 1984. | Identify an available team member and obtain the review when one is available. |
-| Verify that state is consistent after the command. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, line 1985. | The guide does not define the checks or acceptable results that establish consistency. |
-
-### Skill: Avoiding Manual State File Edits
+| **T1: Plan before importing and verify absence of unintended changes** | IE/— | G | The intention standard is unknown beyond the separately stated plan checks. |
 
-- **Applicability conditions:** When authoring a change that affects Terraform state.
-- **Grouping basis:** The prohibition in `STYLE_GUIDE.md`, **State Management (Quick Reference)**, line 137.
-- **Skill rating:** Level 2
-- **Determining tasks:** Do not manually edit Terraform state files.
-- **Evidence gaps:** None.
+#### Skill: Removing Resources from State with Removed Blocks
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Do not manually edit Terraform state files. | Level 2 | Guide-based. `STYLE_GUIDE.md`, **State Management (Quick Reference)**, line 137. | Recognize state-file changes and use the guide-permitted Terraform workflow instead of editing state data directly. |
+| **T1: Document the reason in a comment or commit message** | IE/— | G | No acceptance criterion for that reason or selection rule for its record location is established. |
 
-### Skill: Terraform Cloud, Enterprise, and Alternative Backends
+#### Skill: State Manipulation Commands
 
-- **Applicability conditions:** When an adopting project uses an orchestration-managed backend.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2019–2050.
-- **Skill rating:** Level 2
-- **Determining tasks:** Document the backend approach and apply the guide's platform-managed exceptions.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Document the backend approach and apply the guide's platform-managed exceptions. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2019–2050. | Identify the managed platform and lookup which responsibilities it supplies. Record the chosen backend approach and retain applicable exclusion requirements. |
+| **T1: Avoid manual state commands in favor of applicable declarative blocks** | L2 | G: S/State Manipulation Commands, declarative-alternative recommendation; Refactoring, applicable block alternatives | Recognize the corresponding declarative operation. |
 
-### Skill: Terraform Cloud Workspace Configuration
+#### Skill: State Manipulation Commands — exceptional use
 
-- **Applicability conditions:** For Terraform Cloud or Enterprise workspaces.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2052–2099.
-- **Skill rating:** Level 2
-- **Determining tasks:** Select and configure the workspace form from supplied workflow requirements.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select and configure the workspace form from supplied workflow requirements. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2052–2099. | Determine whether one named workspace or the stated tag selection matches the workflow and populate the matching shape. |
+| **T1: Document the command with clear rationale in the commit message** | IE/— | G | The adequacy and clarity of the rationale are unknown. |
+| **T2: Obtain second-member review when possible** | IE/— | G | The feasibility boundary and fallback are unknown. |
+| **T3: Verify state consistency afterward** | IE/— | G | No consistency test for the resulting state is specified. |
 
-### Skill: Bootstrap Workflow
+### 2.7 Backend, state protection and environment separation
 
-- **Applicability conditions:** When bootstrapping a new root project's state infrastructure and migrating its local state to a remote backend.
-- **Grouping basis:** The workflow and migration-record requirements in `STYLE_GUIDE.md`, lines 2105–2200.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct and apply the dedicated bootstrap configuration.
-- **Evidence gaps:** None.
+#### Skill: Remote Backend Configuration
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct and apply state-storage infrastructure with the backend absent while Terraform uses local state. | Level 3 | Guide-based: `STYLE_GUIDE.md` 2107–2182. | Adapt the configuration to the selected backend and provider, then apply it through the documented local-state sequence. |
-| Before migration, record the local state file, workspace, lineage and serial, plus the intended remote backend and workspace in a protected migration record. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2186. | Retrieve each source and destination value and enter it in the specified record. |
-| Migrate one workspace to the verified empty destination, compare the resulting state with the private backup, and resume writers only after all checks pass. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2186–2200. | Follow the prescribed migration sequence for the established source and destination, verify state contents and metadata, review a private plan, and preserve the last verified backup. |
-| Record the verified destination values alongside the source values in the protected migration record. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2198. | Retrieve the verified destination metadata and record it with the previously captured source values. |
-
-### Skill: Bootstrap Best Practices
+| **T1: Restrict state access through appropriate controls** | IE/— | G: S/Remote Backend Configuration; Backend Configuration; State Security, access-control requirement | Only authorized users or roles may have access. The authorization source and additional appropriateness standard are unknown. |
 
-- **Applicability conditions:** When bootstrapping state infrastructure.
-- **Grouping basis:** The complete bootstrap best-practice set in `STYLE_GUIDE.md`, lines 2210–2215.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document the bootstrap process in the repository README or contributing guide.
-- **Evidence gaps:** None.
+#### Skill: Terraform Cloud, Enterprise, and Alternative Backends
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Protect state-storage resources from accidental deletion with `prevent_destroy`. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2213. | Apply the named lifecycle protection to the state-storage resources. |
-| Keep state infrastructure in a dedicated directory separate from application infrastructure. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2212. | Identify the state resources and place their configuration outside application infrastructure. |
-| Document the bootstrap process in the repository README or contributing guide. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 2215. | Compose instructions for the repository's bootstrap sequence in the selected documentation location. |
+| **T1: Document the selected backend approach in the exceptions section** | L3 | G | Describe the actual platform-managed arrangement. The omission and `cloud` alternatives do not independently require either form. |
 
-### Skill: State Encryption
+#### Skill: Terraform Cloud Workspace Configuration
 
-- **Applicability conditions:** When configuring a root state backend.
-- **Grouping basis:** **State Encryption** specifies the backend encryption result repeated in **State Security**.
-- **Skill rating:** Level 2
-- **Determining tasks:** Make state encryption effective for the selected backend.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Make state encryption effective for the selected backend. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2217–2235, 3475–3530. | Determine what the backend supplies and apply its prescribed encryption treatment where needed. |
-
-### Skill: State Locking
+| **T1: Construct application and environment tag combinations for precise multi-workspace targeting** | L3 | G | Construct the selector for the intended target set. |
 
-- **Applicability conditions:** When configuring a root state backend.
-- **Grouping basis:** **State Locking** specifies the enabled-locking result repeated in **State Security**.
-- **Skill rating:** Level 2
-- **Determining tasks:** Enable the selected backend's supported locking mechanism.
-- **Evidence gaps:** None.
+#### Skill: Bootstrap Best Practices
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Enable the selected backend's supported locking mechanism. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2237–2256, 3475–3485. | Identify the applicable backend and its available lock mechanism and apply the stated requirement. |
+| **T1: Document bootstrap instructions in the repository's README or contribution guide** | L3 | G: S/Bootstrap Best Practices, README or contribution-guide recommendation | Compose instructions for the actual process. No particular document layout is required. |
 
-### Skill: No Local State in Production
+#### Skill: State Encryption
 
-- **Applicability conditions:** For production configurations.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2258–2265, 3479–3485.
-- **Skill rating:** Level 2
-- **Determining tasks:** Keep Terraform production state in the prescribed nonlocal form.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep Terraform production state in the prescribed nonlocal form. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2258–2265, 3479–3485. | Classify the environment and backend relationship and apply the stated prohibition on local state. |
-
-### Skill: State File Exclusion
+| **T1: Enable encryption at rest** | L2 | G: S/State Encryption; State Security; AWS Example, encryption-at-rest requirements | Identify whether the backend already supplies encryption, otherwise configure the stated mechanism. |
 
-- **Applicability conditions:** When writing and committing Terraform changes.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2267–2292.
-- **Skill rating:** Level 2
-- **Determining tasks:** Keep state, crash logs, overrides, and related excluded artifacts out of version control.
-- **Evidence gaps:** None.
+#### Skill: State Encryption — customer-managed keys
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep state, crash logs, overrides, and related excluded artifacts out of version control. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2267–2292. | Identify the artifact kinds and apply the provided ignore and exclusion patterns. |
+| **T1: Configure customer-managed keys for the recommended additional protection** | L3 | G | Construct the provider-specific key arrangement. |
 
-### Skill: State File Organization
+#### Skill: State Locking
 
-- **Applicability conditions:** When defining remote state keys or prefixes.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2294–2314.
-- **Skill rating:** Level 2
-- **Determining tasks:** Organize state by environment and component in the remote backend.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Organize state by environment and component in the remote backend. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2294–2314. | Retrieve the environment and component and map them to the prescribed path structure. |
-
-### Skill: State Storage Versioning
+| **T1: Select a locking-capable backend and enable locking** | L2 | G: S/State Locking; AWS Example | Identify support and configure the required locking mechanism where the guide does not establish automatic operation. |
 
-- **Applicability conditions:** When configuring production state storage or bootstrapping a state-storage bucket.
-- **Grouping basis:** **Bootstrap Best Practices**, `STYLE_GUIDE.md`, line 2214, and **State Versioning Requirements**, lines 2322–2326.
-- **Skill rating:** Level 2
-- **Determining tasks:** Enable versioning for state storage.
-- **Evidence gaps:** None.
+#### Skill: No Local State in Production
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Enable versioning for production state storage and bootstrap state-storage buckets. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 2214 and lines 2322–2326. | Identify the state-storage bucket or backend and apply the prescribed versioning setting. |
+| **T1: Keep production state off local storage** | L2 | G: S/No Local State in Production; State Management; State Security, production local-state prohibition | Identify production state and exclude local storage. |
 
-### Skill: Production State Version Retention
+#### Skill: State File Exclusion
 
-- **Applicability conditions:** When setting retention for production state versions.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2320–2326.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Choose a retention period when the organization has not supplied one.
-- **Evidence gaps:** Select a retention period for production state versions based on organizational requirements.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select a retention period for production state versions based on organizational requirements. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 2320–2326. | When an organization has not supplied a period, the guide does not define who chooses it or how to judge an acceptable period. |
+| **T1: Exclude state and related artifacts from commits** | L2 | G | Identify applicable files, including existing tracked artifacts. |
 
-### Skill: Manual State Backup
+#### Skill: State Management (Quick Reference) — manual edits
 
-- **Applicability conditions:** When preparing a major Terraform upgrade, refactor, exceptional state operation, or bootstrap migration that moves local state to a remote backend.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2710–2754.
-- **Skill rating:** Level 2
-- **Determining tasks:** Capture and verify the current snapshot using the specified private backup workflow, and record its verified identity in the protected recovery record.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Capture and verify the current snapshot using the specified private backup workflow. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2710–2754; local-source migration at line 2186. | Identify the stored object and trusted backend, workspace, lineage, and serial records; for a local-source migration, verify the state file and workspace in place of the remote account and storage object; then run the prescribed procedure and follow its stop conditions. |
-| Retrieve and record the verified backend, workspace, lineage, serial, capture time, and private-backup digest in the protected recovery record. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2710–2754. | Retrieve the fixed identity fields from the trusted record and completed backup, then enter them in the specified recovery record. |
-
-### Skill: Manual State Backup Transfer Verification
+| **T1: Do not manually edit state files** | L2 | G: S/State Management (Quick Reference); State Management | Recognize state files and avoid the prohibited operation. |
 
-- **Applicability conditions:** When transferring a manual state backup before use.
-- **Grouping basis:** The transfer requirement in `STYLE_GUIDE.md`, **Manual State Backup**, lines 2710–2754; its transfer condition differs from the capture skill.
-- **Skill rating:** Level 2
-- **Determining tasks:** Compare the destination digest with the trusted source digest before use.
-- **Evidence gaps:** None.
+#### Skill: State File Organization
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Before use, compare the destination digest with the trusted source digest using the same byte representation. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2710–2754. | Obtain the destination and trusted source digests, ensure they describe the same byte representation, and apply the prescribed comparison. |
+| **T1: Organize backend keys or prefixes by environment and component** | L3 | G | Design the remote path structure. |
 
-### Skill: Workspace Usage
+#### Skill: State Versioning Requirements
 
-- **Applicability conditions:** When choosing environment separation.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2765–2774, 2917–2921.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Determine whether a workspace or separate production directories satisfy the environment requirements.
-- **Evidence gaps:** Determine whether a workspace or separate production directories satisfy the environment requirements.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Determine whether a workspace or separate production directories satisfy the environment requirements. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 2765–2774, 2917–2921. | The guide recommends directory separation for production. Beyond that default, simple and complex cases can change the acceptable result and are not independently defined. |
-
-### Skill: Directory-Based Approach
+| **T1: Enable backend versioning for production** | L2 | G: S/State Versioning Requirements; State Management, production versioning requirement | Apply the prescribed property. |
+| **T2: Determine and apply the required version-retention period** | IE/— | G: S/State Versioning Requirements, version-retention requirement | The adopting organization's requirement and its selection criteria are not supplied. The example range does not define either. |
 
-- **Applicability conditions:** When implementing directory-based environment separation.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2840–2915.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct independent environment directories from shared reusable modules.
-- **Evidence gaps:** None.
+#### Skill: State Backup Strategies
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct independent environment directories from shared reusable modules. | Level 3 | Guide-based: `STYLE_GUIDE.md` 2840–2915. | Create the environment-specific configurations and state boundaries from the known project layout and interface. |
+| **T1: Enable S3 bucket versioning** | L2 | G | Identify the state bucket and apply the stated status. |
 
-### Skill: Resource Targeting
+#### Skill: Environment Separation Strategies
 
-- **Applicability conditions:** When contemplating a targeted apply.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2923–2931.
-- **Skill rating:** Level 2
-- **Determining tasks:** Avoid normal targeting and recognize the specific exceptional recovery use.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Avoid normal targeting and recognize the specific exceptional recovery use. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2923–2931. | Classify the operation by the supplied need to modify a particular resource in isolation. |
-
-### Skill: Replacing Regularly Targeted Configurations
+| **T1: Choose and maintain a consistent environment-separation approach** | IE/— | G: S/Environment Separation Strategies; Directory-Based Approach, approach-selection recommendation | The criteria can overlap, with no complete precedence for non-production conflicts or definition of consistency. |
 
-- **Applicability conditions:** When resource targeting is needed regularly. The guide does not define a frequency threshold; if this changes whether the task applies, record that as an applicability gap.
-- **Grouping basis:** The distinct restructuring requirement in `STYLE_GUIDE.md`, line 2933.
-- **Skill rating:** Level 3
-- **Determining tasks:** Split regularly targeted configurations into smaller modules that can be applied independently.
-- **Evidence gaps:** None when the stated applicability condition is established.
+#### Skill: Recommendation
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| When targeting is needed regularly, split the configuration into smaller modules that can be applied independently. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 2933. | Design module boundaries that allow the needed configuration parts to be applied independently. If the source's undefined frequency threshold changes whether the task applies, record that applicability evidence separately. |
+| **T1: Default to directory-based separation** | L2 | G | Apply the prescribed production default. |
 
-### Skill: Reviewing Plan Output
+#### Skill: Directory-Based Approach
 
-- **Applicability conditions:** Before applying Terraform changes.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 2935–2956.
-- **Skill rating:** Level 2
-- **Determining tasks:** Review the planned changes for unexpected deletion, replacement, or other effects.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Review the planned changes for unexpected deletion, replacement, or other effects. | Level 2 | Guide-based: `STYLE_GUIDE.md` 2935–2956. | Classify symbols and warning signs against the supplied intended change before applying the reviewed plan. |
-| Save the plan with `terraform plan -out=tfplan`, then apply that same reviewed file with `terraform apply tfplan`. | Level 1 | Guide-based: `STYLE_GUIDE.md` 2950–2956. | Run the supplied save and apply commands in order, reviewing the saved plan under the separate review task before applying it. |
-
-### Skill: Preferred Parameter Store and Remote-State Sharing
+| **T1: Create distinct environment directories with their own configuration and backend files** | L3 | G: S/Directory-Based Approach; Recommended directory structure | Construct the environment-specific directory and configuration layout. |
+| **T2: Extract shared infrastructure into reusable modules** | L3 | G: S/Directory-Based Approach; Sharing modules across environment directories | Design and construct module boundaries for the actual shared infrastructure. |
+| **T3: Call shared modules with environment-specific values** | L3 | G: S/Directory-Based Approach; Example environment configuration; Sharing modules across environment directories | Construct each module call and supply the environment's values. |
+| **T4: Use relative paths for modules within the same repository** | L2 | G: S/Sharing modules across environment directories | Identify repository-local modules and use the prescribed relative source paths. |
 
-- **Applicability conditions:** For root configurations sharing data across independent stacks.
-- **Grouping basis:** **Cross-Stack Data Sharing** is the common home for two alternative implementations of the same data-sharing result. Its parameter-store and remote-state units give the branches.
-- **Skill rating:** Level 3
-- **Determining tasks:** Implement an allowed producer and consumer path for published cross-stack values.
-- **Evidence gaps:** None.
+#### Skill: Directory-Based Approach — cross-repository sharing
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Implement an allowed producer and consumer path for published cross-stack values. | Level 3 | Guide-based: `STYLE_GUIDE.md` 2960–3053. | Construct the appropriate publication and retrieval configuration. |
+| **T1: Version the shared modules** | L3 | G | Establish version references for the cross-repository modules. |
 
-### Skill: Documenting Remote-State Coupling
+#### Skill: Resource Targeting
 
-- **Applicability conditions:** When a root configuration chooses `terraform_remote_state` to share values across stacks.
-- **Grouping basis:** The quick-reference permission with documented implications and the detailed coupling description in `STYLE_GUIDE.md`, lines 142 and 3031–3033.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document the coupling created by the selected remote-state relationship.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Document the producer-state dependency and output contract created by the selected `terraform_remote_state` relationship. | Level 3 | Guide-based: `STYLE_GUIDE.md` 142, 3031–3033, and 3071–3074. | Identify the producer state and outputs read by the consumer, then describe the dependency and shared-value contract. |
+| **T1: Avoid targeted apply except isolated exceptional recovery** | L2 | G | Determine whether the prescribed isolation exception applies. |
 
-### Skill: What to Share Across Stacks
+#### Skill: Resource Targeting — recurrent targeting
 
-- **Applicability conditions:** When sharing information across independent stacks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3054–3067.
-- **Skill rating:** Level 2
-- **Determining tasks:** Share approved non-sensitive references and keep secrets and full resource objects outside this channel.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Share approved non-sensitive references and keep secrets and full resource objects outside this channel. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3054–3067. | Classify the data and apply the stated sharing exclusions. |
+| **T1: Split the configuration into independently applicable modules** | IE/— | G | The required independent result is stated, but the recurrence threshold triggering this separate restructuring obligation is unknown. |
 
-### Skill: Cross-Stack Data Sharing Best Practices
+#### Skill: Reviewing Plan Output
 
-- **Applicability conditions:** When defining or changing an interface between stacks.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3069–3075.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document the published values and formats using an explicit contract, and establish a consistent parameter naming scheme.
-- **Evidence gaps:** None.
+**Note:** U6 records whether the completion checklist requires a separate plan-review result in addition to this pre-apply review.
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Document the published values and formats in an explicit contract. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 3071. | Compose the contract from the values published by the producer and the formats expected by consumers. |
-| Establish a consistent parameter naming scheme. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 3072. | Compose a convention that fits the project; the supplied path pattern is an example, not a required component list. |
-| Version published-value contracts and consider backward compatibility when changing them. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3073. | Identify changed values and affected consumers, then consider backward compatibility; the guide does not require compatibility for every change. |
-| Prefer parameter stores when they let consumer stacks be applied independently after initial setup. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3074. | Apply the stated independence condition when choosing the cross-stack sharing method. |
+| **T1: Investigate disproportionate change counts** | IE/— | G | Large and small change thresholds are undefined. |
+| **T2: Compare planned actions and changed attributes with intended changes; flag unexpected changes** | L2 | G: S/Reviewing Plan Output, plan symbols and warning signs | Compare actions and changed attributes with the intended change and flag unexpected results. Leave disproportionate-count investigation to T1 because its threshold is undefined. |
+
+### 2.8 Bootstrap migration
 
-### Skill: Provider Version Constraints
+#### Skill: Bootstrap Workflow
 
-- **Applicability conditions:** When specifying provider dependencies.
-- **Grouping basis:** **Provider Version Constraints** and **Pessimistic Constraints** define the constraint form for the same provider-selection result.
-- **Skill rating:** Level 2
-- **Determining tasks:** Choose an allowed version-constraint form and put it in versions.tf.
-- **Evidence gaps:** None.
+**Note:** **Alternative: Partial Backend Configuration** is a permitted implementation route. It supplies the static/runtime split described earlier. Its three listed steps do not assign an independent second migration to every bootstrap user.
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Choose an allowed version-constraint form and put it in versions.tf. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3080–3109, 3135–3145. | Retrieve the existing reproducibility or permitted update range and apply the corresponding constraint syntax. |
+| **T1: Protect the migration record** | IE/— | G: S/Bootstrap Workflow, record-protection step | The mandatory protection standard for the record is unspecified. |
+| **T2: Exclude other writers on both ends through verification** | IE/— | G: S/Bootstrap Workflow, writer-exclusion step | The required isolation result is named, but a sufficient exclusion mechanism and verification procedure for the relevant environment are unknown. |
+| **T3: Resolve an uncertain migration before further state operations** | IE/— | G: S/Bootstrap Workflow, uncertainty-resolution step | The selected-backend verification sufficient to resolve uncertainty is unknown. |
+| **T4: Verify expected destination lineage and serial** | IE/— | G: S/Bootstrap Workflow, destination-verification step | The version/backend/migration-specific expected values or a governing derivation are unknown. |
+| **T5: Review the plan privately and release writers only after satisfactory verification** | IE/— | G: S/Bootstrap Workflow, private-plan and writer-release steps | The release condition includes the unresolved unexpected-change standard. |
+| **T6: Dispose of other copies only after verification under the custodian's retention policy** | IE/— | G: S/Bootstrap Workflow, retained-copy disposition step | The applicable retention policy and its required disposition are unavailable. |
 
-### Skill: Lock File Management
+### 2.9 Retained-version access, manual backup and restoration
 
-- **Applicability conditions:** When authoring a Terraform project with provider dependencies; keep any existing lock file committed.
-- **Grouping basis:** The lock-file requirements in `STYLE_GUIDE.md`, lines 3111–3133; repeated version-control requirements at lines 148 and 4434–4436.
-- **Skill rating:** Level 2
-- **Determining tasks:** Keep the lock file committed. Update on provider-version changes. For other changes, require an explicit need and check regeneration triggers; prefer `terraform providers lock`; review and commit the diff; reserve `terraform init -upgrade` for intended provider updates.
-- **Evidence gaps:** None.
+#### Skill: Read a retained state version safely
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep `.terraform.lock.hcl` committed to version control. | Level 2 | Guide-based: `STYLE_GUIDE.md` 148, 3113–3115, and 4434–4436. | Include the provider lock file in version control for the adopting project. |
-| Update `.terraform.lock.hcl` when provider versions change. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3117. | Apply the required update. |
-| For changes other than provider-version changes, modify the lock file only when explicitly required; regenerate only for a listed trigger, and treat that trigger as a limit rather than permission. | Level 2 | Guide-based: `STYLE_GUIDE.md` 195, 3117, 3131–3133. | Verify the explicit requirement and regeneration trigger separately; a trigger alone does not authorize a change. |
-| For an explicitly required regeneration, prefer `terraform providers lock`; then review and commit the diff. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3116, 3133. | Use the recommended command and inspect and commit the generated change. |
-| Avoid `terraform init -upgrade` unless intentionally updating provider versions. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3133. | Check the intended change before choosing the upgrade command. |
+| **T1: Establish storage isolation beyond the supplied owner/mode checks** | IE/— | G | The guide identifies ACL, mount, synchronization and competing-writer limits without supplying a sufficient test for all of them. |
+| **T2: Retain or dispose of private outputs under the incident procedure** | IE/— | G | The incident data-handling procedure is unknown. |
+| **T3: Validate a recovered candidate with the target Terraform version before use** | IE/— | G | Basic JSON checks are supplied, but the complete acceptance procedure for target-version validation is unknown. |
 
-### Skill: Lock File CI Platform Coverage
+#### Skill: AWS S3
 
-- **Applicability conditions:** When the adopting Terraform project uses CI, for a lock-file update that is already permitted by the guide.
-- **Grouping basis:** The CI-platform hash recommendation in `STYLE_GUIDE.md`, lines 3118–3128.
-- **Skill rating:** Level 2
-- **Determining tasks:** Include hashes for every platform used in project CI when making an authorized lock-file update.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| When an allowed lock-file update is made for a project using CI, include hashes for every CI platform, as recommended. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3118–3128 and 3131–3133. | Identify each CI operating-system and architecture pair. A missing hash or platform removal alone does not authorize regeneration. |
-
-### Skill: Provider Aliasing
+| **T1: Establish suitable bucket, readable retained version and list/read/KMS permissions** | L2 | G: S | Check type, availability, permissions and archival conditions. |
+| **T2: Supply bucket/key and run discovery for the exact object** | L2 | G: S | Retrieve the inputs and execute the block. |
+| **T3: Select a non-null retained `VersionId` and retrieve it using a fresh destination** | L2 | G: S | Distinguish null versions and preserve the selected ID. |
 
-- **Applicability conditions:** When deploying resources with more than one provider configuration.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3147–3208.
-- **Skill rating:** Level 3
-- **Determining tasks:** Compose aliases and associate the correct configuration with each resource.
-- **Evidence gaps:** None.
+#### Skill: Azure Blob Storage
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Compose aliases and associate the correct configuration with each resource. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3147–3208. | Use the given region, account, or configuration assignments to construct and reference provider aliases. |
+| **T1: Establish supported non-HNS versioned storage, retained block blob and login permissions** | L2 | G | Classify account, object and authentication prerequisites. |
+| **T2: Discover the specified account/container/blob versions** | L2 | G | Supply the actual identifiers. |
+| **T3: Retrieve the unchanged selected `versionId` without overwriting** | L2 | G | Identify the version and use the fresh destination and prescribed download method. |
 
-### Skill: Module Provider Configuration with configuration_aliases
+#### Skill: Google Cloud Storage
 
-- **Applicability conditions:** When reusable modules accept multiple provider configurations.
-- **Grouping basis:** The declared module aliases are the stated input to the caller provider-mapping task.
-- **Skill rating:** Level 3
-- **Determining tasks:** Declare all needed aliases and map callers' configurations to them.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Declare all needed aliases and map callers' configurations to them. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3210–3271. | Construct the module-side alias contracts and complementary caller mappings from the established deployment needs. |
-
-### Skill: Cross-Account and Service Account Patterns
+| **T1: Verify readable retained generations and list/get access** | L2 | G | Identify storage and permission facts. |
+| **T2: Discover the exact supported bucket/object** | L2 | G | Classify the input and provide the identifiers. |
+| **T3: Select the exact generation digits and retrieve a new private payload** | L2 | G | Preserve generation identity and recognize the no-clobber skip condition. |
 
-- **Applicability conditions:** When configuring cross-account provider access.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3273–3357.
-- **Skill rating:** Level 2
-- **Determining tasks:** Prefer short-lived credentials, apply least privilege, enable identity audit logging, use an external ID for third-party AWS grants, and verify the AWS target role's trust policy.
-- **Evidence gaps:** None.
+#### Skill: HCP Terraform
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Prefer short-lived role assumption or service-account impersonation over static access keys or key files. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3352. | Select the prescribed short-lived credential method for the provider and access contract. |
-| Apply least-privilege permissions to cross-account roles and service accounts. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3355. | Limit the role or service account to the permissions required for its tasks. |
-| Enable audit logging for role assumptions or service-account impersonation. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3356. | Configure logging that records the identities used for cross-account access. |
-| For third-party AWS grants, include the supplied `external_id` in role assumption. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 3354. | Apply the given external ID to the third-party role assumption. |
-| For AWS cross-account access, verify that the target role's trust policy allows the specified source principal. | Level 2 | Guide-based. `STYLE_GUIDE.md`, lines 3300–3302. | Identify the source account, role, or user and confirm that the target role permits it to assume the role. |
+| **T1: Supply permitted host, organization, workspace, workspace ID and bounded page inputs** | L2 | G | Retrieve and validate the inputs. |
+| **T2: Use the private token prompt without exposing the token in history** | L2 | G | Identify the required credential and apply the stated handling method. |
+| **T3: Review private pagination and request additional pages deliberately** | L2 | G | Interpret page information and supply a fresh destination for each request. |
+| **T4: Keep the response private without following returned URLs** | L2 | G | Apply the specified handling restriction to returned data. |
 
-### Skill: AWS Target Role Trust Policy Construction
+#### Skill: Read a retained state version safely — unsupported names
 
-- **Applicability conditions:** When the reader is responsible for authoring or changing the target role's trust policy for AWS cross-account access.
-- **Grouping basis:** The trust-relationship requirement in `STYLE_GUIDE.md`, lines 3300–3302.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct the target role's trust policy for the specified source principal.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct or change the target role's trust policy to permit the specified source account, role, or user. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3300–3302. | Produce a policy that permits the supplied principal; the guide states whom it must allow but leaves the policy form to the author. |
+| **T1: Use the provider's native procedure for unsupported names** | IE/— | G | A native route is required, but the particular available procedure and protections are unknown. |
 
-### Skill: Cross-Account Module Documentation
+#### Skill: Manual State Backup
 
-- **Applicability conditions:** For reusable modules that require cross-account permissions.
-- **Grouping basis:** The module-documentation requirement in `STYLE_GUIDE.md`, line 3353.
-- **Skill rating:** Level 3
-- **Determining tasks:** Document the cross-account access pattern and permission requirements in the module README.
-- **Evidence gaps:** None.
+**Note:** U7 records whether the general risky-operation backup recommendation belongs to this procedure or creates a separate task. The Manual State Backup skill remains Insufficient evidence under either reading.
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Document the module's cross-account access pattern and required permissions in its README. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 3353. | Compose the module-specific role and permission requirements for its consumers. |
-
-### Skill: Secret Management: Prohibited Patterns
+| **T1: Inspect a nonzero result** | IE/— | G | Inspection is assigned, but the evidence required to complete that inspection is unknown. |
+| **T2: Protect the recovery record** | IE/— | G | The governing record-protection standard is unknown. |
 
-- **Applicability conditions:** When handling Terraform inputs and configuration.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3362–3379.
-- **Skill rating:** Level 2
-- **Determining tasks:** Keep secret values out of Terraform source and version control.
-- **Evidence gaps:** None.
+#### Skill: Restore a verified recovery point
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep secret values out of Terraform source and version control. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3362–3379. | Recognize secret material and identify prohibited storage or inclusion. |
+| **T1: Account for changes since the selected version** | IE/— | G | No completeness or acceptance standard for this accounting is established. |
+| **T2: Exclude competing writers, including direct-storage clients** | IE/— | G | The required custodian exclusion procedure and sufficient exclusivity evidence are unknown. |
+| **T3: Preserve locking and ordinary safeguards** | IE/— | G | Locking is specified, while the complete set of ordinary safety checks is unknown. |
+| **T4: Meet the environment's peer-review policy** | IE/— | G | The policy governing peer availability and solo authorization is not supplied. |
+| **T5: Execute only the selected authorized restore procedure** | IE/— | G | The actual procedure and its required operations are unknown. |
+| **T6: Review the private plan before releasing writers** | IE/— | G: S/Restore a verified recovery point; Reviewing Plan Output | The complete unexpected-change standard is unknown. |
+| **T7: Resolve uncertainty with the custodian before any retry** | IE/— | G | The investigation and evidence sufficient to establish a safe retry are unknown. |
 
-### Skill: No Secret Defaults
+### 2.10 Cross-stack sharing
 
-- **Applicability conditions:** When declaring sensitive variables.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3381–3393.
-- **Skill rating:** Level 2
-- **Determining tasks:** Exclude sensitive defaults from variable declarations.
-- **Evidence gaps:** None.
+#### Skill: Preferred: Cloud-Native Parameter Stores
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Exclude sensitive defaults from variable declarations. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3381–3393. | Recognize sensitive variables and apply the fixed no-default treatment. |
+| **T1: Publish and consume shared configuration using the recommended cloud-native mechanism** | L3 | G: S/Preferred: Cloud-Native Parameter Stores; Cross-Stack Data Sharing | Construct the actual publication and consumption expressions. |
 
-### Skill: Approved Secret Patterns
+#### Skill: Acceptable: terraform_remote_state Data Source
 
-- **Applicability conditions:** When supplying secret values to a Terraform project.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3395–3455.
-- **Skill rating:** Level 3
-- **Determining tasks:** Implement an approved external or runtime method for obtaining secret values.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Implement an approved external or runtime method for obtaining secret values. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3395–3455. | Construct the integration for the selected environment or secret manager without hardcoding the values. |
+| **T1: Document the coupling implications of using remote state** | L3 | G: S/Acceptable: terraform_remote_state Data Source; Cross-Stack Data Sharing | Describe the actual dependency between the configurations. |
 
-### Skill: State Security: Access Controls
+#### Skill: What to Share (and What Not to Share)
 
-- **Applicability conditions:** When giving access to a root state backend.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1993–2017, 3475–3530.
-- **Skill rating:** Level 3
-- **Determining tasks:** Configure state access so only authorized roles or users can read it.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Configure state access so only authorized roles or users can read it. | Level 3 | Guide-based: `STYLE_GUIDE.md` 1993–2017, 3475–3530. | Construct backend-specific access control from the supplied authorized principals and access requirements. |
-
-### Skill: IAM Policy Guidelines
+| **T1: Restrict shared data to the described configuration and reference categories** | L2 | G | Classify IDs, names, ARNs, endpoints and nonsensitive context. |
+| **T2: Exclude credentials and secrets from parameter stores and remote-state sharing** | L2 | G: S/What to Share (and What Not to Share); Cross-Stack Data Sharing | Identify excluded values and mechanisms. |
+| **T3: Exclude complete resource objects** | L2 | G | Recognize full-object exposure. |
+| **T4: Exclude internal implementation details** | L2 | G | Identify internal rather than published interface values. |
 
-- **Applicability conditions:** When authoring policies for Terraform-managed resources.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3531–3620.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct a least-privilege permission set for the given role and resource contract.
-- **Evidence gaps:** None.
+#### Skill: Cross-Stack Data Sharing Best Practices
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct a least-privilege permission set for the given role and resource contract. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3531–3620. | Retrieve the required actions and target resources and author the policy with the guide's restrictions and applicable conditions. |
+| **T1: Establish the parameter naming scheme** | L4 | G: S/Cross-Stack Data Sharing Best Practices, naming-scheme requirement; Cross-Stack Data Sharing example | The author is expressly instructed to establish the convention governing acceptable parameter names. The example supplies one possible scheme, with no mandatory scheme or settling rule. |
 
-### Skill: Sensitive Values in Meta-Arguments
+### 2.11 Provider management
 
-- **Applicability conditions:** When authoring or reviewing any `for_each` or `count` expression, including resource, module, and dynamic-block expressions.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 1609–1610 and 3621–3662.
-- **Skill rating:** Level 3
-- **Determining tasks:** Keep sensitive values out of every `for_each` and `count` expression; construct instance selection from non-sensitive values.
-- **Evidence gaps:** None.
+#### Skill: Provider Version Constraints
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Keep all `for_each` and `count` expressions, including dynamic-block expressions, free of sensitive values; construct instance selection from non-sensitive identifiers and keep sensitive values in permitted resource attributes. | Level 3 | Guide-based: `STYLE_GUIDE.md` 160, 1609–1610, and 3621–3662. | Evaluate sensitivity across each expression, then construct the required instance selection from non-sensitive values. |
+| **T1: Constrain every provider to the required version set** | L3 | G: S/Provider Version Constraints; Module Version Constraints | Determine the applicable compatibility requirements and construct constraints. |
 
-### Skill: Ephemeral vs Sensitive Values
+#### Skill: Pessimistic Constraints
 
-- **Applicability conditions:** When selecting protection for sensitive data.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3664–3675, 3707–3714.
-- **Skill rating:** Level 2
-- **Determining tasks:** Select a supported ephemeral or sensitive treatment according to the persistence contract.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select a supported ephemeral or sensitive treatment according to the persistence contract. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3664–3675, 3707–3714. | Check Terraform version, whether the consumer persists the value, and whether Terraform needs the value for tracking. |
-
-### Skill: Ephemeral Value Declarations
+| **T1: Prefer `~>` and select precision according to the intended update boundary** | L2 | G: S/Pessimistic Constraints; Provider Management | Apply the stated minor/major update distinction. The separate range/exact recommendations do not prohibit this preference's stated alternatives. |
 
-- **Applicability conditions:** When declaring supported ephemeral variables or outputs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3677–3706.
-- **Skill rating:** Level 2
-- **Determining tasks:** Apply the ephemeral declaration form only at allowed boundaries.
-- **Evidence gaps:** None.
+#### Skill: Lock File Management
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Apply the ephemeral declaration form only at allowed boundaries. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3677–3706. | Identify the declaration and consumption site, then use the prescribed attribute and absence-of-persistence requirement. |
+| **T1: Keep `.terraform.lock.hcl` in version control** | L2 | G: S/Provider Management (Quick Reference), lock-file requirement; Lock File Management, version-control rule | Identify the provider lock file and include it in version control. |
+| **T2: Update the lock file when provider versions change** | L2 | G: S/Lock File Management, provider-version update requirement and recommended command | Identify a provider-version change and update the tracked lock file. `terraform providers lock` is the recommended method, not a separate task. |
+| **T3: Regenerate the lock file only for intentional provider-version changes, provider additions/removals, or added execution platforms** | L2 | G: S/Code Authoring Guidelines (Quick Reference), lock-file authorization; Lock File Management, regeneration conditions | Determine whether regeneration is expressly required; when required, confirm it follows an intentional provider-version change, provider addition/removal, or addition of an execution platform. Removing a platform alone and changing only the Terraform version are not listed triggers. |
+| **T4: Avoid `terraform init -upgrade` without provider-update intent** | L2 | G: S/Lock File Management, `terraform init -upgrade` warning | Identify provider-update intent and avoid an unintended upgrade. |
+| **T5: Review lock-file diffs after regeneration** | L2 | G: S/Lock File Management, post-regeneration instruction | Inspect the lock-file diff against the intended update before committing. T1 records the separate version-control requirement; no broader diff-acceptance criterion is supplied. |
 
-### Skill: Sensitive Output Exposure in CLI
+#### Skill: Lock File CI Platform Coverage
 
-- **Applicability conditions:** When consuming Terraform output that may include sensitive data.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3716–3765.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct a targeted output flow that keeps values out of intermediate logs.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct a targeted output flow that keeps values out of intermediate logs. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3716–3765. | Select the supported output form and compose direct consumption or host-appropriate handling without broad logging. |
+| **T1: Include hashes for every CI platform used (SHOULD)** | L2 | G: S/Lock File Management | Identify actual CI platforms and use the corresponding `terraform providers lock` flags. |
 
-### Skill: Sensitive Output Handling in CI
+#### Skill: Provider Aliasing
 
-- **Applicability conditions:** When a CI pipeline consumes Terraform outputs that may contain sensitive values.
-- **Grouping basis:** The CI security requirements in `STYLE_GUIDE.md`, lines 3727–3734 and 3762–3764.
-- **Skill rating:** Level 3
-- **Determining tasks:** Pass sensitive values directly to their consumers without intermediate logs.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Pass sensitive values directly to their consumers without logging intermediate output. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3727–3734. | Construct a targeted pipeline that keeps the value out of logs. |
-| Use CI secret masking when available and audit pipeline logs for exposure. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3762–3764. | Check masking support and inspect the relevant pipeline logs for sensitive values. |
-
-### Skill: Security Scanning Integration
+| **T1: Define provider configurations and aliases for the required distinctions** | L3 | G | Construct the necessary configurations. |
+| **T2: Bind resources to their intended provider configurations** | L3 | G | Construct the actual provider references. |
 
-- **Applicability conditions:** When integrating Terraform security scanning into a project's development workflow.
-- **Grouping basis:** The integration recommendation in `STYLE_GUIDE.md`, lines 3767–3794.
-- **Skill rating:** Level 3
-- **Determining tasks:** Integrate the scanner selected for the adopting project into its development workflow.
-- **Evidence gaps:** None.
+#### Skill: Module Provider Configuration with configuration_aliases
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Integrate the scanner selected for the adopting project into its development workflow. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3767–3794. | Construct the scanner workflow using the adopting project's runtime and tooling. |
+| **T1: Declare expected configurations in `required_providers.configuration_aliases`** | L2 | G | Locate the prescribed declaration. |
+| **T2: Include every provider alias used by the module** | L2 | G: S/Module Provider Configuration with `configuration_aliases`, required module alias list | Identify the aliases and list them. |
 
-### Skill: New-Project Terraform Scanner Selection
+#### Skill: Module Provider Configuration with configuration_aliases — caller
 
-- **Applicability conditions:** When selecting a security scanner for a new Terraform project.
-- **Grouping basis:** The new-project recommendation in `STYLE_GUIDE.md`, lines 3780–3784.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use Trivy for new-project Terraform security scanning.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use Trivy for Terraform security scanning in a new project. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3767–3784. | Select the recommended scanner for the new project's Terraform workflow. |
-
-### Skill: Planning Migration from tfsec to Trivy
+| **T1: Map caller configurations to the expected aliases** | L3 | G: S/Module Provider Configuration with `configuration_aliases`, caller mapping requirement | Construct the correspondence despite potentially different names. |
 
-- **Applicability conditions:** When maintaining an existing Terraform scanning workflow that uses `tfsec`.
-- **Grouping basis:** The existing-workflow recommendation in `STYLE_GUIDE.md`, lines 3780–3784.
-- **Skill rating:** Level 3
-- **Determining tasks:** Plan the migration of the existing `tfsec` workflow to Trivy.
-- **Evidence gaps:** None.
+#### Skill: AWS: Assume Role Configuration
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Plan migration of the existing `tfsec` workflow to Trivy without treating continued operation as migration. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3780–3784. | Identify the existing workflow and compose a migration plan for the adopting project. |
+| **T1: Use temporary `assume_role` access in preference to static credentials** | L3 | G: S/AWS: Assume Role Configuration, temporary-credential recommendation | Construct the required role configuration. |
+| **T2: Provide target-role trust permitting the source principal** | L3 | G | Construct the trust relationship naming the permitted account, role or user. |
 
-### Skill: Test File Naming
+#### Skill: Cross-Account Pattern Summary — Azure cross-subscription
 
-- **Applicability conditions:** When authoring native Terraform tests.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3803–3809.
-- **Skill rating:** Level 2
-- **Determining tasks:** Name tests with the exact Terraform native test extension.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Name tests with the exact Terraform native test extension. | Level 2 | Guide-based: `STYLE_GUIDE.md` 3803–3809. | Identify the test files and apply the suffix. |
+| **T1: Use separate providers with the required subscription identifiers** | L2 | G | Identify subscriptions and apply the mapped configuration pattern. |
 
-### Skill: Test File Location
+#### Skill: Cross-Account Pattern Summary — GCP elevated cross-account access
+
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Select impersonation or a project-per-provider pattern** | IE/— | G | The table lists both options without complete selection criteria or express equivalence. The short-lived credential preference still applies separately. |
 
-- **Applicability conditions:** When authoring native Terraform tests.
-- **Grouping basis:** The test-file location guidance in `STYLE_GUIDE.md`, lines 3811–3839, and the module test-directory recommendation at line 716.
-- **Skill rating:** Level 2
-- **Determining tasks:** Choose a supported test location for the owning module.
-- **Evidence gaps:** None.
+#### Skill: Security Considerations for Cross-Account Access
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Place native test files in the module's `tests/` directory (recommended) or alongside its configuration (the stated alternative). | Level 2 | Guide-based: `STYLE_GUIDE.md` 716 and 3811–3839. | Identify the module and apply the recommended or alternative layout. |
+| **T1: Prefer short-lived credentials over static keys** | L3 | G: S/Security Considerations for Cross-Account Access, short-lived credential requirement | Implement the selected temporary credential mechanism. |
+| **T2: Restrict cross-account identities to permissions needed for their tasks** | L3 | G: S/Security Considerations for Cross-Account Access, least-privilege requirement | Construct the rights needed by the actual identity. |
+| **T3: Enable logging that identifies role assumption or impersonation** | L3 | G: S/Security Considerations for Cross-Account Access, audit-logging requirement | Construct the relevant audit configuration. |
 
-### Skill: Test Structure
+#### Skill: Security Considerations for Cross-Account Access — module documentation
 
-- **Applicability conditions:** When authoring native Terraform tests.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3841–3884.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct the test-file and run-block structure for the intended scenario.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Document the required cross-account pattern in the module README** | L3 | G: S/Security Considerations for Cross-Account Access, module README requirement | Describe the module's actual access arrangement. |
+
+#### Skill: Security Considerations for Cross-Account Access — third parties
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct the test-file and run-block structure for the intended scenario. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3841–3884. | Compose applicable inputs, runs, and options in the provided test format. |
+| **T1: Use `external_id`** | L2 | G: S/Security Considerations for Cross-Account Access; AWS Example, third-party `external_id` requirement | Identify applicable third-party grants and supply the required identifier. |
 
-### Skill: Test Assertions
+### 2.12 Secrets, permissions and exposure
 
-- **Applicability conditions:** When authoring native Terraform test runs.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3886–3904.
-- **Skill rating:** Level 3
-- **Determining tasks:** Provide a conforming assertion in each applicable run.
-- **Evidence gaps:** None.
+#### Skill: Secret Management
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Provide a conforming assertion in each applicable run. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3886–3904. | Construct a predicate that checks the supplied expected behavior against Terraform results. |
+| **T1: Keep secrets and hardcoded sensitive credentials out of Terraform code** | L2 | G: S/Prohibited Patterns; Secret Management, secret and credential prohibitions | Identify prohibited values and locations. |
+| **T2: Keep secrets out of version control** | L2 | G | Identify secret-bearing content before committing. |
 
-### Skill: Testing Variable Validation
+#### Skill: No Secret Defaults
+
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Omit defaults on sensitive variables** | IE/— | G: S/No Secret Defaults; Variable Defaults | Identify sensitive variables and apply the prohibition. For optional sensitive variables, this conflicts with the required default; U4 records the unresolved acceptable-result set. |
 
-- **Applicability conditions:** When testing input validation.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 3906–3935.
-- **Skill rating:** Level 3
-- **Determining tasks:** Create positive and expected-failure cases for the documented input rules.
-- **Evidence gaps:** None.
+#### Skill: Approved Secret Patterns
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Create positive and expected-failure cases for the documented input rules. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3906–3935. | Construct valid and invalid input fixtures and use the prescribed expected-failure mechanism. |
+| **T1: Supply secrets through environment variables or secret managers** | L3 | G: S/Approved Secret Patterns, permitted delivery methods | Construct a permitted delivery mechanism for the actual secret. The patterns provide alternative implementations of a settled delivery restriction. |
 
-### Skill: Provider-Backed Unit-Test Strategy
+#### Skill: Pattern 3: HashiCorp Vault (Provider-Agnostic)
 
-- **Applicability conditions:** When a provider-backed Terraform unit test needs a provider response.
-- **Grouping basis:** The version-dependent mock-provider recommendation and fallback in `STYLE_GUIDE.md`, lines 173 and 3961–3963.
-- **Skill rating:** Level 2
-- **Determining tasks:** Select mock providers for supported versions or the documented Terraform 1.6.x fallback.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Use the actual secret path with `/data/` for KV v2 and the stated key access** | L2 | G | Identify the engine version, path and key. |
+
+#### Skill: IAM Policy Guidelines
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| On a supported version, use mock providers for provider-backed unit tests; on Terraform 1.6.x, use real provider credentials or skip provider-dependent tests. | Level 2 | Guide-based: `STYLE_GUIDE.md` 173 and 3961–3963. | Check the Terraform version and select the applicable test mechanism. |
+| **T1: Avoid wildcard actions except when truly needed** | IE/— | G: S/IAM Policy Guidelines, wildcard-action exception | No governing test defines the broader exception. |
 
-### Skill: Constructing Mock Provider Results
+#### Skill: Sensitive Values in Meta-Arguments
 
-- **Applicability conditions:** When constructing mock provider results under Terraform 1.7 or later.
-- **Grouping basis:** The mock-provider construction requirements in `STYLE_GUIDE.md`, lines 3959–4033.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct controlled provider results for the test case without creating actual resources.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Use nonsensitive identifiers and restrict sensitive references to resource attributes** | L3 | G | Construct a key/value representation satisfying the detailed requirement for keys and exposed count values. |
+| **T2: Apply the prohibition on sensitive values in `for_each` and `count` expressions** | IE/— | G: S/Security (Quick Reference); Sensitive Values in Meta-Arguments | The Quick Reference prohibits sensitive values in either expression. The detailed section specifies sensitive-key and count exposure restrictions and demonstrates deriving a nonsensitive expression from a sensitive input. These sources support different acceptable configurations; no governing interpretation or ceiling is established. |
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+#### Skill: When to Use Ephemeral vs Sensitive
+
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Set up controlled provider results appropriate for the test case. | Level 3 | Guide-based: `STYLE_GUIDE.md` 3959–4033. | Construct mocks and overrides under the guide's rules for the requested test behavior without creating actual resources. |
+| **T1: Apply `ephemeral` when a value must not persist in state** | L2 | G: S/When to Use Ephemeral vs Sensitive | Classify values by the stated persistence need and apply the attribute. The separate sensitive-marking requirement is recorded in U1.3; this row does not infer a combined treatment when both needs apply. |
+| **T2: Keep ephemeral values out of resource arguments that persist to state** | L2 | G: S/When to Use Ephemeral vs Sensitive; Ephemeral Values | Identify persistent resource arguments and apply the explicit prohibition. |
+
+#### Skill: Use Cases for Ephemeral Values — older versions
 
-### Skill: Unit Tests
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Implement additional state protection** | IE/— | G: S/Use Cases for Ephemeral Values; Ephemeral Values | The additional controls beyond the existing state requirements are unknown. |
 
-- **Applicability conditions:** When authoring unit tests.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4035–4052.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use plan execution for testing configuration behavior without creating actual resources.
-- **Evidence gaps:** None.
+#### Skill: Sensitive Output Exposure in CLI
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use plan execution for testing configuration behavior without creating actual resources. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4035–4052. | Identify the test scope and apply the stated command. |
+| **T1: Prefer external secret managers for highly sensitive values** | IE/— | G: S/Sensitive Output Exposure in CLI, highly-sensitive-value recommendation | The heightened-sensitivity boundary is unknown. |
+| **T2: Restrict consideration of `nonsensitive()` to explicitly necessary, understood exposure** | IE/— | G | The required understanding of consequences has no operational acceptance test. |
 
-### Skill: Integration Tests
+### 2.13 Scanning and testing
 
-- **Applicability conditions:** When authoring Terraform tests that intentionally create infrastructure.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4054–4074.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use apply execution and the prescribed authorized execution context.
-- **Evidence gaps:** None.
+#### Skill: Security Scanning
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use apply execution and the prescribed authorized execution context. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4054–4074. | Identify which tests exercise real infrastructure and apply the specified execution form and workflow placement. |
-
-### Skill: Basic Test Execution
+| **T1: Integrate a security scanner into development** | L3 | G: S/Recommended Tools, scanner-integration recommendation | Construct an integration providing the stated scanning capability. The table does not require simultaneous use of every listed tool. |
 
-- **Applicability conditions:** When running native Terraform tests during development.
-- **Grouping basis:** The test invocation guidance and unit-test development recommendation in `STYLE_GUIDE.md`, lines 4074 and 4078–4089.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** During development, select and run plan-mode test files or runs frequently.
-- **Evidence gaps:** During development, select and run plan-mode test files or runs frequently.
+#### Skill: Recommended Tools
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Invoke Terraform tests for the requested directory or specified test file. | Level 1 | Guide-based: `STYLE_GUIDE.md` 4078–4089. | Run the supplied command with the given file or directory. |
-| During development, select and run plan-mode test files or runs frequently. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4035–4052, 4074, and 4078–4089. | Distinguish plan-mode tests from apply-mode integration tests, then choose a file or run to execute. The guide gives no general command for selecting only plan-mode runs in a mixed suite and does not define how frequent a run must be. |
+| **T1: Use `trivy`** | L2 | G | Identify the new-project condition and use the recommended scanner. |
 
-### Skill: What to Test
+#### Skill: Recommended Tools — existing tfsec workflows
+
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Plan migration to `trivy`** | IE/— | G: S/Recommended Tools, `trivy` migration recommendation | The intended destination is fixed, but the required contents or acceptance of the migration plan are unknown. |
 
-- **Applicability conditions:** When planning native Terraform test cases.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4104–4122.
-- **Skill rating:** Level 3
-- **Determining tasks:** Construct scenarios for the applicable Terraform behaviors and boundary cases.
-- **Evidence gaps:** None.
+#### Skill: Pre-commit Integration Example (POSIX-compatible Shell)
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Construct scenarios for the applicable Terraform behaviors and boundary cases, including output values. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4104–4122. | Choose fixtures for the supplied configuration contract, including validations, computed values, outputs, and integrated modules. |
-| Exclude cloud-provider behavior, Terraform core behavior, and external-service availability from tests. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4117–4122. | Identify tests that target excluded behavior and keep them outside the Terraform test suite. |
+| **T1: Provide cross-platform repository-local wrappers** | L3 | G | Construct wrappers that avoid the prohibited shell assumptions. The more general wrapper properties apply separately below. |
 
-### Skill: Module README Requirements
+#### Skill: Test File Naming
 
-- **Applicability conditions:** For reusable modules.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4127–4175.
-- **Skill rating:** Level 3
-- **Determining tasks:** Compose the module README with the required description, runnable usage, versions, inputs and outputs.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Use `.tftest.hcl` filenames** | L2 | G | Recognize files intended as Terraform tests and apply the extension. |
+
+#### Skill: Test File Location
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Compose the module README with the required description, runnable usage, versions, inputs and outputs. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4127–4175. | Assemble and write the five prescribed parts using the module's behavior, declarations and constraints. |
+| **T1: Prefer the module's `tests/` directory** | L2 | G: S/Test File Location, recommended directory placement | Locate the module and use the stated recommended placement. Alongside-configuration placement is expressly presented as an alternative. |
 
-### Skill: Inline Comment Conventions
+#### Skill: Test Block Reference
 
-- **Applicability conditions:** When writing Terraform implementation comments.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4177–4206.
-- **Skill rating:** Level 3
-- **Determining tasks:** Write single- or multiline comments that explain reasons under the guide's style forms.
-- **Evidence gaps:** None.
+**Note:** U1.5 records an unresolved home unit for the same Level 3 assertion task. This skill remains Level 3 under T1 if the task is placed here.
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Write single- or multiline comments that explain reasons under the guide's style forms. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4177–4206. | Compose a concise reason for the established design behavior. |
+| **T1: Provide at least one named `run` scenario per test file** | L3 | G: S/Basic Test Structure; Test Structure; Test Block Reference, `run` row | Construct a scenario in the required form. U1.5 records the assertions-per-run placement issue. |
 
-### Skill: TODO Comment Format
+#### Skill: Negative Test Cases
 
-- **Applicability conditions:** When writing a TODO comment.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 180 and 4208–4215.
-- **Skill rating:** Level 3
-- **Determining tasks:** Record the responsible name and actionable context using the provided TODO form.
-- **Evidence gaps:** None.
-
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Record the responsible name and actionable context using the provided TODO form. | Level 3 | Guide-based: `STYLE_GUIDE.md` 180 and 4208–4215. | Compose the context and use the stated comment format. |
+| **T1: Use `expect_failures` for negative tests** | L2 | G: S/Testing (Quick Reference) | Identify negative test cases and use `expect_failures` for the expected failures. |
 
-### Skill: Terraform Registry Documentation URLs
+#### Skill: Mock Providers
+
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Configure mock providers for unit testing without real infrastructure** | L3 | G | Construct the mocked values needed by the tested configuration. |
 
-- **Applicability conditions:** When using Terraform Registry documentation navigation URLs in comments.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4217–4259.
-- **Skill rating:** Level 2
-- **Determining tasks:** Use `latest` in comment URLs; allow pinned URLs only in clearly labeled non-compliant examples of this rule; preserve executable version pins.
-- **Evidence gaps:** None.
+#### Skill: Mock Providers — Terraform 1.6.x
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Use `latest` in comment URLs, allow pinned URLs only in clearly labeled non-compliant examples of this rule, and preserve executable version pins. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4217–4259. | Classify comment URLs, labeled examples of this rule, and executable references, then apply the fixed location and replacement rule. |
+| **T1: Use real credentials or skip provider-dependent tests** | IE/— | G | The guide does not supply selection criteria or declare these alternatives equivalent. |
 
-### Skill: Error Message Best Practices
+#### Skill: Unit Tests
 
-- **Applicability conditions:** When authoring validation, condition or assertion messages.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4261–4304, 1123.
-- **Skill rating:** Level 3
-- **Determining tasks:** Write a message that identifies the failed condition and an acceptable remediation without exposing sensitive data.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Exercise configuration logic** | L3 | G | Construct tests of the relevant configuration behavior. |
+
+#### Skill: Integration Tests
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Write a message that identifies the failed condition and an acceptable remediation without exposing sensitive data. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4261–4304, 1123. | Compose the message from the supplied acceptance contract and available safe value or range information. |
+| **T1: Exercise actual infrastructure creation and destruction** | L3 | G | Construct the applicable infrastructure-behavior scenario. |
+| **T2: Run integration tests in CI or before releases** | L2 | G: S/Integration Tests, final Best Practice paragraph | Select an allowed execution occasion and run the established integration tests. The source gives the two occasions but does not assign a test-design task here. |
 
-### Skill: Cross-platform Hook Execution
+#### Skill: Integration Tests — development cadence
+
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Run unit tests frequently during development** | IE/— | G | Neither frequency nor a prescribed triggering condition is given. |
 
-- **Applicability conditions:** When authoring hooks for projects with native Windows or PowerShell contributors.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4336–4342.
-- **Skill rating:** Level 3
-- **Determining tasks:** Implement portable wrappers or document an explicitly supported shell environment.
-- **Evidence gaps:** None.
+#### Skill: What to Test
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Implement portable wrappers or document an explicitly supported shell environment. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4336–4342. | Choose the permitted path and compose host-aware execution that addresses shell use, tool resolution and missing-tool guidance. |
+| **T1: Test computed locals and expressions** | L3 | G | Construct expected-result checks. |
+| **T2: Test resource attributes against their expected configuration** | L3 | G | Construct assertions for the relevant attributes. |
+| **T3: Test expected output values** | L3 | G | Construct output checks. U2 records the separate critical-output completion task and its scope. |
+| **T4: Test module integration** | L3 | G | Construct checks of collaboration between modules. |
+| **T5: Test boundary and edge cases** | L3 | G | Construct boundary inputs and expected results. |
 
-### Skill: Pre-commit Terraform Workflow
+### 2.14 Documentation
 
-- **Applicability conditions:** When completing the guide's pre-commit workflow for Terraform changes, through the required push.
-- **Grouping basis:** **Pre-commit Discipline for Terraform**, **Workflow**, explicitly orders formatting, validation, hook execution, review of automated fixes, commit, and push.
-- **Skill rating:** Level 2
-- **Determining tasks:** Review and commit all auto-fixes, then push the change to the configured remote.
-- **Evidence gaps:** None.
+#### Skill: Module README Requirements
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Run the prescribed formatting, validation and pre-commit commands in order. | Level 1 | Guide-based: `STYLE_GUIDE.md` 4325–4355. | Carry out the supplied commands and observe their results. |
-| Review and commit all auto-fixes as part of the change. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4351–4352. | Identify tool modifications, review them against the intended change, and include every auto-fix in the commit. |
-| Push the change to the configured Git remote. | Level 2 | Guide-based. `STYLE_GUIDE.md`, line 4353. | Identify the configured remote and push the completed change to it. |
+| **T1: Provide a minimal working usage example** | IE/— | G: S/Module README Requirements, working-example requirement | Runnable use is identifiable, but the minimum sufficient example is not defined. |
+| **T2: Include every input with its description** | IE/L2 | G: S/Module README Requirements; README Template | Identify all input declarations and copy their descriptions into the prescribed table. The recommended `terraform-docs` generator may supply the table, but the guide gives no invocation or sufficiency guarantee. |
+| **T3: Include every output with its description** | IE/L2 | G: S/Module README Requirements; README Template | Identify all output declarations and copy their descriptions into the prescribed table. The recommended `terraform-docs` generator may supply the table, but the guide gives no invocation or sufficiency guarantee. |
 
-### Skill: Pre-commit Hook Configuration
+#### Skill: Inline Comment Conventions
 
-- **Applicability conditions:** When authoring pre-commit hook configuration for Terraform projects.
-- **Grouping basis:** The generally recommended hook contents in `STYLE_GUIDE.md`, lines 4329–4333.
-- **Skill rating:** Level 3
-- **Determining tasks:** Configure hooks for formatting, validation, and linting.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Explain reasons rather than merely restating code** | L3 | G: S/Inline Comment Conventions, why-not-what recommendation | Compose the rationale for the described decision. |
+
+#### Skill: TODO Comment Format
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Configure pre-commit hooks for `terraform fmt`, `terraform validate`, and `tflint`. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4329–4333. | Adapt the recommended checks to the project's hook configuration. |
+| **T1: Provide username or team attribution under the applicable rule** | IE/— | G | No rule settles when the latter satisfies the username recommendation. |
+| **T2: Supply context for the TODO** | IE/— | G | The necessary contextual content is unspecified. |
 
-### Skill: Security-Scanning Hook Configuration
+#### Skill: Terraform Registry Documentation URLs
 
-- **Applicability conditions:** When the project has adopted a security-scanning pre-commit hook and the reader is configuring it.
-- **Grouping basis:** The optional security-scanning hook recommendation in `STYLE_GUIDE.md`, line 4334.
-- **Skill rating:** Level 3
-- **Determining tasks:** Configure the adopted security scanner in the pre-commit hook workflow.
-- **Evidence gaps:** None.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Use `latest` in the prescribed provider or module documentation position** | L2 | G: S/Terraform Registry Documentation URLs, navigation-comment rule | Identify URLs in navigation comments, classify provider/module paths and replace only the version segment. |
+| **T2: Allow pinned navigation references only in labeled examples illustrating this noncompliance** | L2 | G: S/Terraform Registry Documentation URLs, labeled noncompliance-example exception | Apply the stated documentation exception. |
+| **T3: Preserve intentional executable version pinning** | L2 | G: S/Terraform Registry Documentation URLs, executable-configuration exception | Distinguish executable configuration and lock file content from navigation comments. |
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+#### Skill: Error Message Best Practices
+
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Configure the adopted security scanner in the pre-commit hook workflow. | Level 3 | Guide-based. `STYLE_GUIDE.md`, line 4334. | Apply the project's selected scanner and supported hook configuration. |
+| **T1: Tell the user how to correct the failure** | L3 | G: S/Error Message Best Practices, corrective-instruction requirement | Compose a corrective instruction for the actual failed condition. |
+| **T2: Reference valid choices or acceptable ranges** | L3 | G: S/Error Message Best Practices, valid-choice and acceptable-range requirement | Compose the relevant options or range into the explanation. |
 
-### Skill: TFLint Configuration
+### 2.15 Pre-commit, integration and completion
 
-- **Applicability conditions:** When adopting the guide's TFLint configuration approach.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4374–4386.
-- **Skill rating:** Level 2
-- **Determining tasks:** Select applicable provider-specific plugins and verify stable versions.
-- **Evidence gaps:** None.
+#### Skill: Pre-commit Discipline for Terraform
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Select applicable provider-specific plugins and verify stable versions. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4374–4386. | Identify the actual provider set and retrieve the stable plugin versions from the named registry. |
+| **T1: Include Terraform formatting checks** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the hook integration around the named formatter. |
+| **T2: Include Terraform validation** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the validation hook. |
+| **T3: Include TFLint** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the lint hook. |
+| **T4: Include the optional recommended security scan** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the applicable scanner integration. |
 
-### Skill: CI Workflow Integration
+These hook configuration tasks apply to authors establishing a pre-commit toolchain. The guide does not assign a separate duty to install unavailable tools.
 
-- **Applicability conditions:** When authoring a Terraform project CI workflow that adopts the guide's recommendations.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4388–4399.
-- **Skill rating:** Level 3
-- **Determining tasks:** Implement the recommended format, validation, lint, and applicable test steps with fail-fast ordering.
-- **Evidence gaps:** None.
+#### Skill: Cross-platform Hook Execution
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Implement the recommended formatting, validation, lint, and applicable test checks in the selected host's workflow, with the prescribed fail-fast dependencies. | Level 3 | Guide-based: `STYLE_GUIDE.md` 4388–4397. | Compose host-specific checks for the project. Make format failures block validation, and validation failures block linting and testing; linting and testing may run in parallel. |
-
-### Skill: Done Definition: Code Quality
+| **T1: Provide cross-platform hooks without unjustified POSIX assumptions** | L3 | G | Construct a compatible execution arrangement respecting explicitly required runtimes. |
+| **T2: Prefer local hooks or wrappers in an already required runtime** | L3 | G | Construct the local implementation around the repository's runtime requirements. |
 
-- **Applicability conditions:** When closing a Terraform change.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4407–4412.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Ensure all Terraform code passes `terraform validate`. Clear TFLint errors under the adopting project's configured rules. Ensure all configured pre-commit hooks pass.
-- **Evidence gaps:** Ensure all Terraform code passes `terraform validate`. Clear TFLint errors under the adopting project's configured rules. Ensure all configured pre-commit hooks pass.
+#### Skill: Cross-platform Hook Execution — wrappers
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Ensure all Terraform code passes `terraform validate`. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Done Definition: Code Quality**, lines 4407–4410. | The pinned guide repository provides no provider schemas, module schemas, assigned configuration inputs, or validation diagnostic. These can determine whether a repair changes source configuration, supplies missing inputs, or addresses an environment/dependency failure. |
-| Clear TFLint errors under the adopting project's configured rules. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Done Definition: Code Quality**, lines 4407–4411. | The pinned guide repository provides no active `.tflint.hcl`, configured plugin/rule set, or diagnostic output. Those details can change the applicable criterion and the form of a valid repair. |
-| Ensure all configured pre-commit hooks pass. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Done Definition: Code Quality**, lines 4410–4412. | The pinned guide repository provides no adopter hook definitions or hook failure reports. These determine which checks run and whether remediation belongs in Terraform source, hook configuration, or the environment. |
+| **T1: Fail with clear installation guidance for missing tools** | IE/— | G | Failure and installation advice are required, but message clarity is undefined. |
 
-### Skill: Done Definition: Security
+#### Skill: Cross-platform Hook Execution — shell-based collections
 
-- **Applicability conditions:** When closing a Terraform change with security scanning configured.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4421–4426.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Clear findings from the applicable security scan.
-- **Evidence gaps:** Clear findings from the applicable security scan.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Document supported Windows shells and Git Bash or WSL assumptions** | L3 | G | Describe the actual supported execution conditions. |
+
+#### Skill: Workflow: Local checks and commit
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Clear findings from the applicable security scan. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4421–4426. | The pinned guide repository supplies no configured scanner, rule set, project severity or exception policy, or scan findings. These can determine whether the finding requires a source change, configuration change, or an explicitly permitted exception. |
+| **T1: Run recursive formatting before validation** | L1 | G: S/Workflow | Execute the supplied `terraform fmt -recursive` command at the stated point. |
+| **T2: Run Terraform validation before hooks** | L1 | G: S/Workflow | Execute `terraform validate` at the stated point. |
+| **T3: Run local pre-commit checks before committing** | L1 | G: S/Workflow | Execute `pre-commit run --all-files`. |
+| **T4: Review all automatic fixes** | L2 | G: S/Workflow | Identify and inspect the generated changes. |
+| **T5: Include all auto-fixes in the change's commit** | L2 | G: S/Workflow | Identify the fixes and supply the Git operation absent from the source. |
 
-### Skill: Done Definition: Critical Output Testing
+#### Skill: Workflow: Push
 
-- **Applicability conditions:** When closing a Terraform change that has outputs.
-- **Grouping basis:** The critical-output testing requirements in `STYLE_GUIDE.md`, lines 714–720 and 4428–4432.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Test the outputs that the change makes critical.
-- **Evidence gaps:** Test the outputs that the change makes critical.
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Push the change to the configured Git remote** | L2 | G: S/Workflow | Identify the configured destination and perform the prescribed push. |
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+#### Skill: TFLint Configuration
+
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| When a change has outputs, test the outputs that the change makes critical. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 714–720 and 4430–4432. | The guide requires critical outputs to be tested but does not define the criterion for criticality; that missing criterion can change which outputs and assertions are required. |
+| **T1: Review the template for the project's provider requirements** | L2 | G: S/TFLint Configuration | Identify project providers and compare the template with their requirements. |
+| **T2: Customize `.tflint.hcl` accordingly** | L3 | G: S/TFLint Configuration | Construct the project-specific configuration. |
+| **T3: Enable applicable commented provider plugins** | L2 | G: S/TFLint Configuration | Identify provider use and enable the corresponding listed plugins. |
 
-### Skill: Done Definition: Variable Validation Test Coverage
+These TFLint configuration tasks apply to projects adopting the template. The guide does not assign a separate duty to install an unavailable executable.
 
-- **Applicability conditions:** When closing a Terraform change that includes variable validation rules.
-- **Grouping basis:** The variable-validation testing requirement in `STYLE_GUIDE.md`, lines 4428–4432.
-- **Skill rating:** Level 2
-- **Determining tasks:** Ensure each applicable variable validation rule has test coverage.
-- **Evidence gaps:** None.
+#### Skill: TFLint Configuration — plugin versions
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| When a change includes variable validation rules, verify that each applicable rule has corresponding test coverage. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4430. | Identify applicable validation rules and check that the test suite covers them. |
+| **T1: Verify current stable plugin versions through the named registry** | L2 | G: S/TFLint Configuration; external reference | Search for the applicable current release and compare it. The pinned guide does not identify the actual latest versions. |
+
+#### Skill: CI Workflow Integration
 
-### Skill: Done Definition: Terraform Test Execution
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Implement automatic recursive format checking** | L3 | G: S/CI Workflow Integration, recursive-format job requirement | Construct the selected host's workflow integration for the specified command. |
+| **T2: Initialize and validate every Terraform directory** | L3 | G: S/CI Workflow Integration, directory iteration and validation requirements | Implement directory coverage and the command sequence. |
+| **T3: Run TFLint with the repository configuration** | L3 | G: S/CI Workflow Integration, TFLint job requirement | Construct the applicable job. |
+| **T4: Run Terraform tests for directories containing test files** | L3 | G: S/CI Workflow Integration, conditional Terraform-test job requirement | Construct the conditional directory and job logic. |
+| **T5: Enforce format-before-validation and validation-before-lint/test ordering** | L3 | G: S/CI Workflow Integration, workflow job-order requirement | Design the host-specific job dependencies. |
 
-- **Applicability conditions:** When closing any Terraform change.
-- **Grouping basis:** The `terraform test` requirement in `STYLE_GUIDE.md`, lines 4428–4432.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Ensure `terraform test` passes.
-- **Evidence gaps:** Ensure `terraform test` passes.
+#### Skill: Done — Code Quality
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Ensure `terraform test` passes. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4428–4432. | The pinned guide repository supplies no relevant test definitions, expected assertions, fixture/provider configuration, or failure output. Those artifacts can determine whether a failure requires a configuration change, test correction, or implementation repair. |
+| **T1: Make all code pass `terraform validate`** | IE/— | C: S/"Done" Definition for Terraform Changes, Code Quality; adopting-project validation check | The guide assigns the passing result. The adopting project's check rules and diagnostic repair requirements are not supplied. |
+| **T2: Resolve TFLint errors** | IE/— | M: S/"Done" Definition for Terraform Changes, Code Quality; TFLint Configuration; adopting-project TFLint checks | The guide assigns the passing result and supplies configuration requirements. The active provider rules and diagnostic repair coverage also depend on the adopting project's automated check and are not supplied. |
+| **T3: Make pre-commit hooks pass** | IE/— | C: S/"Done" Definition for Terraform Changes, Code Quality; adopting-project pre-commit check definitions | The guide assigns the passing result, but the applicable hooks and their complete rules or repair reports are not supplied. |
+
+#### Skill: Done — Security
 
-### Skill: Done Definition: Version Control
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Make security scanning pass** | IE/— | C: S/"Done" Definition for Terraform Changes, Security; adopting-project scanner checks | The guide assigns the passing result, but the selected scanner, applicable policies, thresholds and remediation evidence are not supplied. |
 
-- **Applicability conditions:** When committing Terraform changes.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4434–4438.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Write a descriptive commit message for the change.
-- **Evidence gaps:** Write a descriptive commit message for the change.
+#### Skill: Done — Version Control
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Write a descriptive commit message for the change. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4434–4438. | The guide requires a descriptive message but supplies no acceptance criteria or delegation for that description. |
+| **T1: Use descriptive commit messages** | IE/— | G | Descriptiveness has no stated acceptance test. |
 
-### Skill: Done Definition: CI/CD
+#### Skill: Done — CI/CD
 
-- **Applicability conditions:** When closing a Terraform change with a CI pipeline.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4440–4443.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Clear failures from the applicable adopting-project CI pipeline.
-- **Evidence gaps:** Clear failures from the applicable adopting-project CI pipeline.
+**Note:** U6 records whether completion also assigns a separate plan-review result to changes with an applicable pipeline.
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Clear failures from the applicable adopting-project CI pipeline. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4440–4443. | Passing CI is required for the stated project condition. Provider, validation and security checks can vary and a generic pipeline cannot establish all remediation criteria. |
+| **T1: Establish a passing CI pipeline** | IE/— | M: S/"Done" Definition for Terraform Changes, CI/CD; CI Workflow Integration; adopting-project CI checks | The completion checklist assigns the passing result. The guide also defines workflow jobs and order; the adopting project's additional checks and their complete acceptance criteria are not supplied. |
 
-### Skill: Scope Exceptions and Deviations
+### 2.16 Deviations and applicable repository governance
 
-- **Applicability conditions:** When recording a deviation from this guide.
-- **Grouping basis:** The defining requirement unit in `STYLE_GUIDE.md`, lines 4447–4459.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Provide a business, technical, or organizational reason for the deviation.
-- **Evidence gaps:** Provide a business, technical, or organizational reason for the deviation.
+#### Skill: Applicability and Precedence
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Identify and state the specific guide requirement affected by the deviation. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4447–4459. | Locate the requirement defined by this guide and name it accurately. |
-| Provide a business, technical, or organizational reason for the deviation. | Insufficient evidence (no ceiling). | Guide-based: `STYLE_GUIDE.md` 4447–4459. | The guide names acceptable kinds of reasons but does not define sufficient justification or delegate that criterion to the author. |
-| Identify the files, modules, configurations, or environments affected. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4447–4459. | Determine the affected parts of the adopting project and record their scope. |
-| Record the approver and approval date. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4447–4459. | Retrieve the approving person or team and date, then record them in the stated format. |
-| Confirm that no applicable repository-wide requirement is waived or weakened, or state `N/A` when none applies. | Level 2 | Guide-based: `STYLE_GUIDE.md` 4447–4459. | Check the adopting repository's applicable requirements and record the prescribed confirmation. |
+| **T1: Preserve applicable repository-wide requirements** | IE/— | G | The actual additional requirements, if any, and their prescribed reader work are unknown. Their continued force is expressly established. |
 
-### Skill: Repository-wide Requirement Proposal Governance
+#### Skill: Scope Exceptions & Deviations from Standards
+
+| Task | Outcome | Basis/source | Reader supplies |
+| --- | --- | --- | --- |
+| **T1: Provide a business, technical or organizational justification** | L3 | G | Compose the reason within the stated content categories. |
 
-- **Applicability conditions:** When proposing a change that affects an adopting-repository requirement.
-- **Grouping basis:** The proposal-governance requirement in `STYLE_GUIDE.md`, **Scope Exceptions & Deviations**, lines 4447–4459.
-- **Skill rating:** Insufficient evidence.
-- **Determining tasks:** Follow the adopting repository's own governance and authorization process for a proposal that affects a repository-wide requirement.
-- **Evidence gaps:** Follow the adopting repository's own governance and authorization process for a proposal that affects a repository-wide requirement.
+#### Skill: Scope Exceptions & Deviations from Standards — repository governance
 
-| Task | Outcome | Evidence | Reader contribution/gap |
+| Task | Outcome | Basis/source | Reader supplies |
 | --- | --- | --- | --- |
-| Follow the adopting repository's own governance and authorization process for a proposal that affects a repository-wide requirement. | Insufficient evidence (no ceiling). | Guide-based. `STYLE_GUIDE.md`, **Scope Exceptions & Deviations**, lines 4447–4459. | The guide directs the author to the adopting repository's process but does not define its steps or criteria. |
+| **T1: Follow the adopting repository's governance and authorization process** | IE/— | G | The governing process, required steps and evidence of authorization are unknown. |
 
 ## Unresolved Tasks and Task Sets
 
-No unresolved task placement or task boundaries remain at this source revision.
+These entries are kept outside stable skill membership. Each entry identifies its evidence basis and sources. Guide-based entries cite `S`; CI-only and mixed entries identify the relevant CI source and distinguish the task-assignment source from the criteria source. Outcomes are derived independently of the placement question.
+
+### U1: 3.1 Unresolved home units and scope
+
+**Evidence basis:** Guide-based, `S`. Each task below cites its specific guide headings.
+
+| Task and outcome | Why placement is unresolved | Supported readings, contribution and possible effect |
+| --- | --- | --- |
+| U1.1: Use `#` for single-line comments — **L2** | *Formatting and Style → Comment Style*, single-line paragraph, and *Documentation Standards → Inline Comment Conventions → Single-Line Comments* both state the complete rule. | Under either heading, identify a single-line comment and use the specified delimiter. The candidate formatting skill already has an unbounded gap. A separate documentation *Single-Line Comments* skill would be L2. |
+| U1.2: Use `/* */` for applicable multiline explanations — **L2** | *Comment Style*, multiline paragraph, and *Block Comments* independently give the form. | Both readings require identifying multiline explanations and using the delimiter. The unresolved sparing-use standard remains a separate property under the fully elaborated formatting rule. |
+| U1.3: Mark every variable containing sensitive data `sensitive = true`, including ephemeral variables — **L2** | *Sensitive Variable Marking* and *Sensitive Marking Requirements* define the complete requirement; the Quick Reference and Done checklist repeat it. | Identify sensitive values and apply the required flag. Examples that omit the flag do not establish an exemption from the universal requirement. Either source home yields Level 2. |
+| U1.4: Place required arguments before optional arguments — **L2** | *Meta-Argument Ordering*, items 2–3, and *Argument Ordering*, item 1, both define the result. | Identify required versus defaulted arguments and apply the ordering. Both candidate skills have other unbounded evidence gaps, so neither gains a defensible numeric outcome through this placement. |
+| U1.5: Include at least one assertion in every run — **L3** | *Testing (Quick Reference)*, *Test Block Reference*, assert row, and *Test Assertions*, opening sentence, state the complete rule. | The negative-validation example does not state an exception; under rubric §3.2, an illustrative omission does not create one. Both home-unit readings require designing an assertion condition and failure message, so the task is Level 3. *Test Block Reference* remains Level 3 under T1 if U1.5 is placed there; a separate *Test Assertions* skill would be Level 3. |
+
+### U2: Test-coverage scope and task partition
+
+**Disputed task set:** Whether the untagged completion checklist makes variable-validation and critical-output coverage apply to every change, beyond the narrower test-file and module scopes.
+
+**Basis and citations:** Mixed by task. U2.1 is Guide-based, with `S` citations to Applicability and Precedence, Testing (Quick Reference), Module Tests, Testing Variable Validation, What to Test, CI Workflow Integration, and Done — Testing. U2.2 is CI-only: `S`, Done — Testing assigns the passing result; adopting-project test definitions supply its unavailable criteria.
+
+**Status:** Unresolved applicability. The set has no numeric rating.
+**Ceiling:** None established.
+
+The Quick Reference assigns scope tags to test and module requirements. *Module Tests* requires module test coverage. *Done — Testing* repeats some coverage requirements without a scope tag. The sources support two readings of that completion checklist.
+
+#### Invariant tasks
+
+| Task | Outcome | Basis and remaining contribution |
+| --- | --- | --- |
+| Module Tests T1: Include the supplied test directory. | L1 | G: S/Module Tests. Create the specified directory. |
+| Module Tests T2: Supply corresponding module tests. | L3 | G: S/Module Tests. Construct test scenarios and assertions for the module's behavior. |
+| Module Tests T3: Cover valid module inputs. | L3 | G: S/Module Tests. Construct accepted-input cases and assertions. |
+| Module Tests T4: Cover invalid module inputs. | L3 | G: S/Module Tests. Construct rejected-input cases and assertions. |
+| Testing Variable Validation T1: Construct tests for custom variable-validation rules. | L3 | G: S/Testing Variable Validation; What to Test. Construct accepted and rejected inputs and checks for the specified rules. The disputed reading changes this task's applicability, not its result. |
+| U2.1: Test critical outputs. | IE/— | G: S/Module Tests; Done — Testing. The guide does not define which outputs are critical or what coverage is sufficient. |
+| U2.2: Make the required native tests pass for the completed change. | IE/— | C: S/"Done" Definition for Terraform Changes, Testing; adopting-project test definitions, not supplied. The guide assigns the result, but the project's test assertions and repair requirements are unavailable. This is distinct from designing the CI workflow and carries no directory condition inferred from that workflow. |
+
+The Terraform test command is part of **CI Workflow Integration** T4, which constructs conditional CI execution for directories containing test files. That Level 3 task is not a manual Level 1 execution task. The guide does not separately assign readers a local test-run task.
+
+#### Partition A — Coverage follows the scoped test and module requirements
+
+| Candidate skill | Tasks and applicability | Candidate skill outcome |
+| --- | --- | --- |
+| **Module Tests** | T1–T4 and U2.1; module test coverage applies to module test-authoring work. | **Insufficient evidence**; U2.1 has no ceiling and determines the result. |
+| **Testing Variable Validation** | T1 applies when authoring tests for custom validation rules. | **Level 3**, determined by T1. |
+| **Done — Testing** | U2.2 applies to changes with native tests. | **Insufficient evidence**, determined by U2.2. |
+
+#### Partition B — The completion checklist adds change-wide coverage
+
+| Candidate skill | Tasks and applicability | Candidate skill outcome |
+| --- | --- | --- |
+| **Module Tests** | T1–T4; module test coverage remains scoped to module test-authoring work. | **Level 3**, determined by T2–T4. |
+| **Testing Variable Validation** | The same T1 applies to every completed change when custom validation rules are present. | **Level 3**, determined by T1; applicability is broader than in Partition A. |
+| **Done — Testing** | U2.1 and U2.2 apply to every completed change with the relevant coverage or tests. | **Insufficient evidence**; U2.1 and U2.2 prevent a supported rating. |
+
+These candidate skills do not have stable task membership or applicability across both partitions. Do not publish them as stable skill rows. Keep the invariant tasks once above and use these candidate outcomes only to show the effects of the unresolved partition. The profile does not infer tool installation or local test execution from the completion checklist. The test command used to design CI remains a separate task under **CI Workflow Integration**.
+
+Other completion-checklist items remain with an existing skill when they assign the same result under the same applicability conditions. The checklist's grouping alone does not create a combined skill. Testing remains here because its coverage applicability is genuinely unresolved.
+
+### U4: 3.4 Other material conflicts
+
+The following are outcome problems rather than alternative task partitions. They are retained in their task rows in the **Task Evidence** section above.
+
+- **Optional sensitive defaults.** *Variable Defaults* requires defaults on optional variables, while *No Secret Defaults* forbids defaults on sensitive variables. The guide supplies no explicit intersection rule.
+- **Resource ordering.** *Meta-Argument Ordering*, *Argument Ordering* and *Nested Block Placement* present incompatible normative ordering evidence for `lifecycle` and `tags`.
+- **Sensitive repetition expressions.** The Quick Reference prohibits sensitive values in `for_each` and `count` expressions, while the detailed section describes narrower restrictions and shows a derived nonsensitive expression. The acceptable configurations differ; **Sensitive Values in Meta-Arguments T2** is Insufficient evidence with no ceiling.
+- **Lock-file update method.** *Version Upgrade Requirements* requires an update after Terraform-version changes. *Lock File Management* lists the circumstances for regeneration and recommends `terraform providers lock`, but the guide does not state whether that command or another method performs a Terraform-version-only update. This is an unresolved method gap, not evidence that regeneration is required.
+
+Conflicting simultaneous requirements are not resolved by assuming that readers may choose which requirement to disregard.
+
+### U5: Required tag values on GCP labels
+
+**Task:** Determine whether GCP labels satisfy the required tag fields and, if so, map each required field to its lowercase GCP label key.
+
+**Evidence:** Guide-based, `S`, Required Tags; Default Tags Configuration; Local Tags Pattern; and Provider Configuration File.
+
+**Status:** Applicability and home unit are unresolved. If the task applies, its outcome is IE/—; no task ceiling is established.
+
+The guide specifies mixed-case required tag fields and separately requires lowercase GCP label keys. It does not say whether GCP labels satisfy the required-tag rule or how the keys map.
+
+| Reading | Required result and outcome | Effect on candidate skills |
+| --- | --- | --- |
+| Required tags and GCP labels are separate properties | The label-mapping task does not apply. | **Required Tags** remains IE/— from T1; **Local Tags Pattern — GCP** remains L3 from T1; **Local Tags Pattern — GCP label syntax** remains L2. |
+| GCP labels implement the required tagging information | Map the required fields to lowercase GCP label keys. The task is IE/— because the mapping and precedence rule are missing. | Its home unit may be **Required Tags** or **Local Tags Pattern — GCP**. **Required Tags** remains IE/— from T1 either way. If the task belongs to **Local Tags Pattern — GCP**, that skill remains IE/— while the mapping is unresolved; its L3 T1 does not give U5 a ceiling. If the task belongs to **Required Tags**, **Local Tags Pattern — GCP** remains L3. **Local Tags Pattern — GCP label syntax** remains L2. |
+
+### U6: Completion review and pre-apply review
+
+**Task:** Compare planned actions and changed attributes with intended changes, and identify unexpected changes.
+
+**Status:** Unresolved task partition. No ceiling is established.
+
+**Evidence:** Guide-based, `S`, Reviewing Plan Output, plan symbols and warning signs; State Management (Quick Reference); and Done — CI/CD.
+
+The guide assigns a plan review before apply and separately lists a reviewed plan with no unexpected changes as a completion condition. It does not establish whether the completion condition is the same review result or a separate result for changes that are not applied.
+
+| Reading | Required result and outcome | Candidate placement |
+| --- | --- | --- |
+| One review result | Use the same L2 comparison as **Reviewing Plan Output T2** before applying and to satisfy completion. The skill remains IE/— because T1's threshold for disproportionate change counts is undefined. | **Reviewing Plan Output**. |
+| Separate operational and completion results | Keep the pre-apply review under **Reviewing Plan Output**. Use the same L2 comparison for the completion plan. | **Plan review for completed Terraform changes** is a candidate Level 2 skill, determined by this task and sourced to **Done — CI/CD**. The existing **Done — CI/CD** skill remains IE/— because its passing-pipeline task is unresolved. |
+
+### U7: General backup trigger for risky operations
+
+**Task:** Create a manual state backup before risky operations beyond the specifically named upgrade, refactoring and exceptional-state cases.
+
+**Outcome:** IE/—. No ceiling is established.
+
+**Evidence:** Guide-based, `S`, State Management (Quick Reference), Version Upgrade Requirements and Manual State Backup.
+
+The general checklist recommends backups before risky operations. The detailed procedure names major upgrades, refactors and exceptional state operations without saying these are the complete risk cases.
+
+| Reading | Remaining contribution | Candidate placement |
+| --- | --- | --- |
+| The named operations are the operative cases | Identify the named operation and use the prescribed manual backup workflow. The existing workflow evidence gaps remain. | **Manual State Backup**, IE/—. |
+| The general recommendation also covers additional risky operations | Identify other qualifying operations and create a backup. The risk criterion and applicable backup method are unknown. | **Manual State Backup**, IE/—, or a separate **Additional risky-operation backups** candidate, IE/—. |
+
+The unresolved task is not published as a stable **State Backup Triggers** skill. The existing **Manual State Backup** skill is affected under either reading and remains IE/—.
 
 ## Interpretation Notes
 
-Each level describes the highest kind of contribution the guide, credited methods, permitted lookups, and shared baseline leave to the reader. A higher-level task can also require lower-level operations.
+The supplied rubric supports a **conditional, source-based assessment** of this guide. It distinguishes mechanical execution, classification, construction and express delegation without requiring assumptions about existing Terraform expertise.
 
-| Level | Kind of contribution | What remains for the reader |
-| --- | --- | --- |
-| 1 | Execute specified operations | Follow fully specified mechanical steps or select among completely supplied, equally acceptable alternatives. |
-| 2 | Retrieve or apply rules | Identify cases, retrieve or recall facts, and apply stated distinctions or rules. |
-| 3 | Construct under fixed criteria | Produce an open-form result whose acceptance criteria the evidence settles. |
-| 4 | Set or reconcile criteria | Decide an unsettled acceptance criterion only when current sources expressly delegate that decision. |
+There are, however, limits on a fully resolved profile at this revision.
 
-- **Insufficient evidence:** Current sources do not establish a single level. A ceiling, when supported, bounds the possible level and does not rate the task.
-- **Unresolved task:** The profile cannot yet establish the task's placement. Its supported placements determine its possible effects on skill outcomes.
-- **Skill rating:** The highest supported member-task level governs unless an evidence gap could exceed it.
-- **Unused levels:** A level with no task is an ordinary outcome.
-- **Limits:** The profile describes expected contributions for this audience. It does not rate people or measure difficulty, effort, or time. Equal numbers do not equate tasks. Ratings do not support aggregation, averaging, ranking, or comparison across skills, profiles, repositories, or domains.
+1. **Repeated complete requirements sometimes have no unique home.** The guide places complete rules in multiple specific headings without identifying a governing unit. Rubric §6.3 accommodates this through unresolved placement. The earlier lock-file partition that combined provider updates with Terraform-version-only updates is rejected: the latter has a separate applicability condition and unresolved method, while provider-lock commitment and provider-triggered regeneration remain supported at Level 2.
+2. **Some completion requirements omit the scope tags used elsewhere.** The relationship between per-test, per-module and whole-change coverage obligations is not fully established. This prevents a unique partition for the identified coverage tasks.
+3. **The adopting environment supplies information absent from the cited sources.** Actual scanner rules, hooks, provider schemas, incident procedures, custody policies, authorization records and project tests are unknown. Their absence matters where the remaining contribution could change between applying a fixed treatment and constructing a repair or satisfying an unspecified criterion.
+4. **Normative examples and prose sometimes conflict.** The source supplies no general precedence rule resolving those conflicts. Treating the examples as authoritative only when convenient would produce an unsupported result.
+5. **Several qualitative requirements lack acceptance criteria.** Words such as “descriptive,” “minimal,” “critical,” “sparingly” and “clear” do not establish delegated decision authority. They receive evidence gaps where the missing standard materially affects the task.
+
+The rubric itself does not require an additional capability level or a shared Terraform prerequisite to represent these cases. The remaining limits concern the available evidence and the guide's organization.
+
+The profile is specific to the supplied guide revision and reader conditions. It has no overall skill score.
+
+### Shared level summary
+
+Each level describes the highest kind of contribution the guide leaves to its intended reader for a task result.
+
+| Level | Reader contribution |
+| --- | --- |
+| 1 | Execute fully specified steps. A choice among alternatives is Level 1 only when each complete option is supplied or mechanically derivable and the source declares the options equally acceptable. |
+| 2 | Locate or classify cases, retrieve fixed facts, and apply stated rules. |
+| 3 | Construct a result whose form is open while the source settles its acceptance criteria. |
+| 4 | Set or reconcile acceptance criteria only when the source delegates that authority. |
+
+Derive a skill outcome from the highest level among its tasks. If an Insufficient evidence task or unresolved placement could raise or change that outcome, publish Insufficient evidence and state the supported ceiling, if any. A ceiling limits the supported level without assigning a rating. Unresolved means task placement, applicability, or task boundaries remain open. All four levels remain defined; unused levels are not evidence gaps.
+
+These ratings describe expected work under this guide revision and stated conditions. They do not rate a person or measure ability, experience, difficulty, effort, or time. The skills, evidence, examples and ratings are specific to this repository. Equal levels across languages do not make tasks equivalent. Do not compare, rank, aggregate, or combine outcomes across skills, repositories, or domains.
