@@ -6,1427 +6,1621 @@
 
 - **Status:** Active
 - **Owner:** Repository Maintainers
-- **Last Updated:** 2026-12-22
-- **Scope:** Expected reader contribution when authoring Terraform code and performing the supporting documentation, validation, deployment, and state operations that the guide assigns to those authors.
+- **Last Updated:** 2026-12-31
+- **Scope:** Expected reader contribution for Terraform Writing Style work in `.tf`, `.tfvars`, `.tftest.hcl`, `.tf.json`, `.tftpl` and `.tfbackend` files, including assigned supporting operations.
 
 ## Profile Scope
 
-- **Rubric:** [Reader Capability Rubric for Technical Style Guides](reader-skill-rating-scale.md), Version 1.0.20261222.0. Canonical path PSStyleGuide/docs/reader-skill-rating-scale.md. SHA-256 `47D9679AE9FBFB485D0E3D60D2ACD1E041FFD83C03DD6B0B9C00E3BF4314B478`.
-- **Guide sources:** [Terraform Writing Style](../STYLE_GUIDE.md). Line citations identify the guide at the source revision below.
-- **Incorporated external sources:** [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) defines guide keywords under **Keywords** (22–24). Major upgrades require review of the official version-specific Terraform upgrade guide (**Version Upgrade Requirements**, 222–229); the pinned guide does not supply its title, URL, or applicable version. Provider-specific TFLint plugin versions come from the [TFLint Ruleset Registry](https://github.com/terraform-linters) (**TFLint Configuration**, 4374–4386).
-- **Source revision:** Commit `48bcb8166d9e451fb03c06c6e763a23aa0e77d3e`, tree `79ccb6b5d226979f13d0f07052644c8beee7d603`.
-- **Reader audience:** A typical human author applying the guide to covered Terraform changes in an adopting project. The guide also addresses large language models (LLMs) in its Quick Reference Checklist and Code Authoring Guidelines; this profile is limited to human readers and does not rate LLM capability. See `S`, lines 7–35, 28, and 184–195.
-- **Audience interpretations considered:** Minimal baseline only. The profile includes operations assigned to a human author. It does not assign another person’s custody or approval authority to the reader; obtaining or checking required authorization remains included. See S, State Backup and Recovery, and Scope Exceptions & Deviations from Standards.
-- **Applies:** Covered Terraform files include `.tf`, `.tfvars`, `.tftest.hcl`, `.tf.json`, `.tftpl`, and `.tfbackend`. Apply the relevant scope tags and explicit conditions. Optional tools and surfaces apply with adoption or use as stated. Adopting-repository requirements remain in force. See `S`, lines 7–35.
-- **Shared baseline:** Minimal baseline. The guide establishes no whole-audience Terraform prerequisite. This baseline covers reading the guide, editing covered files, using a spelled-out command and viewing its output, and following an explicit reference. Authoring configuration or knowing how to interpret a Terraform plan is assessed through the applicable task.
-- **Permitted lookups:** Default: available guide sources. Default: assigned or visible check output. Default: public official docs and built-in help for guide-named languages, formats, and tools. Supplied project inputs/requirements are task inputs. Explicit permissions: lock-task CI platforms and TFLint registry versions. See `S`, lines 184–195, 3111–3133, and 4374–4386.
-- **Lookups not permitted:** None stated.
-- **Mandatory methods and workflow constraints:** Run prescribed checks and review auto-fixes before commit; review plans before apply. Follow scoped refactor, import, backup, and bootstrap workflows. Backend and lock-file changes follow the guide's authorization and trigger rules. See `S`, lines 184–195, 1878–1987, 2105–2200, 2710–2754, 2935–2956, 3111–3133, and 4325–4355.
-
-Guide sections: [Quick Reference Checklist](../STYLE_GUIDE.md#quick-reference-checklist), [Resource Configuration](../STYLE_GUIDE.md#resource-configuration), [Module Design](../STYLE_GUIDE.md#module-design), [State Management](../STYLE_GUIDE.md#state-management), [Testing with Terraform Test](../STYLE_GUIDE.md#testing-with-terraform-test), and [Pre-commit Discipline for Terraform](../STYLE_GUIDE.md#pre-commit-discipline-for-terraform).
-
-Validation tasks in this profile arise from S and apply to authors in adopting Terraform projects.
+- **Rubric:** [Reader Capability Rubric for Technical Style Guides](reader-skill-rating-scale.md), Version 1.0.20261231.0. The canonical PSStyleGuide file is `docs/reader-skill-rating-scale.md`, SHA-256 `F2BC9033A60F1E07940CC424CC1EBB43E22393D210C9ABFB799C6F3F348C3B54`.
+- **Guide sources:** [STYLE_GUIDE.md](../STYLE_GUIDE.md), version 2.9.20261130.0; commit `48bcb8166d9e451fb03c06c6e763a23aa0e77d3e`, tree `79ccb6b5d226979f13d0f07052644c8beee7d603`.
+- **Incorporated external sources:** [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html), incorporated under **Keywords**; [HashiCorp `terraform validate`](https://developer.hashicorp.com/terraform/cli/commands/validate), supplied as a lookup summary; and the [TFLint Ruleset Registry](https://github.com/terraform-linters), directed for provider-plugin versions. For a major upgrade, locate and review the applicable official guide. The profile rates the review task. The pinned guide supplies no specific edition or additional implementation duty. Provider recovery references are identified in the relevant skills.
+- **Reader audience:** Human authors of Terraform code. The guide also applies to AI assistants. It establishes no separate guide-contributor audience. See `STYLE_GUIDE.md`, Quick Reference Checklist and Code Authoring Guidelines (Quick Reference).
+- **Audience interpretations considered:** Minimal baseline only.
+- **Applicability conditions:** A means guide-wide Terraform work; M means reusable-module work; R means root configurations or deployments; T means Terraform test files; P means production use; C means completing a Terraform change. A task may also have a narrower condition stated on its skill.
+- **Shared baseline:** Minimal baseline: read the guide, open and edit covered files, run a supplied command and view its output, and follow an explicit reference. No whole-audience Terraform, HCL, Git, cloud, shell, testing, recovery or CI prerequisite is assumed.
+- **Permitted lookups:** Guide sources and available materials, visible assigned check output, and official public documentation (including built-in help) for named languages, formats and tools. Under rubric §5, these are default lookups where sources are silent; explicit restrictions govern their scope. Named organization and project records are inputs where specified; their contents are not supplied by this guide.
+- **Lookups not permitted:** None stated generally. The guide imposes specific handling restrictions for state, recovery, credential and output material.
+- **Mandatory methods and workflow constraints:** Follow the local format, validate, pre-commit, fix-review, commit and push sequence. Apply the separate completion and adopting-project CI checks, and the specialized workflows cited under each skill.
 
 ## Skills
 
-**Notation:** L1–L4 are rubric levels; IE means Insufficient evidence; IE/— means no ceiling; IE/Ln means a ceiling of Level n. S = the repository-local STYLE_GUIDE.md, with each citation naming an exact heading or stable line range; G = guide-based, C = CI-only, M = mixed. G alone uses the Grouping basis; G: S/ names additional guide sections. T numbers are local to a skill. U numbers identify entries under Unresolved Tasks and Task Sets.
-
-Task evidence below shows rating-determining tasks and tasks with evidence gaps. The complete in-scope task inventories remain in the private source assessments; routine lower-level tasks are not repeated here.
-
-| Group | Skill | Applicability conditions | Grouping basis | Skill rating | Determining tasks | Evidence gaps |
-| --- | --- | --- | --- | --- | --- | --- |
-| 2.0 General reader tasks | [Keywords](#skill-keywords) | Profile scope | S | L4 | T1–T2 | None |
-| 2.1 Authoring, versions and formatting | [Code Authoring Guidelines (Quick Reference)](#skill-code-authoring-guidelines-quick-reference) | Profile scope | S | IE/— | T1–T3 | T1–T3 |
-| 2.1 Authoring, versions and formatting | [Terraform Version Requirements](#skill-terraform-version-requirements) | Older-version adoption | S | L2 | T1 | None |
-| 2.1 Authoring, versions and formatting | [Version Upgrade Requirements](#skill-version-upgrade-requirements) | Terraform upgrades | S | IE/— | T1–T3 | T1–T3 |
-| 2.1 Authoring, versions and formatting | [Version Upgrade Requirements — major upgrades](#skill-version-upgrade-requirements--major-upgrades) | Major Terraform upgrades | S | L2 | T1 | None |
-| 2.1 Authoring, versions and formatting | [Indentation Rules](#skill-indentation-rules) | Profile scope | S | IE/— | T3 | T1–T3 |
-| 2.1 Authoring, versions and formatting | [File Encoding](#skill-file-encoding) | Profile scope | S | L2 | T1 | None |
-| 2.1 Authoring, versions and formatting | [File Endings](#skill-file-endings) | Profile scope | S | L1 | T1 | None |
-| 2.1 Authoring, versions and formatting | [Line Length](#skill-line-length) | Profile scope | S | IE/— | T1 | T1 |
-| 2.1 Authoring, versions and formatting | [Blank Lines](#skill-blank-lines) | Profile scope | S | IE/— | T1–T2 | T1–T2 |
-| 2.1 Authoring, versions and formatting | [Comment Style](#skill-comment-style) | Profile scope | S | IE/— | T1 | T1, U1.1, U1.2 |
-| 2.2 Naming and file organization | [Resource Naming](#skill-resource-naming) | Profile scope | S | IE/— | T1 | T1 |
-| 2.2 Naming and file organization | [Variable Naming](#skill-variable-naming) | Profile scope | S | IE/— | T1 | T1 |
-| 2.2 Naming and file organization | [Output Naming](#skill-output-naming) | Profile scope | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Module Naming](#skill-module-naming) | Module | S | L2 | T1 | None |
-| 2.2 Naming and file organization | [Data Source Naming](#skill-data-source-naming) | Profile scope | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Local Value Naming](#skill-local-value-naming) | Profile scope | S | IE/— | T1 | T1 |
-| 2.2 Naming and file organization | [Boolean Naming Patterns](#skill-boolean-naming-patterns) | Profile scope | S | L2 | T1 | None |
-| 2.2 Naming and file organization | [Globally Unique Resource Names](#skill-globally-unique-resource-names) | All, where global uniqueness applies | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Recommended Patterns](#skill-recommended-patterns) | Adoption of `random_id` naming | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [File Organization (Quick Reference)](#skill-file-organization-quick-reference) | Profile scope | S | L2 | T1–T3 | None |
-| 2.2 Naming and file organization | [Provider Configuration File](#skill-provider-configuration-file) | Root | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Backend Configuration](#skill-backend-configuration) | Root | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Partial Backend Configuration](#skill-partial-backend-configuration) | Root using partial configuration | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Variable File Naming Conventions](#skill-variable-file-naming-conventions) | `.tfvars` use | S | L2 | T1 | None |
-| 2.2 Naming and file organization | [Content Guidelines](#skill-content-guidelines) | `.tfvars` use | S | IE/— | T1 | T1 |
-| 2.2 Naming and file organization | [Version Control Guidelines](#skill-version-control-guidelines) | `.tfvars` use | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Terraform Cloud Variable Precedence](#skill-terraform-cloud-variable-precedence) | Terraform Cloud or Enterprise variable management | S | L3 | T1 | None |
-| 2.2 Naming and file organization | [Module Directory Structure](#skill-module-directory-structure) | Module | S | L2 | T1 | None |
-| 2.2 Naming and file organization | [Module Examples](#skill-module-examples) | Module | S | IE/— | T1 | T1 |
-| 2.2 Naming and file organization | [Template Files (.tftpl)](#skill-template-files-tftpl) | Projects using templates | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Variable Documentation Requirements](#skill-variable-documentation-requirements) | Profile scope | S | IE/— | T1 | T1 |
-| 2.3 Variables, outputs and continuous validation | [Variable Type Constraints](#skill-variable-type-constraints) | Profile scope | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Variable Defaults](#skill-variable-defaults) | Profile scope | S | IE/— | T1 | T1 |
-| 2.3 Variables, outputs and continuous validation | [Variable Validation](#skill-variable-validation) | Profile scope | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Output Documentation Requirements](#skill-output-documentation-requirements) | Profile scope | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Sensitive Output Marking](#skill-sensitive-output-marking) | Profile scope | S | L2 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Nullable Variables](#skill-nullable-variables) | Terraform 1.1+ configurations, including variables without an explicit `nullable` attribute | S | L2 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Defensive Attribute Access with try()](#skill-defensive-attribute-access-with-try) | Profile scope | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Common Anti-Patterns to Avoid — defensive access](#skill-common-anti-patterns-to-avoid--defensive-access) | Use of `try()` | S | IE/— | T1 | T1 |
-| 2.3 Variables, outputs and continuous validation | [When to Use check Blocks](#skill-when-to-use-check-blocks) | Projects using `check` blocks | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [When to Use check Blocks — runtime validation](#skill-when-to-use-check-blocks--runtime-validation) | Runtime health or external dependency validation undertaken | S | L3 | T1 | None |
-| 2.3 Variables, outputs and continuous validation | [Best Practices — check blocks](#skill-best-practices--check-blocks) | Modules using `check` blocks | S | IE/— | T1 | T1 |
-| 2.3 Variables, outputs and continuous validation | [Best Practices — assertions](#skill-best-practices--assertions) | Projects using `check` blocks | S | IE/— | T1–T3 | T1–T3 |
-| 2.4 Resource configuration | [Meta-Argument Ordering](#skill-meta-argument-ordering) | Profile scope | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [Argument Ordering](#skill-argument-ordering) | Profile scope | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [Nested Block Placement](#skill-nested-block-placement) | Profile scope | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [Required Tags](#skill-required-tags) | All taggable resources | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [Default Tags Configuration](#skill-default-tags-configuration) | Root | S | L3 | T1 | None |
-| 2.4 Resource configuration | [Local Tags Pattern](#skill-local-tags-pattern) | Profile scope | S | L3 | T1 | None |
-| 2.4 Resource configuration | [Local Tags Pattern — Azure](#skill-local-tags-pattern--azure) | Azure projects | S | L3 | T1 | None |
-| 2.4 Resource configuration | [Local Tags Pattern — GCP](#skill-local-tags-pattern--gcp) | GCP projects that need consistent lowercase label-key enforcement | S/Local Tags Pattern, GCP recommendation | L3 | T1 | None |
-| 2.4 Resource configuration | [Local Tags Pattern — GCP label syntax](#skill-local-tags-pattern--gcp-label-syntax) | GCP label use | S | L2 | T1 | None |
-| 2.4 Resource configuration | [Resource Preconditions](#skill-resource-preconditions) | Terraform 1.2+ resource configurations | S | L3 | T1 | None |
-| 2.4 Resource configuration | [Resource Postconditions](#skill-resource-postconditions) | Terraform 1.2+ resource configurations | S | L3 | T1 | None |
-| 2.4 Resource configuration | [When to Use Each Option](#skill-when-to-use-each-option) | All, subject to supported lifecycle features | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [Common Use Cases — resource timeouts](#skill-common-use-cases--resource-timeouts) | Custom timeouts undertaken | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [When depends_on is Appropriate](#skill-when-depends_on-is-appropriate) | Profile scope | S | L2 | T1 | None |
-| 2.4 Resource configuration | [Module-Level depends_on](#skill-module-level-depends_on) | Configurations calling modules | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [for_each vs count](#skill-for_each-vs-count) | Multiple-instance or conditional resource creation | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [Conditional Resource Creation](#skill-conditional-resource-creation) | Conditional creation using `count` | S | L3 | T1 | None |
-| 2.4 Resource configuration | [Dynamic Blocks](#skill-dynamic-blocks) | Profile scope | S | IE/— | T1 | T1 |
-| 2.4 Resource configuration | [The terraform_data Resource](#skill-the-terraform_data-resource) | Terraform 1.4+ configurations using the described replacement pattern | S | L2 | T1 | None |
-| 2.4 Resource configuration | [Common Anti-Patterns to Avoid — resource expressions](#skill-common-anti-patterns-to-avoid--resource-expressions) | Profile scope | S | IE/— | T1 | T1 |
-| 2.5 Reusable modules and versioning | [Single Responsibility](#skill-single-responsibility) | Module | S | IE/— | T1–T2 | T1–T2 |
-| 2.5 Reusable modules and versioning | [Module Version Constraints](#skill-module-version-constraints) | Module | S | L3 | T1 | None |
-| 2.5 Reusable modules and versioning | [Module Interface Design](#skill-module-interface-design) | Module | S | IE/— | T1–T2 | T1–T2 |
-| 2.5 Reusable modules and versioning | [Minimal Required Inputs](#skill-minimal-required-inputs) | Module | S | IE/— | T1–T2 | T1–T2 |
-| 2.5 Reusable modules and versioning | [Complex Input Types](#skill-complex-input-types) | Module | S | IE/— | T1–T2 | T1–T2 |
-| 2.5 Reusable modules and versioning | [Module Output Design](#skill-module-output-design) | Module | S | L3 | T1 | None |
-| 2.5 Reusable modules and versioning | [Module Versioning](#skill-module-versioning) | Published modules | S | L2 | T1 | None |
-| 2.5 Reusable modules and versioning | [Module Versioning — root consumers](#skill-module-versioning--root-consumers) | Root calling versioned modules | S | L3 | T1 | None |
-| 2.6 Refactoring | [Refactoring with Moved Blocks](#skill-refactoring-with-moved-blocks) | Resource renaming or applicable restructuring, Terraform 1.1+ | S | L2 | T1 | None |
-| 2.6 Refactoring | [Importing Resources with Import Blocks](#skill-importing-resources-with-import-blocks) | Importing existing infrastructure, Terraform 1.5+ | S | L3 | T2 | None |
-| 2.6 Refactoring | [Removing Resources from State with Removed Blocks](#skill-removing-resources-from-state-with-removed-blocks) | Ceasing management, Terraform 1.7+ | S | IE/— | T1 | T1 |
-| 2.6 Refactoring | [State Manipulation Commands](#skill-state-manipulation-commands) | Profile scope | S | L2 | T1 | None |
-| 2.6 Refactoring | [State Manipulation Commands — exceptional use](#skill-state-manipulation-commands--exceptional-use) | Direct manipulation undertaken | S | IE/— | T1–T3 | T1–T3 |
-| 2.7 Backend, state protection and environment separation | [State Security](#skill-state-security) | Root using remote state | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Terraform Cloud, Enterprise, and Alternative Backends](#skill-terraform-cloud-enterprise-and-alternative-backends) | Root using alternative orchestration-managed state | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Terraform Cloud Workspace Configuration](#skill-terraform-cloud-workspace-configuration) | Terraform Cloud workspace selection | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Bootstrap Best Practices](#skill-bootstrap-best-practices) | Root creating state storage | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State Encryption](#skill-state-encryption) | Root using a backend requiring reader configuration | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State Encryption — customer-managed keys](#skill-state-encryption--customer-managed-keys) | Applicable Azure Storage or GCS configurations | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State Locking](#skill-state-locking) | Root using a backend requiring reader configuration | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [No Local State in Production](#skill-no-local-state-in-production) | Production | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State File Exclusion](#skill-state-file-exclusion) | Profile scope | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State Management (Quick Reference) — manual edits](#skill-state-management-quick-reference--manual-edits) | Profile scope | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State File Organization](#skill-state-file-organization) | Remote state storage | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [State Versioning Requirements](#skill-state-versioning-requirements) | Root, production state storage | S | IE/— | T2 | T2 |
-| 2.7 Backend, state protection and environment separation | [State Backup Strategies](#skill-state-backup-strategies) | AWS S3 state storage | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Environment Separation Strategies](#skill-environment-separation-strategies) | Multiple-environment projects | S | IE/— | T1 | T1 |
-| 2.7 Backend, state protection and environment separation | [Recommendation](#skill-recommendation) | Production multienvironment projects | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Directory-Based Approach](#skill-directory-based-approach) | Projects adopting directory separation | S/Directory-Based Approach; Sharing modules across environment directories | L3 | T1–T3 | None |
-| 2.7 Backend, state protection and environment separation | [Directory-Based Approach — cross-repository sharing](#skill-directory-based-approach--cross-repository-sharing) | Directory-separated projects sharing modules across repositories | S | L3 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Resource Targeting](#skill-resource-targeting) | Profile scope | S | L2 | T1 | None |
-| 2.7 Backend, state protection and environment separation | [Resource Targeting — recurrent targeting](#skill-resource-targeting--recurrent-targeting) | Configurations needing regular targeting | S | IE/— | T1 | T1 |
-| 2.7 Backend, state protection and environment separation | [Reviewing Plan Output](#skill-reviewing-plan-output) | Applying Terraform changes | S | IE/— | T1 | T1 |
-| 2.8 Bootstrap migration | [Bootstrap Workflow](#skill-bootstrap-workflow) | root configurations undertaking the stated local-to-remote bootstrap process | S/Applies to root configurations undertaking the stated local-to-remote bootstrap process. Steps 1–4 form one ordered workflow. The backup and read-back results are explicit inputs to later verification steps. General bootstrap practices retain their own home unit | IE/— | T3, T8, T14, T18 | T3, T8, T14, T18 |
-| 2.9 Retained-version access, manual backup and restoration | [Read a retained state version safely](#skill-read-a-retained-state-version-safely) | Undertaking the guide's retained-version discovery or retrieval procedure | S/*State Backup and Recovery → Read a retained state version safely*, numbered procedure, runtime, storage preconditions and supported-input paragraphs. The numbered operations form one source-required sequence. Provider-specific groups below retain their narrower conditions | IE/— | T1–T3 | T1–T3 |
-| 2.9 Retained-version access, manual backup and restoration | [AWS S3](#skill-aws-s3) | AWS retained-version access | S | L2 | T1–T3 | None |
-| 2.9 Retained-version access, manual backup and restoration | [Azure Blob Storage](#skill-azure-blob-storage) | Azure retained-version access | S | L2 | T1–T3 | None |
-| 2.9 Retained-version access, manual backup and restoration | [Google Cloud Storage](#skill-google-cloud-storage) | GCS retained-version access | S | L2 | T1–T3 | None |
-| 2.9 Retained-version access, manual backup and restoration | [HCP Terraform](#skill-hcp-terraform) | HCP discovery | S | L2 | T1–T4 | None |
-| 2.9 Retained-version access, manual backup and restoration | [Read a retained state version safely — unsupported names](#skill-read-a-retained-state-version-safely--unsupported-names) | Object names outside the example subset | S | IE/— | T1 | T1 |
-| 2.9 Retained-version access, manual backup and restoration | [Manual State Backup](#skill-manual-state-backup) | Operations for which the guide calls for a manual state backup | S/Manual State Backup and Read a retained state version safely | IE/— | T1 | T1 |
-| 2.9 Retained-version access, manual backup and restoration | [Risk-triggered Manual Backups](#skill-risk-triggered-manual-backups) | Operations judged risky beyond the named backup cases | S/State Management (Quick Reference) and Manual State Backup | IE/— | T1 | T1 |
-| 2.9 Retained-version access, manual backup and restoration | [Transferred State Backup Verification](#skill-transferred-state-backup-verification) | After a backup transfer and before the destination is used | S/*Manual State Backup*, concluding after-transfer verification requirement | L2 | T1 | None |
-| 2.9 Retained-version access, manual backup and restoration | [Restore a verified recovery point](#skill-restore-a-verified-recovery-point) | Undertaking recovery of state | S/*Restore a verified recovery point*, numbered steps 1–6. This is an ordered workflow. Its selected recovery point, authorization, exclusion and confirmation results are required by the subsequent steps | IE/— | T1–T5 | T1–T5 |
-| 2.10 Cross-stack sharing | [Preferred: Cloud-Native Parameter Stores](#skill-preferred-cloud-native-parameter-stores) | Root sharing data between independent stacks | S | L3 | T1 | None |
-| 2.10 Cross-stack sharing | [Acceptable: terraform_remote_state Data Source](#skill-acceptable-terraform_remote_state-data-source) | Root electing remote-state sharing | S | L3 | T1 | None |
-| 2.10 Cross-stack sharing | [What to Share (and What Not to Share)](#skill-what-to-share-and-what-not-to-share) | Cross-stack sharing | S | L2 | T1–T4 | None |
-| 2.10 Cross-stack sharing | [Cross-Stack Data Sharing Best Practices](#skill-cross-stack-data-sharing-best-practices) | Cross-stack sharing | S | L4 | T1 | None |
-| 2.11 Provider management | [Provider Version Constraints](#skill-provider-version-constraints) | Profile scope | S | L3 | T1 | None |
-| 2.11 Provider management | [Pessimistic Constraints](#skill-pessimistic-constraints) | Profile scope | S | L2 | T1 | None |
-| 2.11 Provider management | [Lock File Management](#skill-lock-file-management) | Terraform configurations using providers | S | L2 | T1–T5 | None |
-| 2.11 Provider management | [Lock File CI Platform Coverage](#skill-lock-file-ci-platform-coverage) | Projects using provider locking and CI platforms | S/Lock File Management | L2 | T1 | None |
-| 2.11 Provider management | [Provider Aliasing](#skill-provider-aliasing) | Multi-region, multi-account or differing-provider-configuration deployments | S | L3 | T1–T2 | None |
-| 2.11 Provider management | [Module Provider Configuration with configuration_aliases](#skill-module-provider-configuration-with-configuration_aliases) | Module accepting multiple provider configurations | S | L2 | T1–T2 | None |
-| 2.11 Provider management | [Module Provider Configuration with configuration_aliases — caller](#skill-module-provider-configuration-with-configuration_aliases--caller) | Calling a module requiring aliases | S | L3 | T1 | None |
-| 2.11 Provider management | [AWS: Assume Role Configuration](#skill-aws-assume-role-configuration) | Cross-account AWS access | S | L3 | T1–T2 | None |
-| 2.11 Provider management | [Cross-Account Pattern Summary — Azure cross-subscription](#skill-cross-account-pattern-summary--azure-cross-subscription) | Cross-subscription Azure deployments | S/Cross-Account Pattern Summary | L2 | T1 | None |
-| 2.11 Provider management | [Security Considerations for Cross-Account Access](#skill-security-considerations-for-cross-account-access) | Cross-account access | S | L3 | T1–T3 | None |
-| 2.11 Provider management | [Security Considerations for Cross-Account Access — module documentation](#skill-security-considerations-for-cross-account-access--module-documentation) | Modules requiring cross-account permissions | S | L3 | T1 | None |
-| 2.11 Provider management | [Security Considerations for Cross-Account Access — third parties](#skill-security-considerations-for-cross-account-access--third-parties) | AWS third-party cross-account grants | S | L2 | T1 | None |
-| 2.12 Secrets, permissions and exposure | [Secret Management](#skill-secret-management) | Profile scope | S | L2 | T1–T2 | None |
-| 2.12 Secrets, permissions and exposure | [No Secret Defaults](#skill-no-secret-defaults) | Profile scope | S | IE/— | T1 | T1 |
-| 2.12 Secrets, permissions and exposure | [Approved Secret Patterns](#skill-approved-secret-patterns) | Projects supplying secrets | S | L3 | T1 | None |
-| 2.12 Secrets, permissions and exposure | [Pattern 3: HashiCorp Vault (Provider-Agnostic)](#skill-pattern-3-hashicorp-vault-provider-agnostic) | Vault pattern adopted | S | L2 | T1 | None |
-| 2.12 Secrets, permissions and exposure | [IAM Policy Guidelines](#skill-iam-policy-guidelines) | IAM policies or resource permissions | S | IE/— | T1 | T1 |
-| 2.12 Secrets, permissions and exposure | [Sensitive Values in Meta-Arguments](#skill-sensitive-values-in-meta-arguments) | Profile scope | S | IE/— | T2 | T2 |
-| 2.12 Secrets, permissions and exposure | [When to Use Ephemeral vs Sensitive](#skill-when-to-use-ephemeral-vs-sensitive) | Terraform 1.10+ sensitive-data handling | S | L2 | T1–T2 | None |
-| 2.12 Secrets, permissions and exposure | [Use Cases for Ephemeral Values — older versions](#skill-use-cases-for-ephemeral-values--older-versions) | Older Terraform configurations needing the described protection | S | IE/— | T1 | T1 |
-| 2.12 Secrets, permissions and exposure | [Sensitive Output Exposure in CLI](#skill-sensitive-output-exposure-in-cli) | CI/CD access to sensitive outputs | S | IE/— | T1–T2 | T1–T2 |
-| 2.13 Scanning and testing | [Security Scanning](#skill-security-scanning) | Development workflows | S | L3 | T1 | None |
-| 2.13 Scanning and testing | [Recommended Tools](#skill-recommended-tools) | New projects adopting Terraform scanning | S | L2 | T1 | None |
-| 2.13 Scanning and testing | [Recommended Tools — existing tfsec workflows](#skill-recommended-tools--existing-tfsec-workflows) | Existing `tfsec` use | S | IE/— | T1 | T1 |
-| 2.13 Scanning and testing | [Pre-commit Integration Example (POSIX-compatible Shell)](#skill-pre-commit-integration-example-posix-compatible-shell) | Security hooks required on native Windows/PowerShell without Git Bash or WSL | S | L3 | T1 | None |
-| 2.13 Scanning and testing | [Test File Naming](#skill-test-file-naming) | Test | S | L2 | T1 | None |
-| 2.13 Scanning and testing | [Test File Location](#skill-test-file-location) | Test | S | L2 | T1 | None |
-| 2.13 Scanning and testing | [Test Block Reference](#skill-test-block-reference) | Test | S | L3 | T1 | U1.5 |
-| 2.13 Scanning and testing | [Negative Test Cases](#skill-negative-test-cases) | Negative test cases | S/Testing (Quick Reference) | L2 | T1 | None |
-| 2.13 Scanning and testing | [Mock Providers](#skill-mock-providers) | Unit testing, Terraform 1.7+ | S | L3 | T1 | None |
-| 2.13 Scanning and testing | [Mock Providers — Terraform 1.6.x](#skill-mock-providers--terraform-16x) | Provider-dependent tests on Terraform 1.6.x | S | L2 | T1 | None |
-| 2.13 Scanning and testing | [Unit Tests](#skill-unit-tests) | Unit tests | S | L3 | T1 | None |
-| 2.13 Scanning and testing | [Testing Alternatives — Terraform Before 1.6](#skill-testing-alternatives--terraform-before-16) | Projects using Terraform before 1.6 | S/Testing with Terraform Test, version note | L2 | T1 | None |
-| 2.13 Scanning and testing | [Native Terraform Test Passing](#skill-native-terraform-test-passing) | Projects using native Terraform tests with Terraform 1.6+ | M: S/"Done" Definition for Terraform Changes, Testing; Testing with Terraform Test; Test Block Reference; Test Assertions; What to Test; adopting-project test definitions | IE/— | T1 | T1 |
-| 2.13 Scanning and testing | [Integration Tests](#skill-integration-tests) | Integration-test work | S | L3 | T1 | None |
-| 2.13 Scanning and testing | [Integration Tests — development cadence](#skill-integration-tests--development-cadence) | Development involving unit tests | S | IE/— | T1 | T1 |
-| 2.13 Scanning and testing | [What to Test](#skill-what-to-test) | Test | S | IE/— | T5 | T5 |
-| 2.13 Scanning and testing | [Module Tests](#skill-module-tests) | Modules | S/Module Tests | L3 | T2–T4 | None |
-| 2.13 Scanning and testing | [Testing Variable Validation](#skill-testing-variable-validation) | Changes with custom variable validation rules | S/Testing Variable Validation | L3 | T1 | None |
-| 2.14 Documentation | [Module README Requirements](#skill-module-readme-requirements) | Module | S | IE/— | T1 | T1 |
-| 2.14 Documentation | [Inline Comment Conventions](#skill-inline-comment-conventions) | Profile scope | S | L3 | T1 | None |
-| 2.14 Documentation | [TODO Comment Format](#skill-todo-comment-format) | All, when adding TODOs | S | IE/— | T1–T2 | T1–T2 |
-| 2.14 Documentation | [Terraform Registry Documentation URLs](#skill-terraform-registry-documentation-urls) | Terraform-related files supporting comments | S | L2 | T1–T3 | None |
-| 2.14 Documentation | [Error Message Best Practices](#skill-error-message-best-practices) | Validation, precondition, postcondition and assertion messages | S | L3 | T1–T2 | None |
-| 2.15 Pre-commit, integration and completion | [Pre-commit Discipline for Terraform](#skill-pre-commit-discipline-for-terraform) | Projects establishing Terraform pre-commit hooks | S | L3 | T1–T4 | None |
-| 2.15 Pre-commit, integration and completion | [Cross-platform Hook Execution](#skill-cross-platform-hook-execution) | Repositories supporting native Windows/PowerShell contributors | S | L3 | T1–T2 | None |
-| 2.15 Pre-commit, integration and completion | [Cross-platform Hook Execution — wrappers](#skill-cross-platform-hook-execution--wrappers) | Projects using validation wrappers | S | IE/— | T1 | T1 |
-| 2.15 Pre-commit, integration and completion | [Cross-platform Hook Execution — shell-based collections](#skill-cross-platform-hook-execution--shell-based-collections) | Third-party shell hook collections adopted | S | L3 | T1 | None |
-| 2.15 Pre-commit, integration and completion | [Pre-commit Workflow](#skill-pre-commit-workflow) | Terraform changes following the guide workflow | S/Workflow, steps 1–6 | IE/— | T2–T3 | T2–T3 |
-| 2.15 Pre-commit, integration and completion | [TFLint Configuration](#skill-tflint-configuration) | Projects adopting the TFLint template | S | L3 | T2 | None |
-| 2.15 Pre-commit, integration and completion | [TFLint Configuration — plugin versions](#skill-tflint-configuration--plugin-versions) | Enabling provider-specific plugins | S | L2 | T1 | None |
-| 2.15 Pre-commit, integration and completion | [CI Workflow Integration](#skill-ci-workflow-integration) | Projects adopting a Terraform CI workflow | S | L3 | T1–T5 | None |
-| 2.15 Pre-commit, integration and completion | [Done — Code Quality](#skill-done--code-quality) | Terraform changes, applicable validation toolchains | S | IE/— | T1 | T1 |
-| 2.15 Pre-commit, integration and completion | [Done — Security](#skill-done--security) | Configured security scanning | S | IE/— | T1 | T1 |
-| 2.15 Pre-commit, integration and completion | [Done — Testing](#skill-done--testing) | Terraform changes | S/"Done" Definition for Terraform Changes, Testing | IE/— | T1 | T1 |
-| 2.15 Pre-commit, integration and completion | [Done — Version Control](#skill-done--version-control) | Terraform changes | S | IE/— | T1 | T1 |
-| 2.15 Pre-commit, integration and completion | [Done — CI/CD](#skill-done--cicd) | Changes with an applicable pipeline | S | IE/— | T1 | T1 |
-| 2.16 Deviations and applicable repository governance | [Applicability and Precedence](#skill-applicability-and-precedence) | Adopting repositories with additional applicable requirements | S | IE/— | T1 | T1 |
-| 2.16 Deviations and applicable repository governance | [Scope Exceptions & Deviations from Standards](#skill-scope-exceptions--deviations-from-standards) | Recording guide deviations | S | IE/— | T2 | T2 |
-| 2.16 Deviations and applicable repository governance | [Scope Exceptions & Deviations from Standards — repository governance](#skill-scope-exceptions--deviations-from-standards--repository-governance) | Proposals affecting repository-wide requirements | S | IE/— | T1 | T1 |
+- **Skill fields:** Each skill heading gives its name and applicability. Its outcome and Home line give the rating and grouping basis. Bold task IDs determine the rating; every Insufficient evidence row is an evidence gap.
+- **Citation keys:** `G` means `STYLE_GUIDE.md`. L counts from document start, H from the named heading and B from the named bold subheading or step. Quick Reference headings: QA Code Authoring Guidelines, QC Continuous Validation, QD Cross-Stack Data Sharing, QF Formatting and Style, QK Security, QM Module Design, QN Naming Conventions, QO File Organization, QP Provider Management, QR Resource Configuration, QS State Management, QT Testing, QV Variable and Output Design, QW Documentation, QX Refactoring. The Home citation applies unless a row specifies a different source.
 
-## Task Evidence
+Each skill below has the stated condition and home unit. Multiple tasks within a home remain separate independently assessable results. Additional relationships are identified where applicable.
 
-### 2.0 General reader tasks
+Unless explicitly marked otherwise:
 
-#### Skill: Keywords
+- Every task is **Guide-based**, with its cited guide requirement supplying the assignment and substantive criteria.
+- A numeric entry is a level. **IE** means **Insufficient evidence, ceiling None established**. The unsettled matters prevent a supported narrower ceiling.
+- **Bold task IDs** are the determining tasks for the skill.
+- Every IE member is an evidence gap. A skill with no IE entry and no identified unresolved influence has no evidence gap.
+- The RFC departure obligation is assessed separately under the Keywords home. The ordinary recommended practices retain their own content criteria.
+- Narrower restatements and checklist repetitions are included in the corresponding complete requirement wherever its boundaries are established.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Evaluate whether a situation-specific reason warrants setting aside a SHOULD or RECOMMENDED practice after weighing its implications** | L4 | G: S/Keywords; RFC 2119 §3 | RFC §3 leaves the exception decision to the reader; no fixed test settles the case. |
-| **T2: Evaluate whether a SHOULD NOT or NOT RECOMMENDED practice may be followed in the circumstances after weighing its implications** | L4 | G: S/Keywords; RFC 2119 §4 | RFC §4 leaves the exception decision to the reader; no fixed test settles the case. |
+## Applicability, authoring and versions
 
-### 2.1 Authoring, versions and formatting
+### Applicability and Precedence — A
 
-#### Skill: Code Authoring Guidelines (Quick Reference)
+**Outcome: Insufficient evidence.** Home `G`, Applicability and Precedence, L14–20. The same unit assigns scope selection and the preservation of applicable outside requirements.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Default to minimal code** | IE/— | G | No minimum-content or removal criterion is established. |
-| **T2: Produce reproducible code** | IE/— | G | The environment and repeatability standard are unknown. |
-| **T3: Produce well-documented code** | IE/— | G | Specific documentation rules exist elsewhere, but the general sufficiency standard is unsettled. |
+| AP1 Apply the guide's tags, explicit conditions and adopted surfaces | Level 2 | Guide-based | Classify the work against the supplied scope rules. L16–18 |
+| **AP2** Preserve compliance with applicable repository-wide requirements | Insufficient evidence; ceiling None established | Guide-based | Their content, extent and acceptance criteria are unknown. L19–20 |
+
+### Keywords and departures from recommendations — A, when departing from a recommended or discouraged practice
 
-#### Skill: Terraform Version Requirements
+**Outcome: Level 4.** Home `G`, Keywords, L22–24, incorporating RFC 2119 §§3–4.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Verify availability of each adopted feature** | L2 | G: S/Terraform Version Requirements, required-version and feature-availability statements | Identify used features and compare their versions with the stated minima or retrieve the relevant fixed fact. |
+| **KW1** Make a situation-specific departure only after understanding and carefully weighing its implications | Level 4 | Guide-based | Decide whether the circumstances and consequences justify departing from the recommendation. Neither incorporated section supplies a deciding threshold. |
 
-#### Skill: Version Upgrade Requirements
+The RFC evidence supports this trade-off. It does not establish that every undefined adjective in the guide is delegated.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Test the upgrade in non-production first** | IE/— | G: S/Version Upgrade Requirements, non-production test requirement | The environment order is fixed, but required upgrade-test coverage and acceptance are unknown. |
-| **T2: Update and commit the lock file after version changes** | IE/— | G: S/Version Upgrade Requirements, lock-file update requirement; Lock File Management, provider regeneration conditions and recommended command | The guide requires this update. It does not state whether the recommended provider-lock command or another method applies when only Terraform itself changes. |
-| **T3: Back up state before every Terraform version upgrade** | IE/— | G: S/Version Upgrade Requirements, “State should be backed up before any version upgrade” | The obligation is explicit, but the guide does not specify an acceptable backup method for every upgrade. The separate manual capture procedure applies only where its own conditions are met. |
+### Code Authoring Guidelines — A
 
-#### Skill: Version Upgrade Requirements — major upgrades
+**Outcome: Insufficient evidence.** Home QA, L184–195.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Review the official upgrade guide** | L2 | G: S/Version Upgrade Requirements, official upgrade-guide requirement | Identify the applicable version's guide and review it. No separate implementation of unspecified external instructions is assigned. |
+| **AU3** Default to minimal code | Insufficient evidence; ceiling None established | Guide-based | The guide supplies no criterion for minimality. L191 |
+| **AU4** Default to reproducible code | Insufficient evidence; ceiling None established | Guide-based | The required reproduction conditions and equivalence standard are unknown. L191 |
+| **AU5** Default to well-documented code | Insufficient evidence; ceiling None established | Guide-based | No complete standard for this additional general quality is established. L191 |
+| AU7 Avoid assuming a default provider and use provider-independent examples when unspecified | Level 3 | Guide-based | Construct an example without an assumed provider. L193 |
+| AU8 Document that provider selection remains necessary | Level 3 | Guide-based | Compose the specified notice. L193 |
 
-#### Skill: Indentation Rules
+The code-secret, sensitive marking, description and state-commit provisions are covered by their more complete requirements below.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| T1: Use two-space indentation | Insufficient evidence (ceiling: L2) | G: S/Formatting and Style; Indentation Rules | The rule is fixed. Full independent coverage by the named formatter across the guide's scope is unknown. Otherwise recognize indentation locations. |
-| T2: Eliminate indentation tabs | Insufficient evidence (ceiling: L2) | G | Same formatter-coverage question for indentation characters. |
-| **T3: Maintain consistent nested indentation** | IE/— | G | The guide gives an example and a width, but no complete standard for additional nesting and alignment cases outside established formatter coverage. |
+### Terraform Version Requirements — A, adopting version-dependent features
 
-#### Skill: File Encoding
+**Outcome: Level 2.** Home `G`, Terraform Version Requirements, L199–218.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Save every file as UTF-8 without BOM** | L2 | G | The required result is fixed, but the reader must supply or retrieve the editor/conversion operation. |
+| **VE1** Verify feature availability for older Terraform versions and respect the stated minimum versions | Level 2 | Guide-based | Identify the feature and compare the supported Terraform version with the supplied requirements. |
 
-#### Skill: File Endings
+Illustrative example versions do not establish a universal Terraform 1.10 minimum.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: End every file with exactly one newline and no trailing blank lines** | L1 | G | The location and operation are fixed. |
+### Version Upgrade Requirements — Terraform upgrades
 
-#### Skill: Line Length
+**Outcome: Insufficient evidence.** Home `G`, Version Upgrade Requirements, L222–229. Backup responsibilities incorporate the separate manual procedure when its trigger applies.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Keep lines within 120 characters subject to the stated exceptions** | IE/— | G | URLs are identifiable, but reasonable string splitting and readability-reducing expression splitting have no settled standard. |
+| **VU1** Test upgrades in a non-production environment first | Insufficient evidence; ceiling None established | Guide-based | Required test coverage and successful-upgrade criteria are unknown. L226 |
+| VU2 Back up state before an upgrade | Level 3 | Guide-based | Arrange a recovery copy before changing versions. Major upgrades additionally invoke the specified manual procedure. L227 |
+| **VU3** Update and commit the lock file after Terraform version changes | Insufficient evidence; ceiling None established | Guide-based | Terraform version changes require an update and commit. The guide does not specify what update meets this duty on a Terraform-only upgrade. L228 and `G`, Lock File Management, “When to regenerate,” B1–3 |
 
-#### Skill: Blank Lines
+### Official upgrade-guide review — Major Terraform upgrades
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Version Upgrade Requirements, L222–229.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Separate logical file sections** | IE/— | G | The relevant section boundaries are undefined. |
-| **T2: Separate related argument groups** | IE/— | G | The grouping criterion is unknown. |
+| **VU4** Review the applicable official upgrade guide | Level 2 | Guide-based | Locate the correct guide for the upgrade and review it. No separate implementation or report is assigned by this statement. |
+
+## Formatting and style
+
+### terraform fmt Compliance — A
 
-#### Skill: Comment Style
+**Outcome: Level 1.** Home G, terraform fmt Compliance, L235–249 and QF. This result applies to all covered Terraform code.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Restrict block comments to sparing use where a single comment is insufficient** | IE/— | G | Neither threshold is defined. The delimiter requirement has a separate placement issue in U1. |
+| **C1** Make Terraform code pass the recursive formatting check without modifications | Level 1 | Guide-based. G, terraform fmt Compliance, L235–249; Workflow, L4346–4355; Done, Code Quality, L4403–4409. | Verify `terraform fmt -check -recursive` passes. Use `terraform fmt -recursive` when formatting is needed. |
 
-### 2.2 Naming and file organization
+### Indentation Rules — A
 
-#### Skill: Resource Naming
+**Outcome: Level 2.** Home `G`, Indentation Rules, H1–6, supported by QF.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Give resources descriptive, purpose-indicating names** | IE/— | G | Examples eliminate some forms, but do not settle descriptive adequacy. |
+| **F1** Use two-space indentation | Level 2 | Guide-based | Recognize indentation levels and apply the width. H3 |
+| **F3** Maintain nested indentation | Level 2 | Guide-based | Identify nested block boundaries and apply the given indentation unit. H5 |
 
-#### Skill: Variable Naming
+The guide explicitly credits `terraform fmt` for equals-sign alignment. It does not establish full automation of every formatting requirement across every covered file type.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Use descriptive variable names** | IE/— | G | No general descriptiveness criterion. |
+### File Encoding — A
 
-#### Skill: Output Naming
+**Outcome: Level 2.** Home `G`, File Encoding, H1–3, QF.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Name outputs after exposed attributes using the ID, ARN, name, endpoint or collection patterns** | L3 | G | Construct the appropriate stem and form. QR and prose differ on obligation strength, but that does not change the contribution. |
+| **F4** Save covered files as UTF-8 without BOM | Level 2 | Guide-based | Supply or retrieve the fixed encoding operation. The guide specifies the resulting encoding. |
 
-#### Skill: Module Naming
+### File Endings — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 1.** Home `G`, File Endings, H1–3, QF.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use lowercase, hyphen-separated module-directory words** | L2 | G | Identify module directory names and apply the specified word form. |
+| **F5** End each file with exactly one newline and no trailing blank lines | Level 1 | Guide-based | Perform the fixed terminal-character edit on all covered files. |
+
+### Line Length — A
 
-#### Skill: Data Source Naming
+**Outcome: Insufficient evidence.** Home `G`, Line Length, H1–7, QF.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Prefix same-type data sources with their purpose when multiple exist** | L3 | G | Identify the groups and compose purpose-based prefixes. |
+| **F6** Respect the 120-character recommendation with the stated string, URL and expression exceptions | Insufficient evidence; ceiling None established | Guide-based | Reasonable splitting and readability loss are undefined. The quick reference also lacks the detailed expression exception. |
 
-#### Skill: Local Value Naming
+### Blank Lines — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Blank Lines, H1–9, QF.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use descriptive local names** | IE/— | G | No descriptive standard is established. |
+| **F8** Separate logical sections | Insufficient evidence; ceiling None established | Guide-based | Logical section boundaries are undefined. H5–7 |
+| F9 Separate resource blocks | Level 2 | Guide-based | Recognize adjacent resource blocks and insert separation. H8 |
+| **F10** Separate related argument groups | Insufficient evidence; ceiling None established | Guide-based | The grouping relationship is unspecified. H9 |
 
-#### Skill: Boolean Naming Patterns
+### Comment Style — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Comment Style, H1–7 and “Multi-line comments,” B1–3. Supporting restatements occur in QF and `G`, Single-Line Comments and Block Comments, H1–3 each.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `enable_`, `is_` or `has_` according to feature, state or presence meaning** | L2 | G: S/Boolean Naming Patterns; Naming Conventions; Variable Naming | Classify each Boolean variable or local and apply the mapped prefix. |
+| F11 Use the prescribed single-line and multi-line comment delimiters | Level 2 | Guide-based | Classify the comment form and apply its delimiter. |
+| F12 Place comments on their own line above the described code | Level 2 | Guide-based | Locate the code to which each comment refers. |
+| **F13** Restrict block comments to sparing use and explanations inadequately served by a single-line comment | Insufficient evidence; ceiling None established | Guide-based | Neither sufficiency nor sparing use receives an acceptance standard. |
 
-#### Skill: Globally Unique Resource Names
+The formatter pass and mandatory change workflow are assessed together later.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Construct globally unique resource names using a random suffix or organization prefix** | L3 | G: S/Resources Requiring Globally Unique Names; Globally Unique Resource Names; Recommended Patterns; Naming Conventions | Construct the actual provider-specific name using one of the expressly named patterns. The guide does not require an independent availability check. |
+## Naming conventions
 
-#### Skill: Recommended Patterns
+### Resource Naming — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Resource Naming, L340–357.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Generate a stable random suffix and integrate it into the provider's naming attribute** | L3 | G | Adapt the generated value and resource naming expression to the actual provider and resource. |
+| N1 Use `snake_case` resource names | Level 2 | Guide-based | Identify resource name elements and apply the fixed convention. |
+| **N2** Give resources descriptive, purpose-indicating names | IE | Guide-based | The primary, same-type and associated-resource patterns and rejected examples inform the same outcome. They leave descriptive alternatives and overlapping cases unsettled. |
 
-#### Skill: File Organization (Quick Reference)
+### Variable Naming — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Variable Naming, L359–369.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Provide `versions.tf` in every Terraform directory** | L2 | G | Identify Terraform directories. |
-| **T2: Place input variables in `variables.tf`** | L2 | G | Locate and classify declarations. |
-| **T3: Place outputs in `outputs.tf`** | L2 | G | Locate and classify outputs. |
+| N4 Use `snake_case` variable names | Level 2 | Guide-based | Identify variable identifiers and apply the convention. |
+| **N5** Use descriptive variable names | IE | Guide-based | The noun, plural, map and reference table guides the same name. Some categories overlap, and acceptable descriptive alternatives are unspecified. N12 covers the separately stated Boolean convention. |
+
+### Output Naming — A
 
-#### Skill: Provider Configuration File
+**Outcome: Insufficient evidence.** Home `G`, Output Naming, H1–11, QN.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Configure the required providers there** | L3 | G | Compose the project-specific provider configuration. |
+| N6 Use `snake_case` for outputs | Level 2 | Guide-based | Recognize output identifiers. |
+| **N7** Match exposed attribute naming patterns | Insufficient evidence; ceiling None established | Guide-based | The table supplies specific ID, ARN, name, endpoint and collection forms. The governing pattern for other exposed attributes and overlapping categories is unknown. QN makes matching mandatory, while the detailed prose recommends it. |
 
-#### Skill: Backend Configuration
+### Module Naming — M
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Module Naming, H1–12, QN.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Configure a remote backend in the permitted location** | L3 | G: S/Remote Backend Configuration; Backend Configuration; State Management | Construct the actual backend configuration, subject to the separately stated platform alternatives. |
+| **N8** Use hyphen-separated lowercase words for module directories | Level 2 | Guide-based | Identify module directories and word boundaries, then apply the form demonstrated by the compliant and non-compliant examples. |
 
-#### Skill: Partial Backend Configuration
+### Data Source Naming — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Data Source Naming, H1–3, “Multiple data sources,” B1–12, QN.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Separate committed static backend settings from runtime values** | L3 | G: S/Partial Backend Configuration; Backend Configuration | Construct the split configuration for the selected backend. |
+| **N9** Prefix multiple data sources with their purpose | Insufficient evidence; ceiling None established | Guide-based | The detailed rule limits multiplicity to the same type. QN leaves that qualification unstated. The examples do not settle a complete purpose-prefix convention. |
+
+### Local Value Naming — A
 
-#### Skill: Variable File Naming Conventions
+**Outcome: Insufficient evidence.** Home `G`, Local Value Naming, H1–3, QN.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use the default, environment or auto-loaded naming form as applicable** | L2 | G: S/Variable File Naming Conventions; Naming Conventions | Classify the intended loading behavior and apply the stated form. |
+| N10 Use `snake_case` for local names | Level 2 | Guide-based | Recognize local identifiers and apply the fixed convention. |
+| **N11** Choose descriptive local names | Insufficient evidence; ceiling None established | Guide-based | No acceptance standard for descriptiveness. |
 
-#### Skill: Content Guidelines
+### Boolean Naming Patterns — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Boolean Naming Patterns, H1–9, QN and `G`, Variable Naming, H5–11.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Exclude other values that should not be committed** | IE/— | G | The additional governing commit-eligibility standard is unknown. |
+| **N12** Use `enable_`, `is_` or `has_` according to boolean meaning | Level 2 | Guide-based | Distinguish feature flags, state checks and presence checks in variables and locals. |
 
-#### Skill: Version Control Guidelines
+### Globally Unique Resource Names — A, resources requiring global uniqueness
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Homes QN and `G`, Globally Unique Resource Names → Recommended Patterns, H1–7. The pattern supplies the method for the checklist result.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Supply templates in place of sensitive files** | L3 | G: S/Version Control Guidelines; Version Control | Construct a customizable template without the sensitive values. |
+| **N13** Incorporate a stable random suffix or organization prefix in globally unique names | Level 3 | Guide-based | Identify the relevant resource and construct a conforming name. The random mechanism has a worked pattern, while the actual name remains open. |
 
-#### Skill: Terraform Cloud Variable Precedence
+## File and directory organization
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Document the organization's variable-management approach in the exceptions section** | L3 | G | Describe the actual approach using the stated precedence information. |
+### File Organization — A
 
-#### Skill: Module Directory Structure
+**Outcome: Level 2.** Home QO, L58–63. These requirements share the checklist home because no more specific guide unit defines their entire guide-wide result.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Include required `variables.tf` and `outputs.tf` files in each module** | L2 | G: S/Module Directory Structure | Identify reusable module directories and supply the two module-specific files. The general `versions.tf` requirement is covered under *File Organization (Quick Reference)*. The documentation file is covered under *Module README Requirements*. |
+| **O1** Provide `versions.tf` in every Terraform directory | Level 2 | Guide-based | Identify Terraform directories and ensure the specified file exists. |
+| **O2** Place input declarations in `variables.tf` | Level 2 | Guide-based | Locate input declarations and use the stated destination. |
+| **O3** Place output declarations in `outputs.tf` | Level 2 | Guide-based | Locate outputs and use the stated destination. |
 
-#### Skill: Module Examples
+### Provider Configuration File — R
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Provider Configuration File, H1–5, QO.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Demonstrate common use cases** | IE/— | G | The boundary of common use is unknown. |
+| **O5** Configure the root providers in that file | Level 3 | Guide-based | Assemble provider configurations from actual deployment requirements. |
+
+### Variable File Naming Conventions — adopting `.tfvars`
 
-#### Skill: Template Files (.tftpl)
+**Outcome: Level 2.** Home `G`, Variable File Naming Conventions, H1–7.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document template variables in comments at the top** | L3 | G: S/Template Files (.tftpl), variable-comment requirement | Compose variable documentation at the specified location. |
+| **O6** Select the automatic-default, environment-specific or automatic-environment filename pattern | Level 2 | Guide-based | Identify the loading purpose and substitute the applicable environment into the supplied form. |
 
-### 2.3 Variables, outputs and continuous validation
+### Variable File Content Guidelines — adopting `.tfvars`
 
-#### Skill: Variable Documentation Requirements
+**Outcome: Insufficient evidence.** Home `G`, Content Guidelines, H1–16.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Explain special considerations** | IE/— | G: S/Variable Documentation Requirements, special-consideration requirement | The standard for which considerations qualify is unknown. |
+| O7 Restrict variable-file content to environment, deployment and non-sensitive override values | Level 2 | Guide-based | Classify supplied values against the stated categories. |
+| O8 Exclude secrets, passwords, hardcoded credentials and tokens | Level 2 | Guide-based | Recognize the prohibited categories and prevent their inclusion. Also `G`, “Done” → Security, H1–5 |
+| **O9** Exclude any other value unsuitable for version control | Insufficient evidence; ceiling None established | Guide-based | The additional suitability standard is unknown. |
 
-#### Skill: Variable Type Constraints
+### Variable File Version Control Guidelines — adopting `.tfvars`
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Version Control Guidelines, H1–12.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Declare an explicit type constraint for every variable** | L3 | G | Construct the constraint corresponding to the input's structure. |
+| **O11** Supply templates in place of sensitive committed files | Level 3 | Guide-based | Construct a template without the actual sensitive values. |
 
-#### Skill: Variable Defaults
+### Terraform Cloud Variable Precedence — Terraform Cloud or Enterprise adoption
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Terraform Cloud Variable Precedence, H1–17.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Give optional variables a default and required variables none** | IE/— | G: S/No Secret Defaults; Variable Defaults | Identify optional and required variables and apply the corresponding rule. For optional sensitive variables, the required default conflicts with the prohibition in *No Secret Defaults*, leaving the acceptable-result set unresolved. |
+| **O13** Document the organization's actual variable-management approach in Scope Exceptions | Level 3 | Guide-based | Determine the approach in use and compose its description. The stated precedence information supports this work. |
 
-#### Skill: Variable Validation
+The loading-order lists themselves do not assign separate reports or calculations.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Express constrained input domains with validation blocks** | L3 | G: S/Variable Validation, validation-block recommendation | Construct conditions for the actual constraints. |
+### Module Directory Structure — M
 
-#### Skill: Output Documentation Requirements
+**Outcome: Level 2.** Home `G`, Module Directory Structure, L683–703; QO. The `versions.tf`, README, examples and tests obligations are covered in File Organization, Module README Requirements, Module Examples and Module Tests.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Supply an output description explaining the exposed value** | L3 | G: S/Output Documentation Requirements, output-description requirement | Identify the output and compose its description. |
+| **MD4a** Supply `variables.tf` even when no variables are declared | Level 2 | Guide-based | Identify a reusable module and its required file. |
+| **MD4b** Supply `outputs.tf` even when no outputs are declared | Level 2 | Guide-based | Identify a reusable module and its required file. |
 
-#### Skill: Sensitive Output Marking
+### Module Examples — M
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Module Examples, H1–7, QO and `G`, Module Directory Structure, H1–20.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Mark sensitive outputs `sensitive = true`** | L2 | G: S/Sensitive Marking Requirements; Variable and Output Design; Sensitive Output Marking, sensitive-output marking rules | Identify sensitive outputs and apply the fixed marking. |
+| O14 Provide an `examples/` directory containing working examples | Level 3 | Guide-based | Construct examples and place them in the specified directory. |
+| O15 Make each supplied example complete and runnable | Level 3 | Guide-based | Construct a self-contained runnable configuration. |
+| **O16** Demonstrate common use cases | Insufficient evidence; ceiling None established | Guide-based | The guide does not establish which use cases count as common. |
+| O17 Include an explanatory README with each example | Level 3 | Guide-based | Write an explanation of the example. |
 
-#### Skill: Nullable Variables
+### Template Files — adopting Terraform template files
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Template Files (.tftpl), H1–7, QO.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Explicitly set null acceptance according to the input's null semantics** | L2 | G: S/Variable and Output Design; Nullable Variables; Quick Reference Checklist | For each covered variable on Terraform 1.1+, determine whether null is meaningful or must be rejected and set the corresponding Boolean, whether or not the attribute was already present. |
+| **O23** Document template variables in comments at the top | Level 3 | Guide-based | Identify the variables and compose documentation for them. |
 
-#### Skill: Defensive Attribute Access with try()
+## Variable and output design
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Use `try()` to obtain potentially absent attributes with a fallback** | L3 | G | Construct the access expression and fallback. |
+### Variable Documentation Requirements — A
 
-#### Skill: Common Anti-Patterns to Avoid — defensive access
+**Outcome: Insufficient evidence.** Home `G`, Variable Documentation Requirements, H1–9, QV, QA and `G`, “Done” → Documentation, H1–6.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document expected failures** | IE/— | G | The scope of failures that must be documented and the necessary explanatory content are unknown. |
+| V1 Supply a description for every variable | Level 3 | Guide-based | Compose the description for the actual variable. |
+| V2 Explain the variable's purpose | Level 3 | Guide-based | State what it is for. |
+| V3 Explain valid values or constraints | Level 3 | Guide-based | Describe the governing values or constraints. |
+| **V4** Explain special considerations | Insufficient evidence; ceiling None established | Guide-based | The guide does not establish which considerations qualify as special. |
 
-#### Skill: When to Use check Blocks
+### Variable Type Constraints — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Variable Type Constraints, H1–5, QV.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use deterministic assertions based on configuration, state and resource attributes** | L3 | G: S/When to Use check Blocks, deterministic-assertion requirement; Best Practices, deterministic assertion bullet | Construct assertions using the permitted values and fixed expected behavior. The narrower Best Practices restatement adds no distinct result. |
-| **T2: Do not introduce network calls in check assertions** | L2 | G: S/When to Use check Blocks, network-call prohibition; Best Practices, matching prohibition | Recognize remote or live-service calls and exclude them. The repeated prohibition is one task. |
+| **V5** Specify an explicit type constraint for every variable | Level 3 | Guide-based | Construct the relevant type expression, including collection and structured forms where required. |
 
-#### Skill: When to Use check Blocks — runtime validation
+### Variable Defaults — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Variable Defaults, H1–3, QV, with the sensitive prohibition in `G`, No Secret Defaults, H1–3.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use dedicated monitoring or observability tooling for that validation** | L3 | G | Implement the validation outside the Terraform check mechanism. The guide does not prescribe a product. |
+| **V6** Give optional variables defaults and omit defaults for required and sensitive variables | Insufficient evidence; ceiling None established | Guide-based | An optional sensitive variable would simultaneously require and prohibit a default. No precedence, categorical exclusion or delegated reconciliation is stated. |
 
-#### Skill: Best Practices — check blocks
+The independent requirement to prohibit sensitive defaults also applies to the prohibition itself, represented by V6's sensitive branch. The guide does not establish a mutually exclusive alternative policy.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Reserve checks for critical invariants outside routine lifecycle validation** | IE/— | G | No criticality boundary is established. |
+### Variable Validation — A
 
-#### Skill: Best Practices — assertions
+**Outcome: Level 3.** Home `G`, Variable Validation, H1–5, QV.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Express assertions with a small number of Boolean expressions** | IE/— | G | No maximum for small is given. |
-| **T2: Avoid large iterations and deeply nested conditionals that materially increase latency** | IE/— | G | Collection size, nesting and latency criteria are unknown. |
-| **T3: Make that statement clear** | IE/— | G | No clarity standard is supplied. |
+| **V7** Express constrained-variable checks in validation blocks | Level 3 | Guide-based | Construct conditions implementing the applicable constraints. The supplied examples demonstrate membership, range and CIDR checks. |
 
-### 2.4 Resource configuration
+### Output Documentation Requirements — A
 
-#### Skill: Meta-Argument Ordering
+**Outcome: Level 3.** Home `G`, Output Documentation Requirements, H1–14, QV, QA and `G`, “Done” → Documentation, H1–6.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Put meta-arguments first** | IE/— | G: S/Meta-Argument Ordering; Argument Ordering | The list includes `lifecycle` first while the example expressly puts it at the end. No precedence or reconciliation instruction. |
+| **V9** Include a description for every output | Level 3 | Guide-based | Compose a description of what the exposed value represents. |
 
-#### Skill: Argument Ordering
+### Sensitive Output Marking — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Sensitive Output Marking, H1–16. QV and “Done” → Documentation repeat the rule. The Sensitive Marking Requirements output example illustrates the narrower case of an output containing secrets.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Group related arguments** | IE/— | G | The relation defining groups is unknown. |
+| **V10** Mark outputs containing sensitive data with `sensitive = true` | Level 2 | Guide-based | Recognize sensitive output content and apply the required setting. The secret-containing example supports this subset and does not define the complete task. |
 
-#### Skill: Nested Block Placement
+### Nullable Variables — Terraform 1.1+ variable work
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Nullable Variables, H1–15, QV.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Place nested blocks after all simple arguments** | IE/— | G: S/Meta-Argument Ordering; Argument Ordering | The supplied conforming forms contradict the stated ordering for `tags`. |
+| V11 Explicitly declare nullability | Level 2 | Guide-based | Recognize variable declarations and add the attribute. |
+| **V12** Select the stated allow-null or reject-null form | Insufficient evidence; ceiling None established | Guide-based | Mandatory rejection is determinate when established. The meaning of a meaningful null and treatment of variables outside the described cases are unsettled. |
+
+### Defensive Attribute Access with `try()` — A
 
-#### Skill: Required Tags
+**Outcome: Level 3.** Home `G`, Defensive Attribute Access with try(), H1–9 and “Difference between `try()` and `can()`,” B1–8, QV.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Supply a human-readable `Name`** | IE/— | G | The readability criterion is unspecified. |
+| **V13** Use defensive `try()` access for possibly missing attributes | Level 3 | Guide-based | Recognize potentially absent attributes and construct a value-producing expression with a fallback. |
 
-#### Skill: Default Tags Configuration
+The illustrative null-handling patterns establish support, with no independent requirement to use every demonstrated function.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Configure provider-level default tagging where supported** | L3 | G: S/Default Tags Configuration, provider-level recommendation | Construct the applicable defaults, observing Azure's limitation and the GCP provider-version condition. |
+## Continuous validation
 
-#### Skill: Local Tags Pattern
+### When to Use check Blocks — adopting `check` blocks
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, When to Use check Blocks, H1–9, with restatements in Best Practices, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Construct computed or merged tags through locals** | L3 | G | Form the common and resource-specific expressions. |
+| **CH1** Construct deterministic assertions using configuration, state or resource information | Level 3 | Guide-based | Devise assertions whose result depends on the permitted information. |
+
+### When to Use check Blocks — runtime validation
 
-#### Skill: Local Tags Pattern — GCP
+**Outcome: Level 3.** Home `G`, When to Use check Blocks, concluding paragraph.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Construct reusable computed or merged label values through locals when consistent lowercase key enforcement is needed** | L3 | G: S/Local Tags Pattern, GCP recommendation | Construct the provider-specific local label values for the project. |
+| **CH4** Use dedicated monitoring for runtime health and external dependency validation | Level 3 | Guide-based; G, When to Use check Blocks, concluding paragraph. | Establish the required validation using dedicated monitoring or observability tooling. |
 
-#### Skill: Local Tags Pattern — Azure
+### check Block Best Practices — adopting `check` blocks
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Continuous Validation with check Blocks → Best Practices, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Define common tags through locals** | L3 | G: S/Default Tags Configuration; Local Tags Pattern | Construct local common tags because the guide states that provider defaults are unavailable. |
+| **CH6** Reserve checks for critical invariants | Insufficient evidence; ceiling None established | Guide-based | Criticality is unspecified. Examples do not establish its threshold. |
+| **CH8** Keep assertion expressions small | Insufficient evidence; ceiling None established | Guide-based | The acceptable number of expressions is unspecified. |
+| **CH9** Avoid large collection iterations | Insufficient evidence; ceiling None established | Guide-based | There is no governing size threshold. |
+| **CH10** Avoid deeply nested conditionals that materially increase latency | Insufficient evidence; ceiling None established | Guide-based | Nesting and material impact standards are absent. |
+| **CH11** Clearly communicate the failed invariant | Insufficient evidence; ceiling None established | Guide-based | The invariant is identifiable, but the additional clarity criterion is undefined. |
+| CH12 State the operator's next action | Level 3 | Guide-based | Compose the corrective action for the actual failure. |
 
-#### Skill: Local Tags Pattern — GCP label syntax
+## Resource configuration
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Use only lowercase letters, digits, underscores and dashes as label-key characters** | L2 | G | Classify label keys and apply the fixed character restriction. |
+### Meta-Argument Ordering — A
 
-#### Skill: Resource Preconditions
+**Outcome: Insufficient evidence.** Home `G`, Meta-Argument Ordering, H1–9 and its explicitly compliant example, “Compliant example,” B1–32, QR. Additional evidence in Nested Block Placement, H1–27.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Validate creation or modification assumptions with lifecycle preconditions** | L3 | G | Construct conditions expressing actual prerequisite relationships. |
+| **R1** Put meta-arguments first | Insufficient evidence; ceiling None established | Guide-based | `lifecycle` is explicitly included as first-position material, while the compliant example puts it last. |
+| R2 Put required arguments before optional arguments | Level 2 | Guide-based | Identify arguments with and without defaults and order the classes. Also `G`, Argument Ordering, H1–7 |
+| **R3** Place nested blocks after all simple arguments | Insufficient evidence; ceiling None established | Guide-based | The prescribed order conflicts with the compliant example's `tags` assignment following a nested block. The separate placement example repeats this sequence. |
 
-#### Skill: Resource Postconditions
+These examples affect the specific properties for which they contradict the written ordering rule.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Validate computed resource state after creation or modification** | L3 | G | Construct conditions expressing the required outcomes. |
+### Argument Ordering — A
 
-#### Skill: When to Use Each Option
+**Outcome: Insufficient evidence.** Home `G`, Argument Ordering, H1–7.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `prevent_destroy` for critical resources** | IE/— | G | Examples identify some cases, but the criticality standard for other resources is unknown. |
+| **R4** Group related arguments | Insufficient evidence; ceiling None established | Guide-based | No grouping relation or test of relatedness is supplied. |
+| **R5** Place `tags` last before nested blocks as the usual arrangement | Insufficient evidence; ceiling None established | Guide-based | The guide does not establish the permitted exceptions to “typically,” and the ordering examples differ. |
 
-#### Skill: Common Use Cases — resource timeouts
+### Required Tags — A, taggable resources
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Required Tags, H1–11, QR.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Restrict custom timeouts to consistently exceeded defaults or longer SLA requirements** | IE/— | G: S/Resource Timeouts; Common Use Cases | SLA-based cases are determinate, but the frequency threshold for consistently exceeding defaults is unknown. |
+| **R6** Supply a human-readable `Name` tag | Insufficient evidence; ceiling None established | Guide-based | Human readability lacks an acceptance criterion. |
+| R7 Supply `Environment` | Level 2 | Guide-based | Identify the deployment environment and provide its value. |
+| R8 Supply `Project` | Level 2 | Guide-based | Identify the project or application name. |
+| R9 Supply `ManagedBy` | Level 2 | Guide-based | Identify the management method. |
+| R10 Supply `Owner` | Level 2 | Guide-based | Identify the responsible team or individual. |
+
+The applicability of these exact mixed-case tag keys to GCP labels is not established. The guide separately describes lowercase label requirements.
+
+### Default Tags Configuration — R
 
-#### Skill: When depends_on is Appropriate
+**Outcome: Level 3.** Home `G`, Default Tags Configuration, H1–5 and final Note, B1, QR and `G`, Provider Configuration File, final Note, B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Avoid explicit resource dependencies when inference suffices, limiting them to the stated hidden, module or timing cases** | L2 | G: S/When depends_on is Appropriate; Explicit Dependencies | Trace relevant references and apply the given exception categories. |
+| **R11** Configure provider-level defaults or the stated provider-specific alternative | Level 3 | Guide-based | Identify provider support and construct the default tagging arrangement. Azure uses locals, with the described GCP alternatives. |
 
-#### Skill: Module-Level depends_on
+### Local Tags Pattern — A, computed or merged tags
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Local Tags Pattern, H1–5 and final Note, B1, QR.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use module-level dependencies sparingly** | IE/— | G | No independent frequency standard. |
+| **R12** Use local values for computed or merged tags | Level 3 | Guide-based | Construct the tag expressions and merge structure. |
+
+### Local Tags Pattern — GCP configurations
 
-#### Skill: for_each vs count
+**Outcome: Level 2.** Home `G`, Local Tags Pattern, opening rule and final Note.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `for_each` or `count` according to the collection and toggle distinctions** | IE/— | G: S/Conditional Resource Creation; When count is Appropriate; for_each vs count; Comparison Table; final selection recommendation | The branches define one selection result. Cases can meet both columns, with no complete precedence for conflicting properties. |
+| **R13** Use lowercase GCP label keys with the stated character set | Level 2 | Guide-based; G, Local Tags Pattern, GCP note. | Identify GCP label keys and apply the supported lowercase characters. |
+| **R14** Use locals when consistent lowercase-key enforcement is needed | Level 2 | Guide-based; G, Local Tags Pattern, GCP note. | Determine whether consistent enforcement is needed and apply the recommended locals approach. |
 
-#### Skill: Conditional Resource Creation
+### Resource Preconditions — applicable Terraform 1.2+ resource work
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Resource Preconditions, H1–5 and “Use cases for preconditions,” B1–5, QR.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Handle absence of the resource** | L3 | G | Construct a safe expression for the absent case. |
+| **R15** Validate applicable resource assumptions before creation or modification | Level 3 | Guide-based | Construct preconditions expressing the actual prerequisites and related-resource requirements. |
 
-#### Skill: Dynamic Blocks
+### Resource Postconditions — applicable Terraform 1.2+ resource work
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Resource Postconditions, H1–5 and “Use cases for postconditions,” B1–5, QR.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Choose dynamic or explicit nested blocks using the variable/repetitive and fixed/small cases** | IE/— | G: S/When to Avoid Dynamic Blocks; When to Use Dynamic Blocks; Dynamic Blocks | Small, sparing use and maintenance burden are not established thresholds. The branches concern the same representation choice. |
+| **R16** Validate expected resource state after creation or modification | Level 3 | Guide-based | Construct conditions checking the expected computed outcomes. |
+
+### When to Use Each Option — A
 
-#### Skill: The terraform_data Resource
+**Outcome: Insufficient evidence.** Home `G`, Lifecycle Block Options → When to Use Each Option, H1–9, QR.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Prefer `terraform_data` over `null_resource` for the described trigger, passing or provisioner roles** | L2 | G: S/The terraform_data Resource; When to Use terraform_data, stated preference | Classify purpose and version availability. |
+| R17 Use creation-before-destruction where downtime is prohibited | Level 2 | Guide-based | Identify the zero-downtime requirement and apply the stated option. |
+| **R18** Protect critical resources from accidental destruction | Insufficient evidence; ceiling None established | Guide-based | The example classes are supplied, but the criticality criterion is incomplete. |
+| R19 Ignore changes to intentionally externally managed attributes | Level 2 | Guide-based | Identify those attributes and include them in the prescribed lifecycle setting. |
+| R20 Trigger replacement on the specified related-resource change | Level 2 | Guide-based | Identify the replacement dependency and use `replace_triggered_by`. |
 
-#### Skill: Common Anti-Patterns to Avoid — resource expressions
+### Resource Timeouts — adopting custom timeouts
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Resource Timeouts → Common Use Cases, H1–11, QR.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Extract overly complex resource expressions into descriptively named locals** | IE/— | G | Neither the extraction threshold nor naming adequacy is settled. |
+| **R21** Restrict custom timeouts to persistent exceedances or longer SLA requirements | Insufficient evidence; ceiling None established | Guide-based | The SLA branch has a factual test. The frequency or evidence needed to establish consistent exceedance is unknown. |
 
-### 2.5 Reusable modules and versioning
+### Explicit Dependencies — A
 
-#### Skill: Single Responsibility
+**Outcome: Level 2.** Homes `G`, Explicit Dependencies, H1–3 and When depends_on is Appropriate, H1–7. These units jointly define the exceptions to the same dependency property. QR and `G`, Common Anti-Patterns to Avoid, H1–10 supply supporting evidence.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Limit a module to one well-defined logical component** | IE/— | G | The guide illustrates boundaries without defining the general component or overbreadth test. |
-| **T2: Compose complex infrastructure from multiple modules** | IE/— | G | The threshold for complex infrastructure is unknown. |
+| **R22** Avoid redundant explicit dependencies and limit their use to the stated non-inferable cases | Level 2 | Guide-based | Trace references, side effects and timing requirements, then apply the supplied distinction. |
 
-#### Skill: Module Version Constraints
+### Module-Level `depends_on` — work involving module calls
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Module-Level depends_on, H1–17, “Best practice,” B1, QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Specify the required Terraform version constraint** | L3 | G | Construct the constraint for the module's actual feature requirements. Provider constraints are assessed under their more complete provider unit. |
+| **R23** Limit module-level dependencies to sparing use when finer dependencies cannot be expressed | Insufficient evidence; ceiling None established | Guide-based | The inferability test is supplied, but no sparing-use standard is given. |
+| R24 Prefer passing data between modules to imposing an avoidable dependency | Level 3 | Guide-based | Construct the corresponding output-to-input connection. |
+
+### `for_each` vs `count` — multiple resource instances
 
-#### Skill: Module Interface Design
+**Outcome: Insufficient evidence.** Home `G`, for_each vs count, H1–3 and Comparison Table, H1–8, QR and `G`, Common Anti-Patterns to Avoid, H1–11.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use consistent variable names across modules** | IE/— | G | The example illustrates one repeated concept but supplies no complete correspondence standard across interfaces. |
-| **T2: Use consistent output naming patterns across modules** | IE/— | G | The cross-module consistency standard is unknown. |
+| **R26** Select iteration form using collection identity, ordering and change behavior | Insufficient evidence; ceiling None established | Guide-based | The table provides useful distinctions but no precedence for overlapping cases that point to different forms, including uniquely identified collections changed only at the end. |
+| R27 Use stable keys for collections subject to reordering | Level 2 | Guide-based | Identify reordering risk and apply the stable-key rule. |
 
-#### Skill: Minimal Required Inputs
+### Conditional Resource Creation — conditionally created resources
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Conditional Resource Creation, H1–5 and “Referencing conditional resources,” B1–19.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Minimize required variables to essential inputs** | IE/— | G | The essential-input test is unknown. |
-| **T2: Supply sensible defaults where possible** | IE/— | G | No general acceptability standard for a sensible default. |
+| **R29** Handle the absent-instance case | Level 3 | Guide-based | Construct a safe reference using a conditional or fallback expression. |
 
-#### Skill: Complex Input Types
+### Dynamic Blocks — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Dynamic Blocks, H1–3, When to Use Dynamic Blocks, H1–7, and When to Avoid Dynamic Blocks, H1–3, QR. The complementary units govern one construction choice.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use object types for complex inputs** | IE/— | G: S/Module Interface Design; Complex Input Types | The boundary identifying complex inputs is unknown. |
-| **T2: Clearly document object structure** | IE/— | G | The illustration supplies content support, but the clarity standard is unknown. |
+| **R30** Choose dynamic or explicit nested blocks under the supplied usage guidance | Insufficient evidence; ceiling None established | Guide-based | Sparing use, small fixed sets, consistency of the pattern and maintenance burden lack settled standards. |
+
+### The `terraform_data` Resource — applicable modern Terraform configurations
 
-#### Skill: Module Output Design
+**Outcome: Level 2.** Home `G`, The terraform_data Resource, H1–3, When to Use terraform_data, H1–5, and Migration from null_resource, final Note, B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Expose only values needed by calling modules** | L3 | G: S/Module Interface Design; Module Output Design | Establish actual consumer requirements and construct the exposed subset. |
+| **R31** Prefer `terraform_data` over `null_resource` for supported replacement and data-passing uses | Level 2 | Guide-based | Identify the use and version support, then select the stated resource type. |
 
-#### Skill: Module Versioning
+The migration illustration does not independently order every existing configuration to migrate.
 
-| Task | Outcome | Basis/source | Reader supplies |
+## Reusable module design
+
+### Single Responsibility — M
+
+**Outcome: Insufficient evidence.** Home `G`, Single Responsibility, H1–11, QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Apply semantic version increments by breaking change, compatible feature or fix/documentation category** | L2 | G | Classify changes and apply their assigned version treatment. |
+| **M1** Give each module one well-defined logical responsibility | Insufficient evidence; ceiling None established | Guide-based | The examples distinguish two designs. They do not define a complete component boundary or what counts as doing too much. |
+| **M2** Compose complex infrastructure from multiple modules | Insufficient evidence; ceiling None established | Guide-based | The trigger for complexity is unknown. |
 
-#### Skill: Module Versioning — root consumers
+### Module Version Constraints — M
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Module Version Constraints, H1–17, QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Pin nonlocal module versions** | L3 | G | Construct the applicable version argument. The example does not mandate its particular version. |
+| **M3** Specify the required Terraform version | Level 3 | Guide-based | Construct a constraint reflecting the module's required capabilities. |
+| **M4** Specify the required providers and their supported versions | Level 3 | Guide-based | Construct provider requirements for the module. The example supplies a structure, without fixing the project's supported versions. |
 
-### 2.6 Refactoring
+The broader provider-constraint property is addressed separately under Provider Management. M4 includes the additional reusable-module interface requirement.
 
-#### Skill: Refactoring with Moved Blocks
+### Module Interface Design — M
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Module Interface Design, H1–13, QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Compare plans before and after the change with intended changes and flag unexpected results** | L2 | G: S/Refactoring with Moved Blocks, plan checks; Reviewing Plan Output | Identify planned actions and changed attributes, compare them with intended changes, and flag unexpected results. The separate disproportionate-change threshold remains under Reviewing Plan Output. |
+| **M5** Use consistent input naming across modules | Insufficient evidence; ceiling None established | Guide-based | The example fixes one synonym contrast. The governing equivalence and naming standard for other inputs are unknown. |
+| **M6** Use consistent output naming across modules | Insufficient evidence; ceiling None established | Guide-based | Cross-module consistency criteria are unspecified. |
+| M7 Document output types | Level 3 | Guide-based | Describe the types actually returned. |
+| M8 Document output formats | Level 3 | Guide-based | Describe the representation of the returned values. |
+
+### Minimal Required Inputs — M
 
-#### Skill: Importing Resources with Import Blocks
+**Outcome: Insufficient evidence.** Home `G`, Minimal Required Inputs, H1–5, Module Interface Design, H3–7 and QM.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Compare the import plan with intended changes and flag unintended results** | L2 | G: S/Importing Resources with Import Blocks, requirements; Reviewing Plan Output | Identify planned import and resource actions, compare them with intended changes, and flag unintended results. |
-| **T2: Construct resource configuration that matches the existing infrastructure** | L3 | G: S/Importing Resources with Import Blocks, Requirements, first bullet | Retrieve the existing resource facts and construct the corresponding Terraform configuration. The source sets the match criterion but does not supply a sufficient mechanical generation method. |
+| **M9** Minimize required variables to essential values | Insufficient evidence; ceiling None established | Guide-based | Essentiality and the accepted minimum are unspecified. |
+| **M10** Supply sensible defaults where possible | Insufficient evidence; ceiling None established | Guide-based | The guide delegates no standard for determining whether a default is sensible. |
 
-#### Skill: Removing Resources from State with Removed Blocks
+### Complex Input Types — M
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Complex Input Types, H1–5, Module Interface Design, H3–7 and QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document the reason in a comment or commit message** | IE/— | G: S/Removing Resources from State with Removed Blocks, Requirements | The source expressly permits either location. It does not define what makes the reason sufficient. |
+| **M11** Use object types for complex inputs | Insufficient evidence; ceiling None established | Guide-based | The category requiring object treatment is unsettled. |
+| **M12** Clearly document the complex input structure | Insufficient evidence; ceiling None established | Guide-based | The example demonstrates attributes and defaults, with no complete clarity or coverage criterion. |
 
-#### Skill: State Manipulation Commands
+### Module Output Design — M
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Module Output Design, H1–24, Module Interface Design, H9–13 and QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Avoid manual state commands in favor of applicable declarative blocks** | L2 | G: S/State Manipulation Commands, declarative-alternative recommendation; Refactoring, applicable block alternatives | Recognize the corresponding declarative operation. |
+| **M13** Expose only necessary caller-facing outputs | Insufficient evidence; ceiling None established | Guide-based | The guide does not establish the complete caller-need standard or how to determine prospective consumer needs. |
+| M14 Avoid exposing an entire resource as a broad output | Level 2 | Guide-based | Recognize the illustrated entire-resource exposure and avoid it. |
+
+### Module Versioning — published reusable modules
 
-#### Skill: State Manipulation Commands — exceptional use
+**Outcome: Level 2.** Home `G`, Module Versioning, H1–7, QM.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document the command with clear rationale in the commit message** | IE/— | G | The adequacy and clarity of the rationale are unknown. |
-| **T2: Obtain second-member review when possible** | IE/— | G | The feasibility boundary and fallback are unknown. |
-| **T3: Verify state consistency afterward** | IE/— | G | No consistency test for the resulting state is specified. |
+| **M15** Use semantic versioning with the stated change categories | Level 2 | Guide-based | Classify breaking changes, backward-compatible additions, fixes and documentation updates and apply the version category. |
 
-### 2.7 Backend, state protection and environment separation
+### Module Versioning — R, externally versioned module calls
 
-#### Skill: State Security
+**Outcome: Insufficient evidence.** Home `G`, Module Versioning, H9–24.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Configure access so only authorized users and roles can access state** | L3 | G: S/State Security; Code Authoring Guidelines (Quick Reference); Least-Privilege Principles | The authorized principals are project inputs to retrieve or verify; construct access controls under the stated least-privilege requirement. |
+| **M16** Pin non-local module versions in root configurations | Insufficient evidence; ceiling None established | Guide-based | The prose calls for pinning while its example supplies a pessimistic range. The acceptable specificity of the pin is unsettled. |
 
-#### Skill: Terraform Cloud, Enterprise, and Alternative Backends
+## Refactoring
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Refactoring with Moved Blocks — resource renames and applicable moves
+
+**Outcome: Insufficient evidence.** Home `G`, Refactoring with Moved Blocks, H1–9 and “Requirements,” B1–5, QX. The ordered verification steps support the same movement workflow.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document the selected backend approach in the exceptions section** | L3 | G | Describe the actual platform-managed arrangement. The omission and `cloud` alternatives do not independently require either form. |
+| X1 Express renames with `moved` blocks instead of manual state commands | Level 2 | Guide-based | Identify corresponding old and new addresses and fill the supplied form. |
+| **X2** Execute and interpret a plan before applying the move | Insufficient evidence; ceiling None established | Guide-based | The command is specified. The complete standard for identifying every unexpected change is unknown. |
+| **X3** Execute and interpret a post-move plan | Insufficient evidence; ceiling None established | Guide-based | Same missing expected-change standard for the resulting configuration. |
+| X4 Retain movement declarations until all environments have migrated | Level 2 | Guide-based | Identify the environments and ascertain migration completion before removal. |
+
+### Importing Resources with Import Blocks — importing existing infrastructure
 
-#### Skill: Terraform Cloud Workspace Configuration
+**Outcome: Level 3.** Home `G`, Importing Resources with Import Blocks, H1–9 and “Requirements,” B1–5, QX.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Construct application and environment tag combinations for precise multi-workspace targeting** | L3 | G | Construct the selector for the intended target set. |
+| **X6** Make the declared resource match the existing infrastructure | Level 3 | Guide-based | Construct a corresponding resource configuration from the actual infrastructure properties. |
 
-#### Skill: Bootstrap Best Practices
+The no-pending-change criterion for the follow-up is explicit. These plan-interpretation tasks use the guide's specified comparison, with the report supplying input.
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Removing Resources from State with Removed Blocks — removal from management
+
+**Outcome: Insufficient evidence.** Home `G`, Removing Resources from State with Removed Blocks, H1–9, “The `lifecycle.destroy` Option,” B1–6 and “Requirements,” B1–5, QX.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document bootstrap instructions in the repository's README or contribution guide** | L3 | G: S/Bootstrap Best Practices, README or contribution-guide recommendation | Compose instructions for the actual process. No particular document layout is required. |
+| X10 Prefer a declarative removal | Level 2 | Guide-based | Identify the address and use the supplied declaration. |
+| X11 Set `destroy = false` when the resource must survive | Level 2 | Guide-based | Apply the explicit consequence distinction. |
+| **X12** Document the reason in a comment or commit message | Insufficient evidence; ceiling None established | Guide-based | The guide specifies the subject and location, but gives no acceptance criterion for the reason itself. |
+
+### State Manipulation Commands — A, refactoring
 
-#### Skill: State Encryption
+**Outcome: Level 2.** Home `G`, State Manipulation Commands, H1–9, QX.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Enable encryption at rest** | L2 | G: S/State Encryption; State Security; AWS Example, encryption-at-rest requirements | Identify whether the backend already supplies encryption, otherwise configure the stated mechanism. |
+| **X13** Avoid direct state manipulation in favor of the relevant declarative block | Level 2 | Guide-based | Classify the operation and use the corresponding declarative form. |
 
-#### Skill: State Encryption — customer-managed keys
+### State Manipulation Commands — necessary exceptional direct commands
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, State Manipulation Commands, “When state commands are necessary,” B1–6. The fresh backup dependency incorporates Manual State Backup.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Configure customer-managed keys for the recommended additional protection** | L3 | G | Construct the provider-specific key arrangement. |
+| **X14** Record a clear rationale in the commit message | Insufficient evidence; ceiling None established | Guide-based | No standard for a clear or adequate rationale. |
+| X15 Verify a fresh backup before execution | Level 2 | Guide-based | Match the backup and current state, observing the incorporated verification procedure. The underlying backup tasks are separately recorded below. |
+| **X16** Obtain second-team-member review when possible | Insufficient evidence; ceiling None established | Guide-based | The boundary of possible review is unknown. |
+| **X17** Verify state consistency afterward | Insufficient evidence; ceiling None established | Guide-based | The source supplies no complete consistency test. |
+
+## State management and deployment
+
+### Backend Configuration — R
 
-#### Skill: State Locking
+**Outcome: Level 3.** Homes `G`, Backend Configuration, H1–5 and final Important note, B1, Remote Backend Configuration, H1–3, QO and QS. These statements define one remote backend result.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Select a locking-capable backend and enable locking** | L2 | G: S/State Locking; AWS Example | Identify support and configure the required locking mechanism where the guide does not establish automatic operation. |
+| **S1** Configure remote state using the permitted backend location or platform arrangement | Level 3 | Guide-based | Assemble the actual backend configuration. The unqualified root requirement remains applicable beyond the team-environment restatement. |
 
-#### Skill: No Local State in Production
+### Partial Backend Configuration — R, choosing how to supply backend values
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 4.** Home `G`, Partial Backend Configuration, H1–5 and “This pattern is useful when,” B1–7.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Keep production state off local storage** | L2 | G: S/No Local State in Production; State Management; State Security, production local-state prohibition | Identify production state and exclude local storage. |
+| **S4** Choose inline replacement or partial configuration according to the team's workflow | Level 4 | Guide-based | The guide declares both approaches valid, identifies workflow considerations and instructs the reader to choose the best fit without settling that trade-off. |
+
+The required outcome under either approach remains supplying actual values. This skill concerns the separately assigned workflow-fit decision.
+
+### Remote Backend Configuration — R, team state management
 
-#### Skill: State File Exclusion
+**Outcome: Insufficient evidence.** Home `G`, Remote Backend Configuration, “Backend requirements,” B1–6, with `G`, State Security → Requirements, H1–6.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Exclude state and related artifacts from commits** | L2 | G | Identify applicable files, including existing tracked artifacts. |
+| **S5** Control state access and restrict it to authorized identities | Insufficient evidence; ceiling None established | Guide-based | The authorized set and the additional standard for appropriate access controls are unavailable. |
 
-#### Skill: State Management (Quick Reference) — manual edits
+### Alternative Backends — R, organizations using platform-managed alternatives
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Terraform Cloud, Enterprise, and Alternative Backends, H1–9 and “When using alternative backends,” B1–11.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Do not manually edit state files** | L2 | G: S/State Management (Quick Reference); State Management | Recognize state files and avoid the prohibited operation. |
+| **S6** Document the adopted backend approach in Scope Exceptions | Level 3 | Guide-based | Compose a description identifying the actual platform-managed arrangement. |
+
+Encryption, locking and version-control exclusion remain applicable where assigned. Automatically fulfilled platform behavior creates no additional manual configuration task.
+
+### Terraform Cloud Workspace Configuration — Terraform Cloud workspace selection
 
-#### Skill: State File Organization
+**Outcome: Level 3.** Home `G`, Terraform Cloud Workspace Configuration, H1–7, “Key differences,” B1–7 and “Common patterns with tags,” B1–7.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Organize backend keys or prefixes by environment and component** | L3 | G | Design the remote path structure. |
+| **S9** Combine application and environment tags for the intended target set | Level 3 | Guide-based | Construct a selector covering the required workspace population. |
 
-#### Skill: State Versioning Requirements
+### Bootstrap Workflow — R, new state infrastructure using the bootstrap procedure
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Homes `G`, Bootstrap Workflow, Steps 1–4, and the manual-backup obligations incorporated in Step 3. The source orders these results and requires their actual outputs as inputs to later steps.
+
+The following citations use each named step as the local anchor.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Enable backend versioning for production** | L2 | G: S/State Versioning Requirements; State Management, production versioning requirement | Apply the prescribed property. |
-| **T2: Determine and apply the required version-retention period** | IE/— | G: S/State Versioning Requirements, version-retention requirement | The adopting organization's requirement and its selection criteria are not supplied. The example range does not define either. |
+| **B1** Provide a dedicated bootstrap configuration initially without an active backend | Insufficient evidence; ceiling None established | Guide-based | The temporary local-state method and the absolute production local-state prohibition have no stated reconciliation for bootstrap performed as production work. Step 1, B1–4, QS and `G`, No Local State in Production, H1–9 |
+| B2 Construct the state-storage resources | Level 3 | Guide-based | Design the actual required storage infrastructure. Step 1, B1–4 |
+| **B6** Protect the migration record | Insufficient evidence; ceiling None established | Guide-based | The required protection standard is unspecified. Step 3, B3 |
+| B7 Exclude other writers to both endpoints through final verification | Level 3 | Guide-based | Arrange exclusion across the actual source and destination. Step 3, B3 and Step 4, B3 |
+| B8 Create and verify a private backup using the local-source substitutions | Level 3 | Guide-based | Carry out the prescribed backup workflow, substituting the verified local source and workspace. Step 3, B3 |
+| **B18** Verify expected lineage and serial for the migration path | Insufficient evidence; ceiling None established | Guide-based | The applicable transformation rules for the Terraform version, backend and path are unknown in the packet. Step 4, B3 |
+| **B21** Review a private plan and resume writers only after successful verification | Insufficient evidence; ceiling None established | Guide-based | The guide does not establish all expected changes for this migration. Step 4, B5 |
+| **B23** Dispose of other local copies only after successful verification and according to retention policy | Insufficient evidence; ceiling None established | Guide-based | The custodian's retention policy is unknown. Step 4, B5 |
+
+The shared backup procedure's reusable tasks are recorded once in its own applicability group below. The bootstrap group includes its expressly assigned local-source adaptation.
 
-#### Skill: State Backup Strategies
+### Bootstrap Best Practices — R, creating state infrastructure
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Bootstrap Best Practices, H1–6, QS.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Enable S3 bucket versioning** | L2 | G | Identify the state bucket and apply the stated status. |
+| **B27** Document the bootstrap process in the repository README or contribution guide | Level 3 | Guide-based | Compose instructions for the actual process. |
 
-#### Skill: Environment Separation Strategies
+### State Encryption — R
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, State Encryption, H1–5 and final Note, B1, QS, QK, `G`, State Security → Requirements, H1–6, Remote Backend Configuration → Backend requirements, B1–6, and “Done” → Security, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Choose and maintain a consistent environment-separation approach** | IE/— | G: S/Environment Separation Strategies; Directory-Based Approach, approach-selection recommendation | The criteria can overlap, with no complete precedence for non-production conflicts or definition of consistency. |
+| **S10** Ensure state is encrypted at rest and enable backend encryption where required | Level 2 | Guide-based | Identify backend behavior and apply the prescribed setting where encryption is not automatic. |
+
+The optional customer-managed-key suggestion does not assign a separate unconditional result.
 
-#### Skill: Recommendation
+### State Locking — R
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, State Locking, H1–5 and final Note, B1, QS and `G`, State Security → Requirements, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Default to directory-based separation** | L2 | G | Apply the prescribed production default. |
+| **S11** Use a locking-capable backend with locking enabled | Level 2 | Guide-based | Determine backend support and enable its specified mechanism when an operation is required. |
 
-#### Skill: Directory-Based Approach
+### No Local State in Production — P
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, No Local State in Production, H1–9, QS and `G`, State Security → Requirements, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Create distinct environment directories with their own configuration and backend files** | L3 | G: S/Directory-Based Approach; Recommended directory structure | Construct the environment-specific directory and configuration layout. |
-| **T2: Extract shared infrastructure into reusable modules** | L3 | G: S/Directory-Based Approach; Sharing modules across environment directories | Design and construct module boundaries for the actual shared infrastructure. |
-| **T3: Call shared modules with environment-specific values** | L3 | G: S/Directory-Based Approach; Example environment configuration; Sharing modules across environment directories | Construct each module call and supply the environment's values. |
-| **T4: Use relative paths for modules within the same repository** | L2 | G: S/Sharing modules across environment directories | Identify repository-local modules and use the prescribed relative source paths. |
+| **S12** Prevent local state use in production | Level 2 | Guide-based | Identify production environments and prevent local state use. |
+
+B1 records the conflicting bootstrap application. A completed production deployment has no stated local-state exception.
 
-#### Skill: Directory-Based Approach — cross-repository sharing
+### State File Exclusion — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, State File Exclusion, H1–25, QS, QA, Remote Backend Configuration → Backend requirements, B1–6 and “Done” → Version Control, H1–5.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Version the shared modules** | L3 | G | Establish version references for the cross-repository modules. |
+| **S13** Keep state and the prescribed related artifacts out of version control | Level 2 | Guide-based | Identify state, backups, crash logs, working directories, override files and CLI configuration. |
+
+The authoring condition concerning explicit requirements does not grant permission to commit state against the absolute prohibition.
+
+### State File Organization — remote state use
 
-#### Skill: Resource Targeting
+**Outcome: Level 3.** Home `G`, State File Organization, H1–5 and final Note, B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Avoid targeted apply except isolated exceptional recovery** | L2 | G | Determine whether the prescribed isolation exception applies. |
+| **S15** Organize remote state keys or prefixes by environment and component | Level 3 | Guide-based | Construct a path structure distinguishing the actual environments and shared components. |
 
-#### Skill: Resource Targeting — recurrent targeting
+### State Versioning Requirements — production state storage
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, State Versioning Requirements, H1–7, QS.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Split the configuration into independently applicable modules** | IE/— | G | The required independent result is stated, but the recurrence threshold triggering this separate restructuring obligation is unknown. |
+| S16 Enable production state-storage versioning | Level 2 | Guide-based | Identify the production backend and enable the versioning facility. |
+| **S17** Define retention according to organizational requirements | Insufficient evidence; ceiling None established | Guide-based | The organization’s retention rules are unknown. The typical duration does not fix the required period. |
+
+### State Backup Strategies — S3 state storage
 
-#### Skill: Reviewing Plan Output
+**Outcome: Level 2.** Home `G`, State Backup Strategies, H1–7.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Investigate disproportionate change counts** | IE/— | G | Large and small change thresholds are undefined. |
-| **T2: Compare planned actions and changed attributes with intended changes and flag unexpected changes before apply and at completion** | L2 | G: S/Reviewing Plan Output, plan symbols and warning signs; Done — CI/CD | Compare actions and changed attributes with intended changes. The same comparison appears in the completion checklist; it has no separate result or rating. Leave disproportionate-count investigation to T1 because its threshold is undefined. |
+| **S18** Enable versioning on the S3 bucket used for state | Level 2 | Guide-based | Locate the relevant bucket and apply the illustrated versioning configuration. |
 
-### 2.8 Bootstrap migration
+The example lifecycle retention policy is explicitly optional.
 
-#### Skill: Bootstrap Workflow
+## State discovery, backup and recovery
 
-**Note:** **Alternative: Partial Backend Configuration** is a permitted implementation route. It supplies the static/runtime split described earlier. Its three listed steps do not assign an independent second migration to every bootstrap user.
+### Read a retained state version safely — adopting the supplied discovery or recovery procedure
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Read a retained state version safely, H1–15, “Supported inputs,” B1. The numbered procedure and setup are linked by mandatory sequence.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Construct dedicated state-storage configuration without an active remote backend** | L3 | G: S/Bootstrap Workflow, Step 1 | Construct the applicable provider resources in the dedicated bootstrap configuration. |
-| **T2: Initialize and apply locally to create state storage** | L1 | G: S/Bootstrap Workflow, Step 2 | Run the supplied commands in the stated directory. |
-| **T3: Use local state temporarily while creating state-storage infrastructure** | IE/— | G: S/Bootstrap Workflow, Steps 1–2; No Local State in Production | The bootstrap steps prescribe temporary local state, while the production rule is absolute and does not state whether this temporary state is outside production. |
-| **T4: Limit migration to one source workspace and an empty destination** | L2 | G: S/Bootstrap Workflow, Step 3 | Identify the source workspace count and destination state. |
-| **T5: Record source and destination identifiers, source lineage and serial, and intended remote target** | L2 | G: S/Bootstrap Workflow, Step 3 | Retrieve the listed facts and write them to the migration record. |
-| **T7: Exclude competing writers from the source and destination** | L3 | G: S/Bootstrap Workflow, Steps 3–4 | Establish and maintain exclusive access to both sides. |
-| **T8: Select suitable private backup storage and create and verify the backup before migration** | IE/— | G: S/Bootstrap Workflow, Step 3; Manual State Backup; Read a retained state version safely, storage preconditions | Apply the local-source substitution and verify the backup. The guide does not define enough storage-suitability evidence to establish whether the location is private. |
-| **T9: Activate the remote backend configuration** | L3 | G: S/Bootstrap Workflow, Step 3 | Construct or restore the applicable backend block. |
-| **T10: Verify effective destination identity and absence of existing state** | L2 | G: S/Bootstrap Workflow, Step 3 | Compare account, state object and workspace with the protected record using read-only checks. |
-| **T11: Migrate only the backed-up workspace to the verified empty destination** | L2 | G: S/Bootstrap Workflow, Step 3 | Run the supplied migration command, classify Terraform's prompt and reject an overwrite, extra workspace or wrong destination. |
-| **T12: Stop and verify backend selection when the migration outcome is uncertain** | L2 | G: S/Bootstrap Workflow, Step 3 | Recognize an uncertain result and verify backend selection before further state operations. |
-| **T13: Compare destination state contents privately with the verified backup** | L2 | G: S/Bootstrap Workflow, Step 4 | Read the destination and compare every listed content category. |
-| **T14: Verify destination lineage and serial against the expected migration result** | IE/— | G: S/Bootstrap Workflow, Step 4 | The expected transformation for the particular Terraform version, backend and migration path is not supplied or identified precisely enough to establish its governing result. |
-| **T15: Record verified destination values alongside source values** | L1 | G: S/Bootstrap Workflow, Step 4 | Copy the already verified destination values into the specified record. |
-| **T16: Review a private plan and resume writers only after successful verification** | L2 | G: S/Bootstrap Workflow, Step 4; Reviewing Plan Output | Compare the plan with the intended migration and apply the stated stop condition. |
-| **T17: Preserve the last verified backup** | L2 | G: S/Bootstrap Workflow, Step 4 | Identify and retain the correct copy. |
-| **T18: Dispose of other local copies only after verification and under custodian retention policy** | IE/— | G: S/Bootstrap Workflow, Step 4 | The applicable retention policy and its disposal criteria are not supplied. |
+| **H4** Use private storage outside unsuitable synchronization, backup and sharing locations | Insufficient evidence; ceiling None established | Guide-based | The complete suitability standard is unknown. H7 |
+| H5 Exclude competing writers and use an isolated incident account where otherwise necessary | Level 3 | Guide-based | Arrange isolation satisfying the stated access condition. H7 |
+| **H15** Retain or dispose of private output under the incident data-handling procedure | Insufficient evidence; ceiling None established | Guide-based | Applicable handling and retention policy is unknown. H13 |
 
-### 2.9 Retained-version access, manual backup and restoration
+### Retained candidate retrieval — S3, Azure Blob or GCS recovery using the supplied procedure
 
-#### Skill: Read a retained state version safely
+**Outcome: Insufficient evidence.** Homes `G`, Read a retained state version safely, H9–15 and Supported inputs, B1, plus the respective provider subsection. The discovery result is a required input to retrieval.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Establish storage isolation beyond the supplied owner/mode checks** | IE/— | G | The guide identifies ACL, mount, synchronization and competing-writer limits without supplying a sufficient test for all of them. |
-| **T2: Retain or dispose of private outputs under the incident procedure** | IE/— | G | The incident data-handling procedure is unknown. |
-| **T3: Validate a recovered candidate with the target Terraform version before use** | IE/— | G | Basic JSON checks are supplied, but the complete acceptance procedure for target-version validation is unknown. |
+| H16 Use the corresponding retrieval block with the identified version and fresh destination | Level 2 | Guide-based | Match the discovery response to the provider-specific retrieval inputs. |
+| **H18** Validate the candidate with the target Terraform version before recovery use | Insufficient evidence; ceiling None established | Guide-based | The guide explicitly distinguishes the basic checks from full validation. It supplies no complete candidate-validation operation or acceptance definition. |
 
-#### Skill: AWS S3
+### AWS S3 retained versions — using that discovery or retrieval method
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, AWS S3 under Read a retained state version safely, H1–5 and “Select a non-null `VersionId`,” B1.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Establish suitable bucket, readable retained version and list/read/KMS permissions** | L2 | G: S | Check type, availability, permissions and archival conditions. |
-| **T2: Supply bucket/key and run discovery for the exact object** | L2 | G: S | Retrieve the inputs and execute the block. |
-| **T3: Select a non-null retained `VersionId` and retrieve it using a fresh destination** | L2 | G: S | Distinguish null versions and preserve the selected ID. |
+| **H19** Use a general-purpose bucket with readable retained versions | Level 2 | Guide-based | Identify bucket type, version retention, archival readability and versioning state. |
+| **H20** Establish the required discovery, retrieval and applicable KMS permissions | Level 2 | Guide-based | Match the operation to the listed permission requirements. |
+| **H21** Exclude null versions and use the exact retained version ID | Level 2 | Guide-based | Select an acceptable version from the listing. |
 
-#### Skill: Azure Blob Storage
+The guide identifies [S3 listing](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-object-versions.html), [retrieval](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html) and [suspended versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersionSuspendedBuckets.html). No additional facts from those pages are assumed.
 
-| Task | Outcome | Basis/source | Reader supplies |
-| --- | --- | --- | --- |
-| **T1: Establish supported non-HNS versioned storage, retained block blob and login permissions** | L2 | G | Classify account, object and authentication prerequisites. |
-| **T2: Discover the specified account/container/blob versions** | L2 | G | Supply the actual identifiers. |
-| **T3: Retrieve the unchanged selected `versionId` without overwriting** | L2 | G | Identify the version and use the fresh destination and prescribed download method. |
+### Azure Blob Storage retained versions — using that method
 
-#### Skill: Google Cloud Storage
+**Outcome: Level 2.** Home `G`, Azure Blob Storage, H1–5 and “Select a `versionId`,” B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Verify readable retained generations and list/get access** | L2 | G | Identify storage and permission facts. |
-| **T2: Discover the exact supported bucket/object** | L2 | G | Classify the input and provide the identifiers. |
-| **T3: Select the exact generation digits and retrieve a new private payload** | L2 | G | Preserve generation identity and recognize the no-clobber skip condition. |
+| **H22** Use the specified version-enabled, supported non-HNS account and retained block-blob versions | Level 2 | Guide-based | Classify account, blob and retained-version support. |
+| **H23** Use an existing login with the required data-plane permissions | Level 2 | Guide-based | Establish the applicable list and read authorization. |
+| **H24** Preserve and use the selected exact version identifier | Level 2 | Guide-based | Recognize the correct listing entry and supply its unchanged value. |
 
-#### Skill: HCP Terraform
+Identified references are [Azure versioning](https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview) and [Azure CLI blob commands](https://learn.microsoft.com/en-us/cli/azure/storage/blob?view=azure-cli-latest).
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Google Cloud Storage retained versions — using that method
+
+**Outcome: Level 2.** Home `G`, Google Cloud Storage, H1–5 and “Select the generation digits,” B1.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Supply permitted host, organization, workspace, workspace ID and bounded page inputs** | L2 | G | Retrieve and validate the inputs. |
-| **T2: Use the private token prompt without exposing the token in history** | L2 | G | Identify the required credential and apply the stated handling method. |
-| **T3: Review private pagination and request additional pages deliberately** | L2 | G | Interpret page information and supply a fresh destination for each request. |
-| **T4: Keep the response private without following returned URLs** | L2 | G | Apply the specified handling restriction to returned data. |
+| **H25** Use retained readable generations and the specified list/get permissions | Level 2 | Guide-based | Identify generation availability and operation-specific authorization. |
+| **H26** Select exact generation digits and require a new private payload | Level 2 | Guide-based | Interpret the qualified object listing and distinguish successful creation from a skipped transfer. |
+
+Identified references are [versioned objects](https://docs.cloud.google.com/storage/docs/using-versioned-objects), [gcloud copy](https://docs.cloud.google.com/sdk/gcloud/reference/storage/cp) and [transfer integrity checks](https://docs.cloud.google.com/storage/docs/data-validation).
 
-#### Skill: Read a retained state version safely — unsupported names
+### HCP Terraform discovery — using the supplied HCP method
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, HCP Terraform, H1–5.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use the provider's native procedure for unsupported names** | IE/— | G | A native route is required, but the particular available procedure and protections are unknown. |
+| **H27** Supply the supported host, workspace identifiers, authorized token and bounded pagination inputs | Level 2 | Guide-based | Retrieve the actual workspace facts and apply the stated bounds. |
+| **H28** Inspect pagination privately and deliberately request another page with fresh storage when needed | Level 2 | Guide-based | Interpret pagination evidence without treating an empty page as universal absence. |
+| **H29** Use private token entry and keep the response confidential | Level 2 | Guide-based | Identify the sensitive input and response, avoid history exposure and use the supplied prompt. |
+
+The reference is the [state-version API](https://developer.hashicorp.com/terraform/cloud-docs/api-docs/state-versions). The guide expressly provides discovery only.
+
+### Manual State Backup — major upgrades, refactors and exceptional state operations
 
-#### Skill: Manual State Backup
+**Outcome: Insufficient evidence.** Homes `G`, Manual State Backup, H1–9 and its final “Record the verified backend” paragraph, B1, incorporating Read a retained state version safely, H5–10. The numbered procedure and the incorporated storage/setup requirements form the assigned workflow.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Determine whether the backup location satisfies the private-storage preconditions** | IE/— | G: S/Read a retained state version safely, storage preconditions; Manual State Backup | The listed checks cannot establish suitability for all shared, privileged, synchronized or remote storage conditions. |
-| **T2: Check the capture status and reject an incomplete backup** | L2 | G: S/Manual State Backup, step 3 | Inspect a nonzero result and do not use the incomplete capture or reuse its directory. |
-| **T3: Record the verified backend, workspace, lineage, serial, capture time and digest** | L2 | G: S/Manual State Backup, recovery-record statement | Retrieve the verified values and copy them into the named recovery record. |
+| MB1 Capture the current snapshot before the identified operations | Level 2 | Guide-based | Identify the triggering work and current snapshot. H3 |
+| MB2 Preserve the last verified backup | Level 2 | Guide-based | Identify the most recent verified recovery copy. H3 |
+| MB3 Prevent printing or logging state | Level 2 | Guide-based | Identify state-bearing outputs and prevent disclosure. H3 |
+| MB4 Use the prescribed runtime, Python, comparison utility, Terraform CLI and provider schemas | Level 2 | Guide-based | Establish the listed prerequisites. H5 |
+| **MB5** Use the required fresh private storage and prescribed setup | Insufficient evidence; ceiling None established | Guide-based | The incorporated storage suitability criterion remains incomplete, as in H4. H5 |
+| MB6 Use an initialized working directory with debug logging disabled | Level 2 | Guide-based | Retrieve the applicable setup and logging operations. H5 |
+| MB7 Match the effective backend, object and workspace to the trusted record, stopping on mismatch | Level 2 | Guide-based | Trace the CLI-to-remote mapping and compare identified facts. H6 |
+| MB8 Set the expected workspace, lineage, serial and fresh destination | Level 2 | Guide-based | Locate the relevant trusted snapshot facts and select a fresh path. H6 |
+| MB9 Supply the independently recorded lowercase digest only for matching pulled bytes | Level 2 | Guide-based | Identify whether the digest exists and represents the same bytes. H6 |
+| **MB11** Inspect nonzero capture results | Insufficient evidence; ceiling None established | Guide-based | The required extent and completion criteria for inspection are unstated. H7 |
+| MB12 Reject incomplete captures and prevent directory reuse | Level 2 | Guide-based | Identify failure or incomplete publication and apply the prohibition. H7 |
+| MB13 Record verified backend, workspace, lineage, serial, capture time and digest | Level 2 | Guide-based | Obtain the actual digest and other fixed facts, then record them. Final paragraph, B1 |
+| **MB14** Protect the recovery record | Insufficient evidence; ceiling None established | Guide-based | The standard for protection of that record is unspecified. Final paragraph, B1 |
+| MB15 Compare transferred and trusted digests before use, respecting byte representations | Level 2 | Guide-based | Establish representation identity and apply the equality test. Final paragraph, B1 |
 
-#### Skill: Risk-triggered Manual Backups
+The supplied capture procedure specifies several checks. It supplies no expectation that the reader implement the Bash functions, Python parsing or digest algorithm.
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Manual backup before risky operations — A, risky operations beyond the specifically enumerated triggers
+
+**Outcome: Insufficient evidence.** Home QS, L134–137, supported by `G`, Manual State Backup, H1–3.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Create a manual state backup before an operation judged risky beyond the named cases** | IE/— | G: S/State Management (Quick Reference); Manual State Backup | The guide does not define the risk threshold or the full set of operations that trigger the procedure. |
+| **MB16** Make a manual backup before other risky operations | Insufficient evidence; ceiling None established | Guide-based | The broader risk classification is undefined. This is a criterion gap concerning operations, with the checklist assignment established. |
+
+### Restore a verified recovery point — undertaking state recovery
 
-#### Skill: Transferred State Backup Verification
+**Outcome: Insufficient evidence.** Home `G`, Restore a verified recovery point, H1–8. The six numbered steps constitute an ordered workflow. Discovery and manual-backup evidence supply its candidate inputs.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Compare the destination digest with the trusted source digest before use** | L2 | G: S/Manual State Backup, concluding after-transfer verification requirement | Identify the transferred backup and its trusted source, compare digests calculated from the same byte representation, and complete the comparison before using the destination. |
+| **RC2** Select and follow only the custodian-approved provider-native recovery procedure | Insufficient evidence; ceiling None established | Guide-based | The authorized procedures and their required operations are unavailable. H3, H8 |
+| **RC6** Account for changes since the selected recovery point | Insufficient evidence; ceiling None established | Guide-based | The guide gives no complete standard for accounting for intervening changes. H5 |
+| RC8 Exclude competing operators, jobs and queued runs | Level 3 | Guide-based | Arrange exclusive access across active writers. H6 |
+| **RC9** Preserve locking, ordinary safety checks and the prescribed direct-writer exclusion procedure | Insufficient evidence; ceiling None established | Guide-based | The environment's safety checks and custodian procedure are unknown. H6 |
+| **RC13** Follow peer-review policy and obtain a peer when available, using solo operation only when permitted | Insufficient evidence; ceiling None established | Guide-based | The governing policy and availability standard are unknown. H7 |
+| **RC17** Review a private plan for unexpected changes before releasing writers | Insufficient evidence; ceiling None established | Guide-based | The complete expected-change standard is unavailable. H8 |
+| **RC18** Stop and inspect uncertain outcomes with the custodian before retrying | Insufficient evidence; ceiling None established | Guide-based | The stop condition is supplied, but the required inspection and retry-clearance criteria are unknown. H8 |
 
-#### Skill: Restore a verified recovery point
+### State editing — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home QS, L135–137.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Account for changes since the selected version** | IE/— | G | No completeness or acceptance standard for this accounting is established. |
-| **T2: Exclude competing writers, including direct-storage clients** | IE/— | G | The required custodian exclusion procedure and sufficient exclusivity evidence are unknown. |
-| **T3: Preserve locking and ordinary safeguards** | IE/— | G | Locking is specified, while the complete set of ordinary safety checks is unknown. |
-| **T4: Meet the environment's peer-review policy** | IE/— | G | The policy governing peer availability and solo authorization is not supplied. |
-| **T5: Execute only the selected authorized restore procedure** | IE/— | G | The actual procedure and its required operations are unknown. |
-| **T6: Review the private plan for unexpected changes before releasing writers** | L2 | G: S/Restore a verified recovery point, Step 6; Reviewing Plan Output | Compare planned actions with the intended recovery result and apply the stated stop condition. |
-| **T7: Stop and inspect the actual backend with the custodian when the outcome is uncertain** | L2 | G: S/Restore a verified recovery point, Step 6 | Recognize uncertainty and inspect the resulting state before any retry. The guide does not assign a separate safe-retry decision. |
+| **S19** Never manually edit state files | Level 2 | Guide-based | Recognize state material and avoid the prohibited edit. |
 
-### 2.10 Cross-stack sharing
+## Environment, targeting and plan review
 
-#### Skill: Preferred: Cloud-Native Parameter Stores
+### Environment Separation Strategies — multiple-environment work
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Homes `G`, Environment Separation Strategies, H1–5, Workspace-Based Approach → “When workspaces are appropriate,” B1–6, Directory-Based Approach → “When directory separation is preferred,” B1–7.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Publish and consume shared configuration using the recommended cloud-native mechanism** | L3 | G: S/Preferred: Cloud-Native Parameter Stores; Cross-Stack Data Sharing | Construct the actual publication and consumption expressions. |
+| **E1** Adopt a consistent environment-separation strategy using the stated considerations | Insufficient evidence; ceiling None established | Guide-based | The guidance supplies cases for each approach but no complete standard for consistency or resolution of competing conditions. |
+
+### Directory-Based Approach — adopting directory separation
 
-#### Skill: Acceptable: terraform_remote_state Data Source
+**Outcome: Level 3.** Home `G`, Directory-Based Approach, H1–5 and “Sharing modules across environment directories,” B1–6.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document the coupling implications of using remote state** | L3 | G: S/Acceptable: terraform_remote_state Data Source; Cross-Stack Data Sharing | Describe the actual dependency between the configurations. |
+| **E2** Provide distinct environment directories, configurations and backend configurations | Level 3 | Guide-based | Construct the environment-specific organization. |
+| **E3** Extract shared infrastructure into reusable modules under `modules/` | Level 3 | Guide-based | Identify shared infrastructure and restructure it into reusable modules. |
+| **E4** Call shared modules with environment-specific values | Level 3 | Guide-based | Assemble the corresponding calls and inputs. |
 
-#### Skill: What to Share (and What Not to Share)
+### Directory-Based Approach — modules shared across repositories
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Directory-Based Approach → “Sharing modules across environment directories,” B1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Restrict shared data to the described configuration and reference categories** | L2 | G | Classify IDs, names, ARNs, endpoints and nonsensitive context. |
-| **T2: Exclude credentials and secrets from parameter stores and remote-state sharing** | L2 | G: S/What to Share (and What Not to Share); Cross-Stack Data Sharing | Identify excluded values and mechanisms. |
-| **T3: Exclude complete resource objects** | L2 | G | Recognize full-object exposure. |
-| **T4: Exclude internal implementation details** | L2 | G | Identify internal rather than published interface values. |
+| **E6** Version modules used across repositories | Level 2 | Guide-based | Identify cross-repository use and apply a module version. |
 
-#### Skill: Cross-Stack Data Sharing Best Practices
+### Environment separation recommendation — P
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Environment Separation Strategies → Recommendation, H1–3.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Establish the parameter naming scheme** | L4 | G: S/Cross-Stack Data Sharing Best Practices, naming-scheme requirement; Cross-Stack Data Sharing example | The author is expressly instructed to establish the convention governing acceptable parameter names. The example supplies one possible scheme, with no mandatory scheme or settling rule. |
+| **E7** Default to directory-based production separation | Level 2 | Guide-based | Identify production use and select the specified default approach. |
 
-### 2.11 Provider management
+### Resource Targeting — A
 
-#### Skill: Provider Version Constraints
+**Outcome: Insufficient evidence.** Home `G`, Resource Targeting, H1–13, QS and `G`, Common Anti-Patterns to Avoid, H1–9.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Constrain every provider to the required version set** | L3 | G: S/Provider Version Constraints; Module Version Constraints | Determine the applicable compatibility requirements and construct constraints. |
+| E8 Avoid targeted apply outside exceptional isolated recovery | Level 2 | Guide-based | Recognize the stated isolated-recovery condition and avoid normal use. |
+| **E9** Split configurations into smaller independent units when targeting is regularly needed | Insufficient evidence; ceiling None established | Guide-based | The frequency triggering restructuring and the acceptable size are undefined. |
+
+### Reviewing Plan Output — before applying Terraform changes
 
-#### Skill: Pessimistic Constraints
+**Outcome: Insufficient evidence.** Home `G`, Reviewing Plan Output, H1–21, “Best practice,” B1, and QS.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Prefer `~>` and select precision according to the intended update boundary** | L2 | G: S/Pessimistic Constraints; Provider Management | Apply the stated minor/major update distinction. The separate range/exact recommendations do not prohibit this preference's stated alternatives. |
+| PL1 Verify that planned creations and destructions are intentional | Level 2 | Guide-based | Interpret the supplied symbols and compare effects with intended work. |
+| PL2 Check destruction for possible data loss | Level 2 | Guide-based | Identify affected resources and whether data would be lost. |
+| PL3 Review in-place attribute changes | Level 2 | Guide-based | Locate and interpret the attributes under the stated symbol. |
+| **PL4** Investigate replacements and consider lifecycle measures | Insufficient evidence; ceiling None established | Guide-based | The necessary investigation result and lifecycle-choice standard are incomplete. |
+| **PL5** Investigate unexpected destructive actions, untouched-resource changes and disproportionate change sets | Insufficient evidence; ceiling None established | Guide-based | Disproportionate scope and adequate investigation lack complete criteria. |
+| **PL6** Verify that no unexpected plan changes remain | Insufficient evidence; ceiling None established | Guide-based | The broader acceptance standard extends beyond the supplied symbol table and examples. |
 
-#### Skill: Lock File Management
+## Cross-stack data sharing
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Preferred cloud-native parameter stores — R, cross-stack sharing
+
+**Outcome: Level 3.** Home `G`, Preferred: Cloud-Native Parameter Stores, H1–5, AWS: SSM Parameter Store, “Publishing values,” B1–5 and “Consuming values,” B1–5, QD.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Keep `.terraform.lock.hcl` in version control** | L2 | G: S/Provider Management (Quick Reference), lock-file requirement; Lock File Management, version-control rule | Identify the provider lock file and include it in version control. |
-| **T2: Update the lock file when provider versions change** | L2 | G: S/Lock File Management, provider-version update requirement and recommended command | Identify a provider-version change and update the tracked lock file. `terraform providers lock` is the recommended method, not a separate task. |
-| **T3: Regenerate the lock file only for intentional provider-version changes, provider additions/removals, or added execution platforms** | L2 | G: S/Code Authoring Guidelines (Quick Reference), lock-file authorization; Lock File Management, regeneration conditions | Determine whether regeneration is expressly required; when required, confirm it follows an intentional provider-version change, provider addition/removal, or addition of an execution platform. Removing a platform alone and changing only the Terraform version are not listed triggers. |
-| **T4: Avoid `terraform init -upgrade` without provider-update intent** | L2 | G: S/Lock File Management, `terraform init -upgrade` warning | Identify provider-update intent and avoid an unintended upgrade. |
-| **T5: Review lock-file diffs after regeneration** | L2 | G: S/Lock File Management, post-regeneration instruction | Inspect the lock-file diff against the intended update before committing. T1 records the separate version-control requirement; no broader diff-acceptance criterion is supplied. |
+| **D1** Publish and consume cross-stack configuration using the preferred cloud-native mechanism | Level 3 | Guide-based | Construct the producer and consumer arrangements for the applicable cloud platform. |
+
+### Remote-state data source — R, choosing remote-state sharing
 
-#### Skill: Lock File CI Platform Coverage
+**Outcome: Level 3.** Home QD, L141–143, with `G`, Acceptable: terraform_remote_state Data Source, H1–5.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Include hashes for every CI platform used (SHOULD)** | L2 | G: S/Lock File Management | Identify actual CI platforms and use the corresponding `terraform providers lock` flags. |
+| **D2** Document the coupling implications of remote-state sharing | Level 3 | Guide-based | Describe the actual producer, consumer and resulting interdependence. |
 
-#### Skill: Provider Aliasing
+### What to Share — cross-stack data sharing
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, What to Share (and What Not to Share), H1–16, QD.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Define provider configurations and aliases for the required distinctions** | L3 | G | Construct the necessary configurations. |
-| **T2: Bind resources to their intended provider configurations** | L3 | G | Construct the actual provider references. |
+| D3 Exclude credentials and secrets from parameter stores and remote-state sharing | Level 2 | Guide-based | Recognize prohibited information and prevent publication through these mechanisms. |
+| D4 Exclude entire resource objects | Level 2 | Guide-based | Identify whole-resource exposure. |
+| **D5** Keep internal implementation details private | Insufficient evidence; ceiling None established | Guide-based | The boundary of what counts as internal is unspecified. |
+| **D6** Use appropriately controlled dedicated secret managers for shared secrets | Insufficient evidence; ceiling None established | Guide-based | The guide does not settle the additional standard for proper access controls. |
+
+### Cross-Stack Data Sharing Best Practices — cross-stack sharing
 
-#### Skill: Module Provider Configuration with configuration_aliases
+**Outcome: Insufficient evidence.** Home `G`, Cross-Stack Data Sharing Best Practices, H1–6.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Declare expected configurations in `required_providers.configuration_aliases`** | L2 | G | Locate the prescribed declaration. |
-| **T2: Include every provider alias used by the module** | L2 | G: S/Module Provider Configuration with `configuration_aliases`, required module alias list | Identify the aliases and list them. |
+| D7 Document published values and formats | Level 3 | Guide-based | Compose the explicit interface contract. |
+| **D8** Establish consistent parameter naming | Insufficient evidence; ceiling None established | Guide-based | The example does not establish the required consistency rule or delegate its acceptance standard. |
+| D9 Version published contracts | Level 3 | Guide-based | Construct the contract-version information for the published interface. |
+| **D10** Consider compatibility when changing published values | Insufficient evidence; ceiling None established | Guide-based | The required compatibility test and acceptable consequences are unspecified. |
+| D11 Prefer independently applicable consumers after initial setup | Level 3 | Guide-based | Design sharing that avoids a continuing apply-order dependency. |
 
-#### Skill: Module Provider Configuration with configuration_aliases — caller
+## Provider management
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Provider Version Constraints — A
+
+**Outcome: Insufficient evidence.** Homes `G`, Provider Version Constraints, H1–14, Pessimistic Constraints, H1–12, QP. The units prescribe forms for the same provider-version result.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Map caller configurations to the expected aliases** | L3 | G: S/Module Provider Configuration with `configuration_aliases`, caller mapping requirement | Construct the correspondence despite potentially different names. |
+| PR1 Constrain provider versions in `versions.tf` | Level 3 | Guide-based | Construct a version constraint reflecting the required compatibility range. |
+| **PR2** Select the recommended pessimistic, exact or range form | Insufficient evidence; ceiling None established | Guide-based | The general major-range instruction and the pessimistic instruction overlap without a complete precedence rule. Exact reproducibility has its stated use case. |
+
+### Lock File Management — A, projects with provider locks
 
-#### Skill: AWS: Assume Role Configuration
+**Outcome: Level 2.** Home `G`, Lock File Management, H1–9 and “When to regenerate,” B1–3, QP, QA and `G`, “Done” → Version Control, H1–5.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use temporary `assume_role` access in preference to static credentials** | L3 | G: S/AWS: Assume Role Configuration, temporary-credential recommendation | Construct the required role configuration. |
-| **T2: Provide target-role trust permitting the source principal** | L3 | G | Construct the trust relationship naming the permitted account, role or user. |
+| **PR3** Commit `.terraform.lock.hcl` | Level 2 | Guide-based | Identify the lock file and supply the Git operation. |
+| **PR4** Update after provider version changes using the recommended explicit lock command | Level 2 | Guide-based | Identify intentional changes and execute the prescribed tool operation. |
+| **PR5** Include hashes for the platforms used in CI | Level 2 | Guide-based | Identify the actual CI platform set and supply the corresponding flags. |
+| **PR6** Regenerate only for listed changes | Level 2 | Guide-based | Identify an intentional provider-version change, provider addition or removal, or new execution platform. |
+| **PR7** Avoid `terraform init -upgrade` unless intending a provider update | Level 2 | Guide-based | Identify update intent before using the operation. |
+| **PR8** Review regenerated differences and commit the updated lock | Level 2 | Guide-based | Locate the changed entries and review the differences before committing. |
 
-#### Skill: Cross-Account Pattern Summary — Azure cross-subscription
+### Provider Aliasing — multi-region, multi-account or distinct provider configurations
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Provider Aliasing, H1–11 and “Passing providers to modules,” B1–12, QP.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use separate providers with the required subscription identifiers** | L2 | G | Identify subscriptions and apply the mapped configuration pattern. |
+| **PR9** Define aliased provider instances for the required configurations | Level 3 | Guide-based | Construct the actual provider configurations and aliases. |
+| **PR10** Assign the appropriate configurations to affected resources and module calls | Level 3 | Guide-based | Construct the associations corresponding to the target regions, accounts or configurations. |
 
-#### Skill: Security Considerations for Cross-Account Access
+### Module Provider Configuration — M, accepting multiple provider configurations
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Module Provider Configuration with configuration_aliases, H1–5 and “Key requirements,” B1–5, QM.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Prefer short-lived credentials over static keys** | L3 | G: S/Security Considerations for Cross-Account Access, short-lived credential requirement | Implement the selected temporary credential mechanism. |
-| **T2: Restrict cross-account identities to permissions needed for their tasks** | L3 | G: S/Security Considerations for Cross-Account Access, least-privilege requirement | Construct the rights needed by the actual identity. |
-| **T3: Enable logging that identifies role assumption or impersonation** | L3 | G: S/Security Considerations for Cross-Account Access, audit-logging requirement | Construct the relevant audit configuration. |
+| **PR11** Declare `configuration_aliases` in `required_providers` | Level 2 | Guide-based | Identify modules accepting multiple configurations and use the prescribed declaration. |
+| **PR12** Include every provider alias used within the module | Level 2 | Guide-based | Locate alias references and populate the complete list. |
+
+### Module Provider Configuration — callers of modules requiring aliases
 
-#### Skill: Security Considerations for Cross-Account Access — module documentation
+**Outcome: Level 3.** Home `G`, Module Provider Configuration with configuration_aliases → “Calling module with provider mappings,” B1–16 and “Key requirements,” B1–5.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document the required cross-account pattern in the module README** | L3 | G: S/Security Considerations for Cross-Account Access, module README requirement | Describe the module's actual access arrangement. |
+| **PR13** Map caller provider configurations to the module's expected aliases | Level 3 | Guide-based | Construct the caller-to-module mapping. Identical names are unnecessary. |
 
-#### Skill: Security Considerations for Cross-Account Access — third parties
+### AWS Assume Role Configuration — AWS cross-account access
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, AWS: Assume Role Configuration, H1–5 and “IAM trust relationship requirement,” B1–3.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `external_id`** | L2 | G: S/Security Considerations for Cross-Account Access; AWS Example, third-party `external_id` requirement | Identify applicable third-party grants and supply the required identifier. |
+| **PR14** Prefer temporary access through `assume_role` | Level 3 | Guide-based | Construct the required role-based provider configuration. |
+| **PR15** Supply a trust policy allowing the source principal to assume the target role | Level 3 | Guide-based | Construct the appropriate trust relationship. |
 
-### 2.12 Secrets, permissions and exposure
+### Security Considerations for Cross-Account Access — cross-account patterns
 
-#### Skill: Secret Management
+**Outcome: Level 3.** Home `G`, Security Considerations for Cross-Account Access, H1–9.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Keep secrets and hardcoded sensitive credentials out of Terraform code** | L2 | G: S/Prohibited Patterns; Secret Management, secret and credential prohibitions | Identify prohibited values and locations. |
-| **T2: Keep secrets out of version control** | L2 | G | Identify secret-bearing content before committing. |
+| **PR17** Prefer short-lived role or impersonation credentials over static keys | Level 3 | Guide-based | Construct access using the platform's indicated temporary-credential mechanism. |
+| **PR18** Limit roles and service accounts to required permissions | Level 3 | Guide-based | Construct permissions restricted to the actual tasks. |
+| **PR19** Enable auditing of assuming and impersonating identities | Level 3 | Guide-based | Configure logging that records the specified identity activity. |
 
-#### Skill: No Secret Defaults
+### Cross-account module documentation — M, requiring cross-account permissions
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Security Considerations for Cross-Account Access, H1–9.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Omit defaults on sensitive variables** | IE/— | G: S/No Secret Defaults; Variable Defaults | Identify sensitive variables and apply the prohibition. For optional sensitive variables, this conflicts with the required default, leaving the acceptable-result set unresolved. |
+| **PR20** Document the cross-account access pattern in the module README | Level 3 | Guide-based | Explain the applicable cross-account requirements. |
+
+### Third-party cross-account access — AWS third-party access
 
-#### Skill: Approved Secret Patterns
+**Outcome: Level 2.** Home `G`, Security Considerations for Cross-Account Access, H1–9.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Supply secrets through environment variables or secret managers** | L3 | G: S/Approved Secret Patterns, permitted delivery methods | Construct a permitted delivery mechanism for the actual secret. The patterns provide alternative implementations of a settled delivery restriction. |
+| **PR21** Use `external_id` for third-party access | Level 2 | Guide-based | Recognize third-party access and supply the corresponding identifier. |
 
-#### Skill: Pattern 3: HashiCorp Vault (Provider-Agnostic)
+## Security
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Secret Management — A
+
+**Outcome: Level 2.** Home `G`, Secret Management, H1–3, Prohibited Patterns, H1–15, QK, QA and `G`, “Done” → Security, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use the actual secret path with `/data/` for KV v2 and the stated key access** | L2 | G | Identify the engine version, path and key. |
+| **K1** Prevent secrets, API keys, tokens and hardcoded sensitive information from appearing in code | Level 2 | Guide-based | Recognize sensitive content and prevent hardcoding. |
+| **K2** Prevent secrets from entering version control | Level 2 | Guide-based | Identify secret-bearing material and exclude it from commits. |
+
+The broader state and `.tfvars` obligations remain independently assessable properties of those artifacts.
 
-#### Skill: IAM Policy Guidelines
+### Approved Secret Patterns — A, supplying secrets
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home QK, L154–156 and `G`, Approved Secret Patterns → Pattern 1, H1–8, Pattern 2, H1–15, Pattern 3, H1–10. The patterns supply alternative means for one required secret-delivery result.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Avoid wildcard actions except when truly needed** | IE/— | G: S/IAM Policy Guidelines, wildcard-action exception | No governing test defines the broader exception. |
+| **K3** Provide secrets using environment variables or a secret manager | Level 3 | Guide-based | Construct the applicable secret-delivery arrangement without hardcoding the secret. |
+
+The environment-variable examples require actual provider and secret identifiers. They are not established as complete, mechanically applicable outputs for arbitrary work.
+
+### HashiCorp Vault — adopting the illustrated Vault pattern
 
-#### Skill: Sensitive Values in Meta-Arguments
+**Outcome: Level 2.** Home `G`, Pattern 3: HashiCorp Vault (Provider-Agnostic), H1–12.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use nonsensitive identifiers and restrict sensitive references to resource attributes** | L3 | G | Construct a key/value representation satisfying the detailed requirement for keys and exposed count values. |
-| **T2: Apply the prohibition on sensitive values in `for_each` and `count` expressions** | IE/— | G: S/Security (Quick Reference); Sensitive Values in Meta-Arguments | The Quick Reference prohibits sensitive values in either expression. The detailed section specifies sensitive-key and count exposure restrictions and demonstrates deriving a nonsensitive expression from a sensitive input. These sources support different acceptable configurations; no governing interpretation or ceiling is established. |
+| **K4** Customize the secret path and apply the stated KV-version path distinction | Level 2 | Guide-based | Identify the actual Vault location and key-value engine version. |
 
-#### Skill: When to Use Ephemeral vs Sensitive
+### IAM Policy Guidelines — A, IAM and resource permissions
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, IAM Policy Guidelines, H1–8, Least-Privilege Principles, H1–3, QK and `G`, “Done” → Security, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Apply `ephemeral` when a value must not persist in state** | L2 | G: S/When to Use Ephemeral vs Sensitive | Classify values by the stated persistence need and apply the attribute. The separate sensitive-marking requirement is recorded in U1.3; this row does not infer a combined treatment when both needs apply. |
-| **T2: Keep ephemeral values out of resource arguments that persist to state** | L2 | G: S/When to Use Ephemeral vs Sensitive; Ephemeral Values | Identify persistent resource arguments and apply the explicit prohibition. |
+| K5 Grant only permissions required for the actual work | Level 3 | Guide-based | Construct a policy restricted to the required actions and resources. |
+| K6 Apply resource-level restrictions where supported | Level 3 | Guide-based | Identify supported restrictions and construct the corresponding scope. |
+| **K7** Avoid wildcards except when truly needed | Insufficient evidence; ceiling None established | Guide-based | The guide provides examples of excess permission, without a complete exception standard for necessity. |
+| K8 Use conditions to restrict access further | Level 3 | Guide-based | Construct conditions implementing the intended access limitations. |
 
-#### Skill: Use Cases for Ephemeral Values — older versions
+### Sensitive Values in Meta-Arguments — A
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Sensitive Values in Meta-Arguments, H1–9 and “Correct pattern,” B1–21, QK.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Implement additional state protection** | IE/— | G: S/Use Cases for Ephemeral Values; Ephemeral Values | The additional controls beyond the existing state requirements are unknown. |
+| **K9** Exclude sensitive values from `for_each` expressions and keys | Insufficient evidence; ceiling None established | Guide-based | QK prohibits sensitive values in the expression generally. The detailed rule focuses on keys, while its correct pattern derives values from a sensitive map. The acceptable expression boundary is unsettled. |
+| K11 Use non-sensitive identifiers and confine sensitive value references to resource attributes in the described pattern | Level 3 | Guide-based | Construct a non-sensitive addressing structure and separate attribute access. |
+
+### When to Use Ephemeral vs Sensitive — Terraform 1.10+ sensitive-value handling
 
-#### Skill: Sensitive Output Exposure in CLI
+**Outcome: Level 2.** Home `G`, When to Use Ephemeral vs Sensitive, H1–9 and Use Cases for Ephemeral Values, H1–9.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Prefer external secret managers for highly sensitive values** | IE/— | G: S/Sensitive Output Exposure in CLI, highly-sensitive-value recommendation | The heightened-sensitivity boundary is unknown. |
-| **T2: Restrict consideration of `nonsensitive()` to explicitly necessary, understood exposure** | IE/— | G | The required understanding of consequences has no operational acceptance test. |
+| **K12** Select sensitive or ephemeral handling according to the required persistence behavior | Level 2 | Guide-based | Determine whether the value must be state-tracked or must avoid persistence. |
+| **K13** Exclude ephemeral values from persisted resource arguments | Level 2 | Guide-based | Identify the persistence behavior of the consuming argument. |
 
-### 2.13 Scanning and testing
+### Earlier-version sensitive handling — older Terraform versions requiring equivalent protection
 
-#### Skill: Security Scanning
+**Outcome: Insufficient evidence.** Home `G`, Use Cases for Ephemeral Values, final Note, B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Integrate a security scanner into development** | L3 | G: S/Recommended Tools, scanner-integration recommendation | Construct an integration providing the stated scanning capability. The table does not require simultaneous use of every listed tool. |
+| K14 Use `sensitive = true` in the stated earlier-version case | Level 2 | Guide-based | Identify version support and use the prescribed marking. |
+| **K15** Implement additional state protection measures | Insufficient evidence; ceiling None established | Guide-based | The additional controls and their adequacy are unknown. |
 
-#### Skill: Recommended Tools
+### Sensitive Output Exposure in CLI — CI/CD accessing sensitive outputs
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Sensitive Output Exposure in CLI → “CI/CD Security Implications,” B1–9 and “Best practices,” B1–6, QK.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `trivy`** | L2 | G | Identify the new-project condition and use the recommended scanner. |
+| K18 Deliver sensitive values directly to consumers without intermediate logging | Level 3 | Guide-based | Construct a suitable consumer connection. |
+| **K20** Prefer external secret managers for highly sensitive values | Insufficient evidence; ceiling None established | Guide-based | The additional high-sensitivity classification is undefined. |
+| **K22** Restrict consideration of `nonsensitive()` to explicit need and understood implications | Insufficient evidence; ceiling None established | Guide-based | The source gives no acceptance standard for sufficient understanding of the implications. |
 
-#### Skill: Recommended Tools — existing tfsec workflows
+### Security Scanning — development workflow
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Security Scanning, H1–3 and Recommended Tools, H1–10.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Plan migration to `trivy`** | IE/— | G: S/Recommended Tools, `trivy` migration recommendation | The intended destination is fixed, but the required contents or acceptance of the migration plan are unknown. |
+| **K23** Integrate Terraform security scanning into development | Level 3 | Guide-based | Construct an integration using a suitable listed or otherwise supported development workflow. |
+
+This general integration task does not establish a passing scan's substantive rules.
 
-#### Skill: Pre-commit Integration Example (POSIX-compatible Shell)
+### Recommended Tools — new projects
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Recommended Tools, final Note, B1.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Provide cross-platform repository-local wrappers** | L3 | G | Construct wrappers that avoid the prohibited shell assumptions. The more general wrapper properties apply separately below. |
+| **K24** Prefer Trivy for new-project Terraform scanning | Level 2 | Guide-based | Identify the project condition and select the recommended scanner. |
+
+### Recommended Tools — existing `tfsec` workflows
 
-#### Skill: Test File Naming
+**Outcome: Level 3.** Home `G`, Recommended Tools, final Note, B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `.tftest.hcl` filenames** | L2 | G | Recognize files intended as Terraform tests and apply the extension. |
+| **K25** Plan migration from `tfsec` to Trivy | Level 3 | Guide-based | Construct a transition plan for the existing integration. |
 
-#### Skill: Test File Location
+## Testing
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Module Tests — M
+
+**Outcome: Insufficient evidence.** Home `G`, Module Tests, L714–720. See Test File Naming and Location for file rules, and T24 for the broader completion requirement.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Place test files in the module's preferred `tests/` directory, recognizing the shown alongside-configuration alternative** | L2 | G: S/Test File Location; Testing (Quick Reference) | Identify the module and apply the preferred location; the guide expressly shows the alongside-configuration alternative. |
+| O18 Supply corresponding module tests | Level 3 | Guide-based | Construct tests for the module using the stated test location options. |
+| O19 Cover valid and invalid inputs | Level 3 | Guide-based | Construct cases for both input classes. |
+| **O20** Validate critical outputs | IE | Guide-based | The guide does not say which outputs are critical. The same assertions can also satisfy T24 when both apply. |
 
-#### Skill: Test Block Reference
+### Test File Naming — T
 
-**Note:** U1.5 records an unresolved home unit for the same Level 3 assertion task. This skill remains Level 3 under T1 if the task is placed here.
+**Outcome: Level 2.** Home `G`, Test File Naming, H1–7, QT and `G`, Module Tests, H1–7.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Provide at least one named `run` scenario per test file** | L3 | G: S/Basic Test Structure; Test Structure; Test Block Reference, `run` row | Construct a scenario in the required form. U1.5 records the assertions-per-run placement issue. |
+| **T1** Use `.tftest.hcl` for Terraform tests | Level 2 | Guide-based | Identify Terraform test files and apply the specified extension. |
+
+### Test File Location — T
 
-#### Skill: Negative Test Cases
+**Outcome: Level 2.** Home `G`, Test File Location, H1–5 and “Alternative,” B1–13, QT.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `expect_failures` for negative tests** | L2 | G: S/Testing (Quick Reference) | Identify negative test cases and use `expect_failures` for the expected failures. |
+| **T2** Prefer the module `tests/` directory, with the documented alongside-configuration alternative | Level 2 | Guide-based | Identify the relevant module and place its test files in a stated location. |
 
-#### Skill: Mock Providers
+### Test Block Reference — T
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Test Block Reference, H1–9, QT.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Configure mock providers for unit testing without real infrastructure** | L3 | G | Construct the mocked values needed by the tested configuration. |
+| **T3** Include at least one run scenario in every test file | Level 3 | Guide-based | Construct a run for the actual configuration. The minimum is fixed, while its scenario is open. |
 
-#### Skill: Mock Providers — Terraform 1.6.x
+### Test Assertions — T
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Test Assertions, H1–5, Test Block Reference, H1–9 and QT.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use real credentials or skip provider-dependent tests on Terraform 1.6.x** | L2 | G: S/Mock Providers, version note | Identify Terraform version and provider dependency, then use one expressly permitted treatment. |
+| **T4** Include at least one assertion in each run | Level 3 | Guide-based | Construct an assertion expressing a testable condition for that run. |
+
+The omitted example assertion does not establish an exception to the guide's mandatory assertion requirement.
 
-#### Skill: Unit Tests
+### Testing Variable Validation — applicable validation rules
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Testing Variable Validation, H1–5, What to Test, H1–8, QT and “Done” → Testing, H1–5.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Exercise configuration logic** | L3 | G | Construct tests of the relevant configuration behavior. |
+| **T5** Test custom variable validation, including rejected and accepted input behavior | Level 3 | Guide-based | Construct cases that exercise the validation rules and their expected behavior. |
+
+The completion requirement supplies an unqualified testing obligation when validation rules exist.
+
+### Negative test cases — T, negative tests
 
-#### Skill: Testing Alternatives — Terraform Before 1.6
+**Outcome: Level 2.** Home QT, L172–174, supported by `G`, Testing Variable Validation, H1–16.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Consider an external testing framework when native test support is unavailable** | L2 | G: S/Testing with Terraform Test, version note | Identify the Terraform version and consider Terratest or another external framework. |
+| **T6** Use `expect_failures` to identify expected failures | Level 2 | Guide-based | Identify the expected failing objects and express their references in the shown mechanism. |
 
-#### Skill: Module Tests
+### Mock Providers — unit testing without real infrastructure, Terraform 1.7+
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Mock Providers, H1–7, QT.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T2: Supply corresponding module tests** | L3 | G: S/Module Tests | Construct test scenarios and assertions for the module's behavior. |
-| **T3: Cover valid module inputs** | L3 | G: S/Module Tests | Construct accepted-input cases and assertions. |
-| **T4: Cover invalid module inputs** | L3 | G: S/Module Tests | Construct rejected-input cases and assertions. |
+| **T7** Use mock provider configurations for unit testing | Level 3 | Guide-based | Construct the mocks and required data responses for the subject under test. |
 
-#### Skill: Testing Variable Validation
+### Mock Providers — Terraform 1.6.x provider-dependent tests
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 2.** Home `G`, Mock Providers, H1–5.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Test valid and invalid behavior for custom variable-validation rules** | L3 | G: S/Testing Variable Validation, Testing (Quick Reference), and Done — Testing | Construct inputs and expected failure references for the actual validation predicates. |
+| **T8** Use real credentials or skip provider-dependent tests | Level 2 | Guide-based | Identify provider dependence and apply one of the expressly permitted treatments. |
+
+### Unit Tests — unit-test work
 
-#### Skill: Integration Tests
+**Outcome: Level 3.** Home `G`, Unit Tests, H1–9, QT.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Exercise actual infrastructure creation and destruction** | L3 | G | Construct the applicable infrastructure-behavior scenario. |
-| **T2: Run integration tests in CI or before releases** | L2 | G: S/Integration Tests, Best Practice; Basic Test Execution | Select a stated execution point and run the supplied integration-test workflow. |
+| **T11** Test configuration logic rather than provider implementation behavior | Level 3 | Guide-based | Construct tests checking the configuration's intended logic. |
 
-#### Skill: Integration Tests — development cadence
+“Fast execution” is descriptive in this list and supplies no independent performance target.
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Integration Tests — integration-test work
+
+**Outcome: Level 3.** Home `G`, Integration Tests, H1–10, QT.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Run unit tests frequently during development** | IE/— | G | Neither frequency nor a prescribed triggering condition is given. |
+| **T13** Exercise actual infrastructure behavior with valid credentials and real-resource creation and destruction | Level 3 | Guide-based | Construct the real-infrastructure integration scenario and its resource lifecycle. |
+
+### Unit-test execution frequency — unit-test development
 
-#### Skill: What to Test
+**Outcome: Insufficient evidence.** Home `G`, Integration Tests, “Best Practice,” B1.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T5: Test boundary and edge cases** | IE/— | G: S/What to Test | The guide assigns boundary and edge-case testing but does not define the required coverage. |
+| **T15** Run unit tests frequently during development | Insufficient evidence; ceiling None established | Guide-based | The execution frequency is unspecified. The supplied command does not resolve that criterion. |
 
-### 2.14 Documentation
+### What to Test — T
 
-#### Skill: Module README Requirements
+**Outcome: Level 3.** Home `G`, What to Test, H1–19. Variable-validation coverage is recorded in T5.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Provide a minimal working usage example** | IE/— | G: S/Module README Requirements, working-example requirement | Runnable use is identifiable, but the minimum sufficient example is not defined. |
+| **T16** Cover computed values | Level 3 | Guide-based | Construct checks for the expected expression and local-value results. |
+| **T17** Cover expected resource attributes | Level 3 | Guide-based | Construct resource configuration assertions. |
+| **T18** Cover output values | Level 3 | Guide-based | Construct output assertions against expected results. |
+| **T19** Cover module integration | Level 3 | Guide-based | Construct scenarios exercising interacting modules. |
+| **T20** Cover boundary conditions | Level 3 | Guide-based | Construct edge cases for applicable configuration limits. |
 
-#### Skill: Inline Comment Conventions
+### Critical-output testing — C, applicable outputs
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, “Done” → Testing, H1–5, supported by Module Tests, H1–7.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Explain reasons rather than merely restating code** | L3 | G: S/Inline Comment Conventions, why-not-what recommendation | Compose the rationale for the described decision. |
+| **T24** Ensure critical outputs are tested for the completed change | Insufficient evidence; ceiling None established | Guide-based | The broader completion criterion does not identify which outputs are critical. |
+
+Module Tests assigns overlapping coverage in O20. Existing tests can satisfy both requirements when both apply. Variable-validation coverage and a passing native test run are separate responsibilities.
+
+### Older-version testing alternatives — pre-1.6 Terraform projects requiring tests
 
-#### Skill: TODO Comment Format
+**Outcome: Insufficient evidence.** Home `G`, Testing with Terraform Test, H1–5.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Provide username or team attribution under the applicable rule** | IE/— | G | No rule settles when the latter satisfies the username recommendation. |
-| **T2: Supply context for the TODO** | IE/— | G | The necessary contextual content is unspecified. |
+| **T25** Consider an external testing framework on older Terraform versions | Insufficient evidence; ceiling None established | Guide-based | The guide names an example but supplies no selection or assessment criterion, and the completion checklist still specifies the native test command. |
 
-#### Skill: Terraform Registry Documentation URLs
+## Documentation and comments
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Module README Requirements — M
+
+**Outcome: Insufficient evidence.** Home `G`, Module README Requirements, H1–9, with the README Template, H1–35, QO and QW. The listed properties jointly define the required README.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use `latest` in the prescribed provider or module documentation position** | L2 | G: S/Terraform Registry Documentation URLs, navigation-comment rule | Identify URLs in navigation comments, classify provider/module paths and replace only the version segment. |
-| **T2: Allow pinned navigation references only in labeled examples illustrating this noncompliance** | L2 | G: S/Terraform Registry Documentation URLs, labeled noncompliance-example exception | Apply the stated documentation exception. |
-| **T3: Preserve intentional executable version pinning** | L2 | G: S/Terraform Registry Documentation URLs, executable-configuration exception | Distinguish executable configuration and lock file content from navigation comments. |
+| W2 Describe what the module does | Level 3 | Guide-based | Compose a description of its responsibility. |
+| **W3** Supply a minimal working usage example | Insufficient evidence; ceiling None established | Guide-based | The working-example requirement is identifiable. The additional minimality criterion is undefined. |
+| W4 Document Terraform and provider version requirements | Level 3 | Guide-based | Assemble a requirements presentation from actual constraints. |
+| W5 Document all inputs with descriptions | Level 3 | Guide-based | Construct a complete input presentation. Optional generation is not established as sufficient for every required property. |
+| W6 Document all outputs with descriptions | Level 3 | Guide-based | Construct a complete output presentation. |
+
+### Module documentation maintenance — C, applicable module changes
 
-#### Skill: Error Message Best Practices
+**Outcome: Level 3.** Home `G`, “Done” → Documentation, H1–6.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Tell the user how to correct the failure** | L3 | G: S/Error Message Best Practices, corrective-instruction requirement | Compose a corrective instruction for the actual failed condition. |
-| **T2: Reference valid choices or acceptable ranges** | L3 | G: S/Error Message Best Practices, valid-choice and acceptable-range requirement | Compose the relevant options or range into the explanation. |
+| **W7** Update the applicable module README for the change | Level 3 | Guide-based | Revise the relevant module information to reflect the change. |
 
-### 2.15 Pre-commit, integration and completion
+### Inline Comment Conventions — A
 
-#### Skill: Pre-commit Discipline for Terraform
+**Outcome: Level 3.** Home `G`, Inline Comment Conventions, H1–3, QW.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Include Terraform formatting checks** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the hook integration around the named formatter. |
-| **T2: Include Terraform validation** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the validation hook. |
-| **T3: Include TFLint** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the lint hook. |
-| **T4: Include the optional recommended security scan** | L3 | G: S/Pre-commit Discipline for Terraform | Construct the applicable scanner integration. |
+| **W8** Explain the reason for code through inline comments | Level 3 | Guide-based | Compose explanations of the underlying purpose or rationale. |
 
-These hook configuration tasks apply to authors establishing a pre-commit toolchain. The guide does not assign a separate duty to install unavailable tools.
+### TODO Comment Format — A, TODO comments
 
-#### Skill: Cross-platform Hook Execution
+**Outcome: Insufficient evidence.** Home `G`, TODO Comment Format, H1–8, QW.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Provide cross-platform hooks without unjustified POSIX assumptions** | L3 | G | Construct a compatible execution arrangement respecting explicitly required runtimes. |
-| **T2: Prefer local hooks or wrappers in an already required runtime** | L3 | G | Construct the local implementation around the repository's runtime requirements. |
+| **W9** Use the standardized TODO attribution format | Insufficient evidence; ceiling None established | Guide-based | QW specifies a username. The standardized examples also show a team identifier. The permissible attribution set is unsettled. |
+| **W10** Include context for each TODO | Insufficient evidence; ceiling None established | Guide-based | Required context and adequacy are unspecified. |
 
-#### Skill: Cross-platform Hook Execution — wrappers
+### Terraform Registry Documentation URLs — A, comment-based Registry references
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Terraform Registry Documentation URLs, H1–11, QW.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Fail with clear installation guidance for missing tools** | IE/— | G | Failure and installation advice are required, but message clarity is undefined. |
+| W11 Use `latest` in the specified provider or module version-segment position | Level 2 | Guide-based | Locate navigation comments, distinguish URL types, replace the version segment and preserve the remainder. |
+| W12 Preserve intentionally pinned executable configuration | Level 2 | Guide-based | Distinguish executable references and lock entries from navigation comments. |
+| **W13** Limit pinned documentation-comment examples to clearly labeled non-compliant demonstrations | Insufficient evidence; ceiling None established | Guide-based | The guide supplies examples but no complete standard for the clarity of the required label. |
 
-#### Skill: Cross-platform Hook Execution — shell-based collections
+### Error Message Best Practices — validation, precondition, postcondition and assertion messages
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Error Message Best Practices, H1–11, QW.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Document supported Windows shells and Git Bash or WSL assumptions** | L3 | G | Describe the actual supported execution conditions. |
+| W14 Explain how the user can fix the failure | Level 3 | Guide-based | Compose the applicable corrective instruction. The guide defines actionability through the required corrective content. |
+| **W15** Include the actual failed value when possible | Insufficient evidence; ceiling None established | Guide-based | “When possible” has no feasibility threshold, so the complete acceptance boundary is not established. |
+| W16 Reference acceptable options or ranges | Level 3 | Guide-based | Express the relevant accepted values or conditions in the message. |
+
+### Common Anti-Patterns to Avoid — A
 
-#### Skill: Pre-commit Workflow
+**Outcome: Insufficient evidence.** Home `G`, Common Anti-Patterns to Avoid, H1–16. Repeated secret, targeting, dependency, iteration, IAM, state and default rules are recorded in their detailed skills.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Produce code passing recursive formatting** | L1 | G: S/Workflow, step 2; terraform fmt Compliance | Execute the supplied recursive formatter and include its changes in the workflow result. This is one task; the formatter requirement is cited in both the formatting section and workflow. |
-| **T2: Produce code passing Terraform validation** | IE/— | CI-only; assigned by S/Workflow, step 3, and Done — Code Quality; invocation: S/CI Workflow Integration, Validate | The guide supplies the validation command, but not substantive passing criteria. The adopting project's validator configuration and acceptance rules are not supplied. |
-| **T3: Run pre-commit hooks and make them pass before committing** | IE/— | Mixed; assigned by S/Workflow, step 4; guide criteria: Pre-commit Discipline for Terraform; automated criteria: the adopting project's hook configuration, which is not supplied | The guide names the expected hook types and command, but the applicable project hook set and its complete acceptance criteria are not supplied. |
-| **T4: Review and commit all automatic fixes** | L2 | G: S/Workflow, step 5; Done — Version Control | Review every tool-produced change and include all automatic fixes in the change. |
+| W18 Document expected failures when using `try()` | Level 3 | Guide-based | Explain which failures the fallback is intended to handle. |
+| **W19** Assess whether explicit null checks should be used | Insufficient evidence; ceiling None established | Guide-based | The comparison and selection standard is absent. |
+| **W20** Extract overly complex resource expressions into descriptively named locals | Insufficient evidence; ceiling None established | Guide-based | Both the complexity trigger and descriptive-name standard are unsettled. |
+
+## Change workflow, checks and delivery
+
+### Local change workflow — C
+
+**Outcome: Insufficient evidence.**
 
-#### Skill: TFLint Configuration
+**Grouping basis.** `G`, Pre-commit Discipline for Terraform → Workflow, H1–10, assigns the ordered sequence. The earlier terraform fmt Compliance skill gives the guide-wide C1 result. Run `terraform fmt -recursive` at the prescribed local workflow step. `G`, “Done” → Code Quality, H1–6 and Version Control, H1–5 assign independent acceptance requirements for the same change. The explicit workflow links formatting, validation, hook execution, automatic-fix review, commit and push.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Review the template for the project's provider requirements** | L2 | G: S/TFLint Configuration | Identify project providers and compare the template with their requirements. |
-| **T2: Customize `.tflint.hcl` accordingly** | L3 | G: S/TFLint Configuration | Construct the project-specific configuration. |
-| **T3: Enable applicable commented provider plugins** | L2 | G: S/TFLint Configuration | Identify provider use and enable the corresponding listed plugins. |
+| **C2** Make the code pass `terraform validate` | Insufficient evidence; ceiling None established | CI-only | The guide assigns the pass result in `Workflow`, H1–10 and `Code Quality`, H1–6. The [supplied HashiCorp reference](https://developer.hashicorp.com/terraform/cli/commands/validate) establishes syntax and internal consistency, initialization and installed dependencies. It establishes neither all validation rules nor a complete diagnostic-to-repair mapping. Optional diagnostic detail cannot supply that evidence. |
+| **C3** Make TFLint pass without errors | Insufficient evidence; ceiling None established | Mixed | `G`, Code Quality, H1–6 assigns passing. TFLint Configuration, H1–12 describes guide-level naming, documentation and type criteria. The actual preset, enabled plugin rules and project configuration are unavailable. |
+| **C4** Make the pre-commit hooks pass | Insufficient evidence; ceiling None established | CI-only | The guide assigns the pass result. The actual hook set and check definitions are unavailable, so the substantive pass criteria cannot be assessed. |
+| C5 Review all automatic fixes | Level 2 | Guide-based | Identify the changes made by hooks and inspect them. `G`, Workflow, H1–10 |
+| C6 Commit all changes, including automatic fixes | Level 2 | Guide-based | Identify the complete change and supply the Git operation. `G`, Workflow, H1–10 and Version Control, H1–5 |
+| **C7** Use descriptive commit messages | Insufficient evidence; ceiling None established | Guide-based | No standard for descriptiveness. `G`, “Done” → Version Control, H1–5 |
+| C8 Push to the configured Git remote | Level 2 | Guide-based | Retrieve the configured destination and supply the Git operation. `G`, Workflow, H1–10 |
 
-These TFLint configuration tasks apply to projects adopting the template. The guide does not assign a separate duty to install an unavailable executable.
+For C2 and C4, simply running the commands is insufficient to meet the assigned pass results. No separate run-only rating is added. The local steps remain mandatory even where CI performs similar checks.
 
-#### Skill: TFLint Configuration — plugin versions
+### Terraform test completion — C, applicable native Terraform testing
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Assignment home `G`, “Done” → Testing, H1–5. Command support comes from Running Tests → Basic Test Execution, H1–13.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Verify current stable plugin versions through the named registry** | L2 | G: S/TFLint Configuration; external reference | Search for the applicable current release and compare it. The pinned guide does not identify the actual latest versions. |
+| **C9** Make `terraform test` pass | Insufficient evidence; ceiling None established | CI-only | The guide assigns the pass result, but actual test definitions and reports are unavailable. The substantive pass criteria cannot be assessed. |
 
-#### Skill: CI Workflow Integration
+### Security scan completion — C, configured scanning
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Assignment home `G`, “Done” → Security, H1–6.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Implement automatic recursive format checking** | L3 | G: S/CI Workflow Integration, recursive-format job requirement | Construct the selected host's workflow integration for the specified command. |
-| **T2: Initialize and validate every Terraform directory** | L3 | G: S/CI Workflow Integration, directory iteration and validation requirements | Implement directory coverage and the command sequence. |
-| **T3: Run TFLint with the repository configuration** | L3 | G: S/CI Workflow Integration, TFLint job requirement | Construct the applicable job. |
-| **T4: Run Terraform tests for directories containing test files** | L3 | G: S/CI Workflow Integration, conditional Terraform-test job requirement | Construct the conditional directory and job logic. |
-| **T5: Enforce format-before-validation and validation-before-lint/test ordering** | L3 | G: S/CI Workflow Integration, workflow job-order requirement | Design the host-specific job dependencies. |
+| **C10** Make the configured security scan pass | Insufficient evidence; ceiling None established | CI-only | `G`, Security Scanning and Recommended Tools, H1–10 identify possible scanners. The selected scanner, policies, configured thresholds, exceptions, results and substantive rules are unavailable. |
+
+### Terraform CI completion — C, adopting-project CI
 
-#### Skill: Done — Code Quality
+**Outcome: Insufficient evidence.** Assignment home `G`, “Done” → CI/CD, H1–4, with CI Workflow Integration, H1–12.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Resolve TFLint errors** | IE/— | M: S/"Done" Definition for Terraform Changes, Code Quality; TFLint Configuration; adopting-project TFLint checks | The guide assigns the passing result and supplies configuration requirements. The active provider rules and diagnostic repair coverage also depend on the adopting project's automated check and are not supplied. |
+| **PL8** For a completed change, ensure the plan output was reviewed and no unexpected changes remain | Insufficient evidence; ceiling None established | Guide-based | `G`, “Done” → CI/CD, H1–4, and Reviewing Plan Output, H1–21. The broader acceptance standard extends beyond the supplied symbols and examples; this completion check may rely on the pre-apply review and does not require another review run. |
+| **C11** Make the applicable Terraform CI pipeline pass | Insufficient evidence; ceiling None established | CI-only | The guide assigns the pass result, but the adopting-project pipeline definition and passing rules are unavailable. The substantive pass criteria cannot be assessed. |
 
-#### Skill: Done — Security
+PL1–PL7 remain the detailed pre-apply operations. The `Done` → `CI/CD` checklist requires the same review result for completion; it does not require another review run.
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Pre-commit Discipline for Terraform — adopting Terraform pre-commit configuration
+
+**Outcome: Level 3.** Home `G`, Pre-commit Discipline for Terraform, H1–10.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Make security scanning pass** | IE/— | C: S/"Done" Definition for Terraform Changes, Security; adopting-project scanner checks | The guide assigns the passing result, but the selected scanner, applicable policies, thresholds and remediation evidence are not supplied. |
+| **PC1** Include a Terraform formatting hook | Level 3 | Guide-based | Construct the hook integration for the repository. |
+| **PC2** Include Terraform validation | Level 3 | Guide-based | Construct the validation integration. |
+| **PC3** Include TFLint | Level 3 | Guide-based | Construct the lint integration. |
+| **PC4** Include the recommended optional security scan | Level 3 | Guide-based | Integrate a scanner into the pre-commit workflow when adopting that surface. |
+
+The guide's examples supply possible configurations. They do not establish that the illustrated collection satisfies every platform and repository condition.
 
-#### Skill: Done — Version Control
+### Cross-platform Hook Execution — repositories supporting native Windows or PowerShell contributors
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, Cross-platform Hook Execution, H1–7, QC and `G`, Pre-commit Integration Example (POSIX-compatible Shell), H1–3.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Use descriptive commit messages** | IE/— | G | Descriptiveness has no stated acceptance test. |
+| **PC5** Provide cross-platform Terraform hook execution | Level 3 | Guide-based | Construct execution that supports the required native environment. |
+| **PC7** Prefer repository-local hooks or wrappers using an existing validation runtime | Level 3 | Guide-based | Construct the integration in the appropriate existing runtime. |
 
-#### Skill: Done — CI/CD
+### Cross-platform Hook Execution — using wrappers
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Insufficient evidence.** Home `G`, Cross-platform Hook Execution, H3–5.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Establish a passing CI pipeline** | IE/— | M: S/"Done" Definition for Terraform Changes, CI/CD; CI Workflow Integration; adopting-project CI checks | The completion checklist assigns the passing result. The guide also defines workflow jobs and order; the adopting project's additional checks and their complete acceptance criteria are not supplied. |
+| PC8 Invoke tools with shell execution disabled | Level 2 | Guide-based | Retrieve and apply the fixed invocation setting. |
+| PC9 Resolve executables through `PATH` | Level 2 | Guide-based | Use the required resolution mechanism. |
+| **PC10** Fail with clear installation guidance when tools are missing | Insufficient evidence; ceiling None established | Guide-based | The trigger is fixed. The clarity of acceptable installation guidance is undefined. |
+
+### Third-party hook documentation — using shell-dependent third-party hook collections
 
-#### Skill: Done — Testing
+**Outcome: Level 3.** Home `G`, Cross-platform Hook Execution, H7.
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Test critical outputs for completed changes** | IE/— | G: S/"Done" Definition for Terraform Changes, Testing; Module Tests | The checklist assigns the result, but the guide does not define which outputs are critical or what coverage is sufficient. |
+| **PC11** Explicitly document the supported Windows shell and Git Bash or WSL assumptions | Level 3 | Guide-based | Compose an account of the supported execution environment. |
 
-#### Skill: Native Terraform Test Passing
+### TFLint Configuration — adopting the template
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, TFLint Configuration, H1–13.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Make the adopted native Terraform test suite pass** | IE/— | M: S/"Done" Definition for Terraform Changes, Testing; Testing with Terraform Test; Test Block Reference; Test Assertions; What to Test; adopting-project test definitions | Apply the guide's test structure, assertion and coverage rules. The project's native test assertions and the repairs needed for them to pass are unavailable. |
+| **PC13** Customize the configuration for the project's provider requirements | Level 3 | Guide-based | Construct the required configuration using the listed plugin and convention information. |
 
-### 2.16 Deviations and applicable repository governance
+### TFLint provider-plugin verification — enabling provider-specific plugins
 
-#### Skill: Applicability and Precedence
+**Outcome: Level 2.** Home `G`, TFLint Configuration, final Note, B1, directing readers to the [TFLint Ruleset Registry](https://github.com/terraform-linters).
 
-| Task | Outcome | Basis/source | Reader supplies |
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Preserve applicable repository-wide requirements** | IE/— | G | The actual additional requirements, if any, and their prescribed reader work are unknown. Their continued force is expressly established. |
+| **PC15** Verify use of current stable plugin versions | Level 2 | Guide-based | Locate the applicable ruleset and extract the current stable version. The actual current version is unknown in this assessment. |
 
-#### Skill: Scope Exceptions & Deviations from Standards
+### CI Workflow Integration — adopting Terraform CI
 
-| Task | Outcome | Basis/source | Reader supplies |
+**Outcome: Level 3.** Home `G`, CI Workflow Integration, H1–12. The guide establishes a shared workflow with explicit job ordering.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T2: Confirm that the deviation does not waive applicable repository-wide requirements, or state `N/A`** | IE/— | G: S/Scope Exceptions & Deviations from Standards | The required response is fixed, but applicable repository-wide requirements are unknown, so the reader cannot determine or substantiate the confirmation. |
+| **CI1** Implement automatic Terraform enforcement in the selected CI host | Level 3 | Guide-based | Construct the host-appropriate pipeline and definition location. |
+| **CI2** Include recursive format checking | Level 3 | Guide-based | Integrate the supplied check command into the pipeline. |
+| **CI3** Initialize and validate every Terraform directory | Level 3 | Guide-based | Construct directory discovery and ordered initialization and validation. |
+| **CI4** Run TFLint using the repository configuration | Level 3 | Guide-based | Connect lint execution to the required configuration. |
+| **CI5** Run Terraform tests in directories containing test files | Level 3 | Guide-based | Construct the directory-selection and test execution steps. |
+| **CI6** Enforce format-before-validation and validation-before-lint-and-test ordering | Level 3 | Guide-based | Build host-specific dependencies or equivalent gates. |
+
+These are reader-assigned pipeline construction results. Their substantive integration criteria are supplied by the guide. They do not inherit the unrelated style-guide repository CI definitions.
 
-#### Skill: Scope Exceptions & Deviations from Standards — repository governance
+## Exceptions and governance
 
-| Task | Outcome | Basis/source | Reader supplies |
+### Scope Exceptions & Deviations from Standards — recording deviations
+
+**Outcome: Level 3.** Home `G`, Scope Exceptions & Deviations from Standards, H1–13, with Applicability and Precedence, L14–20.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **T1: Follow the adopting repository's governance and authorization process** | IE/— | G | The governing process, required steps and evidence of authorization are unknown. |
+| **DV4** Record a business, technical or organizational justification | Level 3 | Guide-based | Compose the specified kind of explanation of the deviation. |
+
+The listed justification categories constrain what explanation must be provided. They do not authorize the reader to establish a new approval standard.
 
-## Unresolved Tasks and Task Sets
+### Repository-wide governance — proposals affecting broader requirements
+
+**Outcome: Insufficient evidence.** Home `G`, Scope Exceptions & Deviations from Standards, H1–3.
+
+| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
+| --- | --- | --- | --- |
+| **DV8** Follow the adopting repository's governance and authorization process | Insufficient evidence; ceiling None established | Guide-based | Its required steps, authorities, decisions and acceptance conditions are unknown. |
 
-These entries are kept outside stable skill membership. Each entry identifies its evidence basis and sources. Guide-based entries cite `S`; CI-only and mixed entries identify the relevant CI source and distinguish the task-assignment source from the criteria source. Outcomes are derived independently of the placement question.
+## Placement uncertainty and material scope conflicts
 
-### U1: 3.1 Unresolved home units and scope
+The V8 sensitive-variable marking task is the ordinary unresolved placement item documented below. No other ordinary unresolved task has a supported alternative home requiring a new transitive skill combination.
 
-**Evidence basis:** Guide-based, `S`. Each task below cites its specific guide headings.
+V8 has an unsettled home. `Sensitive Variable Marking` and `Sensitive Marking Requirements` each state the complete variable-marking rule. Its outcome is Level 2 under either placement. Do not publish a stable `Sensitive Variable Marking` skill until its home is resolved.
 
-| Task and outcome | Why placement is unresolved | Supported readings, contribution and possible effect |
+| Unresolved task | Outcome | Evidence and candidate placements |
 | --- | --- | --- |
-| U1.1: Use `#` for single-line comments — **L2** | *Formatting and Style → Comment Style*, single-line paragraph, and *Documentation Standards → Inline Comment Conventions → Single-Line Comments* both state the complete rule. | Under either heading, identify a single-line comment and use the specified delimiter. The candidate formatting skill already has an unbounded gap. A separate documentation *Single-Line Comments* skill would be L2. |
-| U1.2: Use `/* */` for applicable multiline explanations — **L2** | *Comment Style*, multiline paragraph, and *Block Comments* independently give the form. | Both readings require identifying multiline explanations and using the delimiter. The unresolved sparing-use standard remains a separate property under the fully elaborated formatting rule. |
-| U1.3: Mark every variable containing sensitive data `sensitive = true`, including ephemeral variables — **L2** | *Sensitive Variable Marking* and *Sensitive Marking Requirements* define the complete requirement; the Quick Reference and Done checklist repeat it. | Identify sensitive values and apply the required flag. Examples that omit the flag do not establish an exemption from the universal requirement. Either source home yields Level 2. |
-| U1.5: Include at least one assertion in every run — **L3** | *Testing (Quick Reference)*, *Test Block Reference*, assert row, and *Test Assertions*, opening sentence, state the complete rule. | The negative-validation example does not state an exception; under rubric §3.2, an illustrative omission does not create one. Both home-unit readings require designing an assertion condition and failure message, so the task is Level 3. *Test Block Reference* remains Level 3 under T1 if U1.5 is placed there; a separate *Test Assertions* skill would be Level 3. |
+| V8 Mark variables containing sensitive data with `sensitive = true` | Level 2 | `G`, Sensitive Variable Marking, L890–904 and Sensitive Marking Requirements, L3457–3466. Candidate home is either complete unit; the sources establish no precedence. Each receiving group would have a conditional Level 2 outcome if this were its only member. |
 
-### U3: 3.4 Other material conflicts
+The separate sensitive-output task has a stable home under `Sensitive Output Marking`: the example in `Sensitive Marking Requirements` illustrates outputs containing secrets, but does not define the complete sensitive-data result.
 
-These outcome problems are documented in the task rows above: optional sensitive defaults (**Variable Defaults**, **No Secret Defaults**); resource ordering (**Meta-Argument Ordering**, **Argument Ordering**, **Nested Block Placement**); bootstrap local-state applicability (**Bootstrap Best Practices**, **No Local State in Production**); sensitive repetition expressions (**Sensitive Values in Meta-Arguments**); and Terraform-version-only lock-file updates (**Version Upgrade Requirements**, **Lock File Management**). Their task rows contain the competing evidence and outcomes. They are not alternative task partitions.
+Several substantive conflicts remain within established tasks:
+
+- V6 concerns incompatible default requirements for an optional sensitive variable.
+- R1 and R3 concern ordering conflicts with a specifically designated compliant example.
+- PR2 concerns overlapping version-constraint forms. VU3 concerns the required Terraform-only lock update method.
+- B1 concerns temporary local bootstrap state in a production context.
+- K9 concerns the breadth of sensitive-value restrictions.
+- In GCP cases, the applicability and mapping of the required mixed-case tags to lowercase labels are unsettled. R6–R10 remain Insufficient evidence there; no lowercase mapping or precedence is inferred.
+
+Their task criteria remain unsettled. They supply no numeric ceilings through hypothetical conflict resolutions.
 
 ## Interpretation Notes
 
-The supplied rubric supports a **conditional, source-based assessment** of this guide. It distinguishes mechanical execution, classification, construction and express delegation without requiring assumptions about existing Terraform expertise.
-
-There are, however, limits on a fully resolved profile at this revision.
-
-1. **Repeated complete requirements sometimes have no unique home.** The guide places complete rules in multiple specific headings without identifying a governing unit. Rubric §6.3 accommodates this through unresolved placement. The earlier lock-file partition that combined provider updates with Terraform-version-only updates is rejected: the latter has a separate applicability condition and unresolved method, while provider-lock commitment and provider-triggered regeneration remain supported at Level 2.
-2. **Some completion requirements omit the scope tags used elsewhere.** The relationship between per-test, per-module and whole-change coverage obligations is not fully established. This prevents a unique partition for the identified coverage tasks.
-3. **The adopting environment supplies information absent from the cited sources.** Actual scanner rules, hooks, provider schemas, incident procedures, custody policies, authorization records and project tests are unknown. Their absence matters where the remaining contribution could change between applying a fixed treatment and constructing a repair or satisfying an unspecified criterion.
-4. **Normative examples and prose sometimes conflict.** The source supplies no general precedence rule resolving those conflicts. Treating the examples as authoritative only when convenient would produce an unsupported result.
-5. **Several qualitative requirements lack acceptance criteria.** Words such as “descriptive,” “minimal,” “critical,” “sparingly” and “clear” do not establish delegated decision authority. They receive evidence gaps where the missing standard materially affects the task.
-6. **Expressly delegated criteria.** The shared Keywords skill is Level 4 because RFC 2119 §§3–4 leave the recommendation-exception decision to the reader. Cross-Stack Data Sharing Best Practices also has a Level 4 task because the guide asks the reader to establish the naming scheme for published parameters without prescribing one.
-
-The rubric itself does not require an additional capability level or a shared Terraform prerequisite to represent these cases. The remaining limits concern the available evidence and the guide's organization.
-
-The profile is specific to the supplied guide revision and reader conditions. It has no overall skill score.
-
-### Shared level summary
-
-Each level describes the highest kind of contribution the guide leaves to its intended reader for a task result.
-
-| Level | Reader contribution |
-| --- | --- |
-| 1 | Execute fully specified steps. A choice among alternatives is Level 1 only when each complete option is supplied or mechanically derivable and the source declares the options equally acceptable. |
-| 2 | Locate or classify cases, retrieve fixed facts, and apply stated rules. |
-| 3 | Construct a result whose form is open while the source settles its acceptance criteria. |
-| 4 | Set or reconcile acceptance criteria only when the source delegates that authority. |
-
-**Skill rating:** Apply Section 8.3. If no member task has a numeric level, rate the skill Insufficient evidence. Otherwise, let *M* be the highest numeric member-task level. If *M* is 4, rate the skill Level 4 even when other member tasks or affecting unresolved tasks have no upper bound; list every member task with Insufficient evidence and every affecting unresolved task as evidence gaps. If *M* is below 4, rate the skill Level *M* only when every member task without a numeric level and every affecting unresolved task has an upper bound no higher than *M*. Otherwise, rate the skill Insufficient evidence. For stable skills affected by partition uncertainty, apply this rule separately in each partition; publish a numeric level only if every partition yields the same level, and otherwise publish Insufficient evidence with each partition outcome. List determining tasks and evidence gaps under Section 8.3.
-
-These ratings describe expected work under this guide revision and stated conditions. They do not rate a person or measure ability, experience, difficulty, effort, or time. The skills, evidence, examples and ratings are specific to this repository. Equal levels across languages do not make tasks equivalent. Do not compare, rank, aggregate, or combine outcomes across skills, repositories, or domains.
+- **Level 1:** Execute specified operations. **Level 2:** Find facts or apply fixed rules. **Level 3:** Construct a result against fixed criteria. **Level 4:** Set or reconcile criteria when sources expressly assign that decision. See the [level definitions](reader-skill-rating-scale.md#7-numeric-levels).
+- **Insufficient evidence** means the sources cannot establish one level. A ceiling is the highest level still possible under that evidence. **Excluded** means the work is outside the assessed audience or assignment. An unused level is expected when no assigned task needs it. An unresolved task has uncertain applicability, home, or result boundaries. An assigned task with a settled home can still lack the criteria needed to rate it.
+- **Skill ratings** follow [Section 8.3](reader-skill-rating-scale.md#83-skill-outcome). Use the highest numeric member level for each applicable group. At Levels 1–3, keep it only if every unrated member and affecting unresolved task has a supported bound at or below it. At Level 4, keep the level and list every gap. Report Insufficient evidence for other applicable cases, including those with no numeric member. Exclude empty cases with neither required members nor an affecting task or supported placement. List determining tasks and gaps. Follow [Section 6.3](reader-skill-rating-scale.md#63-unresolved-tasks) and Section 8.3 for separate workflow and complete-partition outcomes. Keep determining tasks and gaps visible. Publish a skill only after its home, applicability and membership are established across supported possibilities. Use the same outcome only when each remaining applicable possibility supports it.
+- Ratings describe assigned work for the stated conditions. They do not measure a person's ability, seniority or worth, or predict task difficulty, effort, duration or risk. Equal levels can describe different tasks. Do not aggregate, average, rank or compare ratings across skills, profiles, repositories or domains.
