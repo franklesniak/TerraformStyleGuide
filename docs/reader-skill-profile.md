@@ -6,12 +6,12 @@
 
 - **Status:** Active
 - **Owner:** Repository Maintainers
-- **Last Updated:** 2027-01-01
+- **Last Updated:** 2027-01-02
 - **Scope:** Expected reader contribution for Terraform Writing Style work in `.tf`, `.tfvars`, `.tftest.hcl`, `.tf.json`, `.tftpl` and `.tfbackend` files, including assigned supporting operations.
 
 ## Profile Scope
 
-- **Rubric:** [Reader Capability Rubric for Technical Style Guides](reader-skill-rating-scale.md), Version 1.0.20270101.0. The canonical PSStyleGuide file is `docs/reader-skill-rating-scale.md`, SHA-256 `848F9021063B9D350BE5DF7469A1DDD6E6A0E2D8DD31821F5BA25F5E0032CAE4`.
+- **Rubric:** [Reader Capability Rubric for Technical Style Guides](reader-skill-rating-scale.md), Version 1.0.20270102.0. The canonical PSStyleGuide file is `docs/reader-skill-rating-scale.md`, SHA-256 `9A0970EDC140E652CCDFBA5CDCCD32437B032346A52427F44D06B9D7E4C379DF`.
 - **Guide sources:** [STYLE_GUIDE.md](../STYLE_GUIDE.md), version 2.9.20261130.0; commit `48bcb8166d9e451fb03c06c6e763a23aa0e77d3e`, tree `79ccb6b5d226979f13d0f07052644c8beee7d603`.
 - **Incorporated external sources:** [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html), incorporated under **Keywords**; [HashiCorp `terraform validate`](https://developer.hashicorp.com/terraform/cli/commands/validate), supplied as a lookup summary; and the [TFLint Ruleset Registry](https://github.com/terraform-linters), directed for provider-plugin versions. For a major upgrade, locate and review the applicable official guide. The profile rates the review task. The pinned guide supplies no specific edition or additional implementation duty. Provider recovery references are identified in the relevant skills.
 - **Reader audience:** Human authors of Terraform code. The guide also applies to AI assistants. It establishes no separate guide-contributor audience. See `STYLE_GUIDE.md`, Quick Reference Checklist and Code Authoring Guidelines (Quick Reference).
@@ -109,7 +109,7 @@ Illustrative example versions do not establish a universal Terraform 1.10 minimu
 
 | Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **C1** Make Terraform code pass the recursive formatting check without modifications | Level 1 | Guide-based. G, terraform fmt Compliance, L235–249; Workflow, L4346–4355; Done, Code Quality, L4403–4409. | Verify `terraform fmt -check -recursive` passes. Use `terraform fmt -recursive` when formatting is needed. |
+| **C1** Make Terraform code pass the recursive formatting check without modifications | Level 1 | CI-only. Assignment: G, terraform fmt Compliance, L235–249; Workflow, L4346–4355; Done, Code Quality, L4403–4409. Criterion: the formatter reports no changes; its full rules are not supplied. | Verify `terraform fmt -check -recursive` passes. Use `terraform fmt -recursive` when formatting is needed. |
 
 ### Indentation Rules — A
 
@@ -456,13 +456,13 @@ These examples affect the specific properties for which they contradict the writ
 
 | Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **R6** Supply a human-readable `Name` tag | Insufficient evidence; ceiling None established | Guide-based | Human readability lacks an acceptance criterion. |
-| R7 Supply `Environment` | Level 2 | Guide-based | Identify the deployment environment and provide its value. |
-| R8 Supply `Project` | Level 2 | Guide-based | Identify the project or application name. |
-| R9 Supply `ManagedBy` | Level 2 | Guide-based | Identify the management method. |
-| R10 Supply `Owner` | Level 2 | Guide-based | Identify the responsible team or individual. |
+| **R6** Supply the `Name` tag | Insufficient evidence; ceiling None established | Guide-based | Name the resource. Even where the literal tag applies, the guide gives no test for human readability. |
+| **R7** Supply `Environment` | Insufficient evidence; ceiling None established | Guide-based | Literal tag: Level 2. Identify the deployment environment. |
+| **R8** Supply `Project` | Insufficient evidence; ceiling None established | Guide-based | Literal tag: Level 2. Identify the project or application. |
+| **R9** Supply `ManagedBy` | Insufficient evidence; ceiling None established | Guide-based | Literal tag: Level 2. Identify the management method. |
+| **R10** Supply `Owner` | Insufficient evidence; ceiling None established | Guide-based | Literal tag: Level 2. Identify the responsible team or person. |
 
-The applicability of these exact mixed-case tag keys to GCP labels is not established. The guide separately describes lowercase label requirements.
+All five are determining tasks and evidence gaps. Default Tags Configuration and Local Tags Pattern require lowercase GCP labels but do not establish if or how the five tag keys map to those labels.
 
 ### Default Tags Configuration — R
 
@@ -724,13 +724,13 @@ The no-pending-change criterion for the follow-up is explicit. These plan-interp
 
 The required outcome under either approach remains supplying actual values. This skill concerns the separately assigned workflow-fit decision.
 
-### Remote Backend Configuration — R, team state management
+### State Security → Requirements — A, work with state files
 
-**Outcome: Insufficient evidence.** Home `G`, Remote Backend Configuration, “Backend requirements,” B1–6, with `G`, State Security → Requirements, H1–6.
+**Outcome: Insufficient evidence.** Home `G`, State Security → Requirements.
 
 | Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
-| **S5** Control state access and restrict it to authorized identities | Insufficient evidence; ceiling None established | Guide-based | The authorized set and the additional standard for appropriate access controls are unavailable. |
+| **S5** Restrict access to state files to authorized users or roles | Insufficient evidence; ceiling None established | Guide-based. State Security → Requirements, L3482, applies to all state files. Remote Backend Configuration, L2015, also requires appropriate access controls for remote team backends. | The guide does not identify authorized users or roles. For remote team backends, it gives examples of control mechanisms but does not define which controls are adequate. |
 
 ### Alternative Backends — R, organizations using platform-managed alternatives
 
@@ -777,33 +777,19 @@ The shared backup procedure's reusable tasks are recorded once in its own applic
 | --- | --- | --- | --- |
 | **B27** Document the bootstrap process in the repository README or contribution guide | Level 3 | Guide-based | Compose instructions for the actual process. |
 
-### State Encryption — R
+### State Encryption — Azure Storage or GCS with customer-managed keys
 
-**Outcome: Level 2.** Home `G`, State Encryption, H1–5 and final Note, B1, QS, QK, `G`, State Security → Requirements, H1–6, Remote Backend Configuration → Backend requirements, B1–6, and “Done” → Security, H1–6.
+**Outcome: Level 3.** Home G, State Encryption, L2235. Applies when adopting this protection.
 
-| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
-| --- | --- | --- | --- |
-| **S10** Ensure state is encrypted at rest and enable backend encryption where required | Level 2 | Guide-based | Identify backend behavior and apply the prescribed setting where encryption is not automatic. |
-
-The optional customer-managed-key suggestion does not assign a separate unconditional result.
+**S20.** Configure state to use a customer-managed key. **Level 3, Guide-based.** Construct provider-specific key settings. Default encryption meets baseline S10.
 
 ### State Locking — R
 
-**Outcome: Level 2.** Home `G`, State Locking, H1–5 and final Note, B1, QS and `G`, State Security → Requirements, H1–6.
+**Outcome: Level 2.** Home `G`, State Locking, H1–5 and final Note, B1. QS repeats enablement. State Security → Requirements, L3484, requires support. Only State Locking states both.
 
 | Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
 | --- | --- | --- | --- |
 | **S11** Use a locking-capable backend with locking enabled | Level 2 | Guide-based | Determine backend support and enable its specified mechanism when an operation is required. |
-
-### No Local State in Production — P
-
-**Outcome: Level 2.** Home `G`, No Local State in Production, H1–9, QS and `G`, State Security → Requirements, H1–6.
-
-| Task (statement and result) | Outcome and ceiling | Evidence, basis, and citations | Remaining contribution or gap |
-| --- | --- | --- | --- |
-| **S12** Prevent local state use in production | Level 2 | Guide-based | Identify production environments and prevent local state use. |
-
-B1 records the conflicting bootstrap application. A completed production deployment has no stated local-state exception.
 
 ### State File Exclusion — A
 
@@ -1502,7 +1488,7 @@ For C2 and C4, simply running the commands is insufficient to meet the assigned 
 | **PL8** For a completed change, ensure the plan output was reviewed and no unexpected changes remain | Insufficient evidence; ceiling None established | Guide-based | `G`, “Done” → CI/CD, H1–4, and Reviewing Plan Output, H1–21. The broader acceptance standard extends beyond the supplied symbols and examples; this completion check may rely on the pre-apply review and does not require another review run. |
 | **C11** Make the applicable Terraform CI pipeline pass | Insufficient evidence; ceiling None established | CI-only | The guide assigns the pass result, but the adopting-project pipeline definition and passing rules are unavailable. The substantive pass criteria cannot be assessed. |
 
-PL1–PL7 remain the detailed pre-apply operations. The `Done` → `CI/CD` checklist requires the same review result for completion; it does not require another review run.
+PL1–PL6 remain the detailed pre-apply operations. The `Done` → `CI/CD` checklist requires the same review result for completion; it does not require another review run.
 
 ### Pre-commit Discipline for Terraform — adopting Terraform pre-commit configuration
 
@@ -1597,13 +1583,15 @@ The listed justification categories constrain what explanation must be provided.
 
 ## Placement uncertainty and material scope conflicts
 
-The V8 sensitive-variable marking task is the ordinary unresolved placement item documented below. No other ordinary unresolved task has a supported alternative home requiring a new transitive skill combination.
-
-V8 has an unsettled home. `Sensitive Variable Marking` and `Sensitive Marking Requirements` each state the complete variable-marking rule. Its outcome is Level 2 under either placement. Do not publish a stable `Sensitive Variable Marking` skill until its home is resolved.
+V8, S10 and S12 each have two detailed candidate homes with no stated priority. The tasks are Level 2. Each standalone receiving group would be Level 2 if placement were settled. The Quick Reference repeats these requirements with scope tags (G L26–35), and Done checks completion (G L4403–4424). Neither adds a competing home under rubric §6.2.
 
 | Unresolved task | Outcome | Evidence and candidate placements |
 | --- | --- | --- |
-| V8 Mark variables containing sensitive data with `sensitive = true` | Level 2 | `G`, Sensitive Variable Marking, L890–904 and Sensitive Marking Requirements, L3457–3466. Candidate home is either complete unit; the sources establish no precedence. Each receiving group would have a conditional Level 2 outcome if this were its only member. |
+| V8 Mark variables containing sensitive data with `sensitive = true` | Level 2 | `G`, Sensitive Variable Marking, L890–904 and Sensitive Marking Requirements, L3457–3466. Guide-based. Match sensitive-variable declarations to `sensitive = true`. The two detailed units are candidates. QV L77 repeats the marking rule. Done → Documentation L4418 checks it. |
+| S10 Ensure state is encrypted at rest | Level 2 | Guide-based. `G`, State Encryption, L2217–2235, and State Security → Requirements, L3481, independently assign backend encryption. QS L128, QK L157 and Done → Security L4424 repeat the requirement. Remote Backend Configuration, L2014, repeats at-rest encryption for team backends. Check the backend and enable encryption where it is not automatic. See S20 for the separate customer-managed-key task. |
+| S12 Prevent local state use in production | Level 2 | Guide-based. `G`, No Local State in Production, L2258–2265, and State Security → Requirements, L3483, are candidates. QS L130 repeats the prohibition. Recognize production and exclude local state. B1 separately records the unsettled bootstrap application. |
+
+The candidate groups stay separate. S10 concerns backend configuration, S12 production and S5 access to state files.
 
 The separate sensitive-output task has a stable home under `Sensitive Output Marking`: the example in `Sensitive Marking Requirements` illustrates outputs containing secrets, but does not define the complete sensitive-data result.
 
@@ -1614,13 +1602,26 @@ Several substantive conflicts remain within established tasks:
 - PR2 concerns overlapping version-constraint forms. VU3 concerns the required Terraform-only lock update method.
 - B1 concerns temporary local bootstrap state in a production context.
 - K9 concerns the breadth of sensitive-value restrictions.
-- In GCP cases, the applicability and mapping of the required mixed-case tags to lowercase labels are unsettled. R6–R10 remain Insufficient evidence there; no lowercase mapping or precedence is inferred.
 
 Their task criteria remain unsettled. They supply no numeric ceilings through hypothetical conflict resolutions.
 
 ## Interpretation Notes
 
-- **Level 1:** Execute specified operations. **Level 2:** Find facts or apply fixed rules. **Level 3:** Construct a result against fixed criteria. **Level 4:** Set or reconcile criteria when sources expressly assign that decision. See the [level definitions](reader-skill-rating-scale.md#7-numeric-levels).
+| Level | Kind of contribution | What remains for the reader |
+| --- | --- | --- |
+| 1 | Execute specified operations | Carry out fully specified mechanical steps, including a choice among complete alternatives that sources declare equally acceptable. |
+| 2 | Retrieve or apply rules | Locate or classify cases, retrieve or recall fixed facts, and apply stated rules. |
+| 3 | Construct under fixed criteria | Produce a result whose form is open while sources settle its acceptance criteria. |
+| 4 | Set or reconcile criteria | Decide an acceptance criterion only when current sources affirmatively delegate it. Missing or ambiguous criteria mean Insufficient evidence when they could change the result, acceptable-result set, or reader contribution; they never establish delegation. |
+
+See the [level definitions](reader-skill-rating-scale.md#7-numeric-levels).
+
 - **Insufficient evidence** means the sources cannot establish one level. A ceiling is the highest level still possible under that evidence. **Excluded** means the work is outside the assessed audience or assignment. An unused level is expected when no assigned task needs it. An unresolved task has uncertain applicability, home, or result boundaries. An assigned task with a settled home can still lack the criteria needed to rate it.
-- **Skill ratings** follow [Section 8.3](reader-skill-rating-scale.md#83-skill-outcome). Use the highest numeric member level for each applicable group. At Levels 1–3, keep it only if every unrated member and affecting unresolved task has a supported bound at or below it. At Level 4, keep the level and list every gap. Report Insufficient evidence for other applicable cases, including those with no numeric member. Exclude empty cases with neither required members nor an affecting task or supported placement. List determining tasks and gaps. Follow [Section 6.3](reader-skill-rating-scale.md#63-unresolved-tasks) and Section 8.3 for separate workflow and complete-partition outcomes. Keep determining tasks and gaps visible. Publish a skill only after its home, applicability and membership are established across supported possibilities. Use the same outcome only when each remaining applicable possibility supports it.
+- **Skill rating:** Apply Section 8.3. A workflow/group case with no required member task, no affecting ordinary unresolved task, and no applicable supported placement or combination has no conditional outcome or evidence gap and is excluded from unconditional outcome comparison; do not apply derivation step 1 to it. If no required member exists but an affecting supported placement or combination can change the group, the case is not empty: report Insufficient evidence due to the unresolved placement and do not calculate M from an empty member set. When one or more required member tasks exist but none has a numeric level, rate that applicable skill outcome Insufficient evidence.
+
+  Otherwise, let *M* be the highest numeric member-task level. For a member task with Insufficient evidence, its upper bound is its ceiling, if any. For affecting ordinary unresolved tasks, consider jointly compatible placements and transitive combinations under each reading. In each resulting group, take the highest task level or ceiling; the skill's upper bound is the highest across readings. An affecting task with no level or ceiling under a compatible reading, or a material scope contradiction or materially unknown scope under Section 4.2, gives no upper bound. If *M* is 4, rate the skill Level 4 and list every member task with Insufficient evidence and every affecting unresolved task as evidence gaps. If *M* is below 4, rate the skill Level *M* only when every member task without a numeric level and every affecting unresolved task has an upper bound no higher than *M*; otherwise rate it Insufficient evidence.
+
+  For partition uncertainty, calculate conditional skill and candidate-group outcomes separately within each recorded complete partition. Within each partition, skip only empty workflow/group cases as defined in Section 8.3. If no required member exists but an affecting supported placement or combination can change the group, report Insufficient evidence due to that unresolved placement and do not calculate M from an empty member set. For conditional outcomes by workflow, use only task outcomes, ceilings, and supported placements from readings compatible with that workflow; preserve the cross-workflow Section 7.8 task outcome separately. Apply Section 8.3 steps 1–5 to each nonempty group/workflow case, including step 1 when required members exist but none is numeric. Then determine an unconditional skill outcome from the defined conditional results and every remaining applicable possibility under Section 6.3. Do not reapply those steps to task outcomes collapsed across partitions.
+
+  Determine identity from established member tasks across those partitions; hypothetical ordinary unresolved placements affect outcomes under Section 8.3 but do not change published membership. Publish no skill row unless its name, home units, applicability, and complete established member-task set are established across every remaining task-partition possibility. For an established skill, publish a numeric level only when every remaining applicable possibility establishes the same outcome; otherwise publish Insufficient evidence, show supported outcomes by recorded partition, and state what remains unknown. List determining tasks and evidence gaps under Section 8.3.
 - Ratings describe assigned work for the stated conditions. They do not measure a person's ability, seniority or worth, or predict task difficulty, effort, duration or risk. Equal levels can describe different tasks. Do not aggregate, average, rank or compare ratings across skills, profiles, repositories or domains.
